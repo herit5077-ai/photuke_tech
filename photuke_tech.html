@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHOTUKE.TECH // Техно-дайджест, смартфоны и видеоролики</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Unbounded, Space Grotesk, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Unbounded', 'Space Grotesk', 'sans-serif'],
+                        grotesk: ['Space Grotesk', 'Inter', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        void: '#121417',
+                        cyberDark: '#171A1F',
+                        cyberPanel: '#1D2128',
+                        cyberSurface: '#242932',
+                        neonCyan: '#75C6D6',
+                        neonMagenta: '#D492AC',
+                        neonLime: '#A2C77E',
+                        neonViolet: '#A293C7',
+                        neonGold: '#D8BA70',
+                        cyberMuted: '#9FA7B4',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Базовые настройки для комфортного чтения на любых экранах */
+        body {
+            background-color: #121417;
+            color: #E0E5ED;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+
+        /* Мягкий скроллбар */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121417;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2C323D;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #75C6D6;
+        }
+
+        /* Едва уловимая сетка без резких линий */
+        .bg-cyber-grid {
+            background-size: 64px 64px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        }
+
+        /* Аккуратные скругления на панелях */
+        .cyber-clip-card {
+            border-radius: 20px;
+        }
+
+        .cyber-clip-sm {
+            border-radius: 12px;
+        }
+
+        /* Спокойная панель без резкого свечения */
+        .cyber-panel {
+            background: linear-gradient(155deg, rgba(29, 33, 40, 0.96), rgba(22, 25, 31, 0.98));
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.55);
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .cyber-panel:hover {
+            border-color: rgba(117, 198, 214, 0.36);
+            box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Приглушённые акценты без утомляющих ореолов */
+        .neon-text-cyan {
+            color: #7CCBD9;
+        }
+        .neon-text-magenta {
+            color: #D696AF;
+        }
+        .neon-text-lime {
+            color: #A5C97E;
+        }
+
+        /* Полупрозрачная шапка */
+        .glass-cyber-header {
+            background: rgba(18, 20, 23, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Мягкий слайдер */
+        input[type="range"].radar-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 7px;
+            background: #252A33;
+            border-radius: 999px;
+            outline: none;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        input[type="range"].radar-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 999px;
+            background: #7CCBD9;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+            border: 2px solid #121417;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        input[type="range"].radar-slider::-webkit-slider-thumb:hover {
+            background: #A5C97E;
+            transform: scale(1.08);
+        }
+
+        @media (max-width: 1023px) {
+            body {
+                padding-bottom: 84px;
+            }
+            .cyber-panel,
+            .cyber-clip-card {
+                border-radius: 18px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-void text-slate-100 antialiased selection:bg-neonCyan selection:text-void">
+
+    <!-- Фоновая сетка и мягкие цветовые пятна -->
+    <div class="fixed inset-0 bg-cyber-grid pointer-events-none z-0"></div>
+    <div class="fixed -top-44 -left-36 w-[520px] h-[520px] rounded-full bg-neonCyan/10 blur-[155px] pointer-events-none z-0"></div>
+    <div class="fixed top-1/3 -right-44 w-[500px] h-[500px] rounded-full bg-neonMagenta/10 blur-[160px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-0 left-1/3 w-[440px] h-[440px] rounded-full bg-neonViolet/10 blur-[165px] pointer-events-none z-0"></div>
+
+    <!-- Всплывающие уведомления -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+    <!-- ======================================================================
+         1. HEADER (НАВИГАЦИЯ PHOTUKE.TECH)
+         ====================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 px-4 sm:px-8 pt-4">
+        <div class="max-w-7xl mx-auto glass-cyber-header cyber-clip-sm px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+            <!-- Логотип -->
+            <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+                <span class="text-neonCyan neon-text-cyan text-lg sm:text-xl font-mono transition-transform duration-300 group-hover:rotate-90">◈</span>
+                <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white">
+                    PHOTUKE<span class="text-neonCyan neon-text-cyan">.TECH</span>
+                </span>
+                <span class="hidden xl:inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-neonMagenta/15 border border-neonMagenta/40 text-neonMagenta">
+                    READY.2026
+                </span>
+            </a>
+
+            <!-- Навигационные ссылки (Десктоп) -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-mono text-cyberMuted">
+                <a href="#radar" class="hover:text-neonCyan transition-colors">// Техно-радар</a>
+                <a href="#feed" class="hover:text-neonCyan transition-colors">// Лента статей</a>
+                <a href="#devices" class="hover:text-neonGold transition-colors">// Подбор гаджетов</a>
+                <a href="#videos" class="hover:text-neonCyan transition-colors">// Видеоролики</a>
+                <a href="#editorial" class="hover:text-neonMagenta transition-colors">// Выбор редакции</a>
+                <a href="#how-it-works" class="hover:text-neonLime transition-colors">// Принципы</a>
+            </nav>
+
+            <!-- Кнопки действий -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button type="button" id="open-bookmarks-btn" class="px-3 py-2 rounded-lg bg-cyberPanel border border-neonCyan/30 hover:border-neonCyan text-xs font-mono text-slate-100 flex items-center gap-1.5 transition-all" title="Сохранённые статьи">
+                    <span class="text-neonMagenta">★</span>
+                    <span class="hidden sm:inline">Закладки</span>
+                    <span id="bookmarks-count" class="px-1.5 py-0.5 rounded bg-neonCyan/15 text-neonCyan font-bold">0</span>
+                </button>
+
+                <button type="button" id="open-suggest-btn" class="hidden sm:inline-flex px-3.5 py-2 rounded-lg bg-cyberPanel border border-white/15 hover:border-neonMagenta/60 hover:text-neonMagenta text-xs font-mono text-slate-200 transition-all">
+                    + Предложить пост
+                </button>
+
+                <a href="#radar" class="px-4 py-2 rounded-lg bg-neonCyan hover:bg-neonLime text-void font-display font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 shrink-0">
+                    <span>◈ Подобрать</span>
+                    <span>→</span>
+                </a>
+
+                <button type="button" id="mobile-menu-toggle" class="lg:hidden p-2 rounded-lg bg-cyberPanel border border-neonCyan/30 text-neonCyan" aria-label="Меню">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Выпадающее мобильное меню -->
+        <div id="mobile-menu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 bg-cyberDark/95 backdrop-blur-xl border border-neonCyan/30 rounded-xl p-4 flex-col gap-2 text-sm font-mono">
+            <a href="#radar" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-neonCyan/10 text-slate-200">// Техно-радар</a>
+            <a href="#feed" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-neonCyan/10 text-slate-200">// Лента статей</a>
+            <a href="#devices" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-neonGold/10 text-neonGold">// Подбор гаджетов</a>
+            <a href="#videos" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-neonCyan/10 text-neonCyan">// Видеоролики</a>
+            <a href="#editorial" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-neonMagenta/10 text-slate-200">// Выбор редакции</a>
+            <a href="#how-it-works" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-neonLime/10 text-slate-200">// Принципы</a>
+            <button type="button" id="mobile-suggest-btn" class="mt-1 px-3 py-2.5 rounded-lg bg-neonMagenta/15 border border-neonMagenta/40 text-left text-neonMagenta font-mono text-xs">+ Предложить пост в дайджест</button>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         2. HERO-БЛОК (PHOTUKE.TECH)
+         ====================================================================== -->
+    <section id="top" class="relative z-10 pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Компактная строка статуса -->
+            <div class="mb-8 rounded-xl bg-cyberPanel/90 border border-white/10 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-cyberMuted">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <span class="text-neonCyan">◈ PHOTUKE.TECH // ЛЕНТА ГОТОВА</span>
+                    <span>•</span>
+                    <span class="text-neonMagenta">@exploitex • @rozetked • @habr_com • @prohitec</span>
+                </div>
+                <span class="text-neonLime">COMFORT READING MODE</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Левая часть -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-cyberPanel border border-neonMagenta/40 text-[11px] sm:text-xs font-mono text-neonMagenta tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-neonLime"></span>
+                        <span>PHOTUKE.TECH // ДАЙДЖЕСТ ТЕХНО-TELEGRAM И ВИДЕО</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl xl:text-6xl tracking-tight leading-[1.08] text-white">
+                        Что почитать и посмотреть в <span class="text-neonCyan neon-text-cyan">PHOTUKE</span><span class="text-neonMagenta neon-text-magenta">.TECH</span>
+                    </h1>
+
+                    <p class="text-cyberMuted text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Готовая платформа с разборами из Telegram-каналов, подбором смартфонов с 2018 года (OZON, М.Видео, Taobao, Goofish и Авито б/у) и роликами с YouTube, Shorts и TikTok от авторов из СНГ и США.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 pt-2">
+                        <a href="#radar" class="px-6 py-3.5 rounded-xl bg-neonCyan hover:bg-neonLime text-void font-display font-bold text-xs sm:text-sm transition-all inline-flex items-center justify-center gap-2">
+                            <span>◈ Запустить техно-радар</span>
+                            <span>→</span>
+                        </a>
+                        <a href="#videos" class="px-6 py-3.5 rounded-xl bg-cyberPanel border border-white/15 hover:border-neonMagenta text-slate-200 font-mono text-xs sm:text-sm transition-all inline-flex items-center justify-center gap-2">
+                            <span>Смотреть видеоролики</span>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 pt-4 max-w-lg">
+                        <div class="bg-cyberPanel/85 border border-neonCyan/25 rounded-xl p-3.5 sm:p-4">
+                            <div class="font-display font-bold text-xl sm:text-2xl text-neonCyan neon-text-cyan">12</div>
+                            <div class="font-mono text-[11px] text-cyberMuted mt-1">статей в ленте</div>
+                        </div>
+                        <div class="bg-cyberPanel/85 border border-neonMagenta/25 rounded-xl p-3.5 sm:p-4">
+                            <div class="font-display font-bold text-xl sm:text-2xl text-neonMagenta neon-text-magenta">37</div>
+                            <div class="font-mono text-[11px] text-cyberMuted mt-1">смартфонов</div>
+                        </div>
+                        <div class="bg-cyberPanel/85 border border-neonLime/25 rounded-xl p-3.5 sm:p-4">
+                            <div class="font-display font-bold text-xl sm:text-2xl text-neonLime neon-text-lime">56</div>
+                            <div class="font-mono text-[11px] text-cyberMuted mt-1">видеороликов</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая часть Hero: Быстрый терминал -->
+                <div class="lg:col-span-5">
+                    <div id="hero-tilt-widget" class="cyber-panel cyber-clip-card p-6 sm:p-7 relative overflow-hidden">
+                        <div class="flex items-center justify-between pb-4 border-b border-neonCyan/20">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-neonLime"></span>
+                                <span class="font-mono text-xs text-neonCyan uppercase tracking-wider">PHOTUKE_STREAM // LIVE</span>
+                            </div>
+                            <span class="font-mono text-[11px] text-neonMagenta">PHOTUKE.TECH</span>
+                        </div>
+
+                        <div class="my-5 space-y-3">
+                            <div onclick="openArticleModal(1)" class="cursor-pointer p-3.5 rounded-xl bg-void/85 border border-neonCyan/20 hover:border-neonCyan transition-all group">
+                                <div class="flex items-center justify-between text-[11px] font-mono mb-1.5">
+                                    <span class="text-neonCyan">@exploitex • ИИ и Нейросети</span>
+                                    <span class="text-neonLime">6 мин</span>
+                                </div>
+                                <div class="text-sm font-semibold text-white group-hover:text-neonCyan transition-colors">
+                                    Локальные LLM на ноутбуке в 2026: что реально тянет без облака
+                                </div>
+                            </div>
+
+                            <div onclick="openArticleModal(2)" class="cursor-pointer p-3.5 rounded-xl bg-void/85 border border-neonMagenta/20 hover:border-neonMagenta transition-all group">
+                                <div class="flex items-center justify-between text-[11px] font-mono mb-1.5">
+                                    <span class="text-neonMagenta">@rozetked • Смартфоны</span>
+                                    <span class="text-neonCyan">4 мин</span>
+                                </div>
+                                <div class="text-sm font-semibold text-white group-hover:text-neonMagenta transition-colors">
+                                    Кремний-углеродные батареи на 7500 мАч: конец эпохи пауэрбанков?
+                                </div>
+                            </div>
+
+                            <div onclick="openArticleModal(4)" class="cursor-pointer p-3.5 rounded-xl bg-void/85 border border-neonLime/20 hover:border-neonLime transition-all group">
+                                <div class="flex items-center justify-between text-[11px] font-mono mb-1.5">
+                                    <span class="text-neonLime">@habr_com • IT и Инфобез</span>
+                                    <span class="text-neonGold">12 мин</span>
+                                </div>
+                                <div class="text-sm font-semibold text-white group-hover:text-neonLime transition-colors">
+                                    Как устроена постквантовая криптография в мессенджерах нового поколения
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-white/10 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded bg-neonCyan/10 border border-neonCyan/25 font-mono text-[11px] text-neonCyan">@wylsared</span>
+                            <span class="px-2.5 py-1 rounded bg-neonMagenta/10 border border-neonMagenta/25 font-mono text-[11px] text-neonMagenta">@denissexy</span>
+                            <span class="px-2.5 py-1 rounded bg-neonLime/10 border border-neonLime/25 font-mono text-[11px] text-neonLime">@prohitec</span>
+                            <span class="px-2.5 py-1 rounded bg-neonViolet/15 border border-neonViolet/30 font-mono text-[11px] text-purple-300">@seeallochnaya</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         3. ИНТЕРАКТИВНЫЙ БЛОК «НАСТРОЙ СВОЙ ТЕХНО-РАДАР»
+         ====================================================================== -->
+    <section id="radar" class="relative z-10 py-16 sm:py-24 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="cyber-panel cyber-clip-card p-6 sm:p-10 lg:p-12">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-neonCyan/20">
+                    <div>
+                        <span class="font-mono text-xs text-neonMagenta uppercase tracking-widest block mb-2">◈ NEURAL FILTER // ПЕРСОНАЛИЗАЦИЯ ЛЕНТЫ</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl text-white">
+                            Настрой свой техно-радар <span class="text-neonCyan neon-text-cyan">↘</span>
+                        </h2>
+                        <p class="text-cyberMuted text-sm sm:text-base mt-2">
+                            Алгоритм мгновенно подбирает статьи под выбранный темп, глубину анализа и темы
+                        </p>
+                    </div>
+                    <button type="button" id="reset-radar-btn" class="self-start md:self-auto px-4 py-2 rounded-lg bg-void border border-white/15 hover:border-neonCyan font-mono text-xs text-cyberMuted hover:text-neonCyan transition-colors">
+                        Сбросить параметры ↺
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 py-8">
+                    <!-- Контрол 1: Режим чтения -->
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <label class="font-mono text-xs uppercase tracking-wider text-slate-300">01 // Режим чтения</label>
+                            <span id="radar-mode-label" class="font-mono text-xs text-neonCyan">БРИФ 5 МИН</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5" id="radar-mode-group">
+                            <button type="button" data-mode="brief" class="radar-mode-btn active px-4 py-3 rounded-xl border border-neonCyan/70 bg-neonCyan/15 text-left flex items-center justify-between transition-all">
+                                <span class="font-mono text-xs sm:text-sm font-semibold text-white">БРИФ 5 МИН</span>
+                                <span class="text-neonCyan text-base">⚡</span>
+                            </button>
+                            <button type="button" data-mode="analysis" class="radar-mode-btn px-4 py-3 rounded-xl border border-white/10 bg-void/80 hover:border-neonMagenta/50 text-left flex items-center justify-between transition-all">
+                                <span class="font-mono text-xs sm:text-sm font-semibold text-slate-300">РАЗБОР</span>
+                                <span class="text-neonMagenta text-base">◈</span>
+                            </button>
+                            <button type="button" data-mode="longread" class="radar-mode-btn px-4 py-3 rounded-xl border border-white/10 bg-void/80 hover:border-neonLime/50 text-left flex items-center justify-between transition-all">
+                                <span class="font-mono text-xs sm:text-sm font-semibold text-slate-300">ЛОНГРИД ВЕЧЕРОМ</span>
+                                <span class="text-neonLime text-base">☾</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Контрол 2: Глубина погружения -->
+                    <div class="space-y-3.5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <label for="radar-depth-slider" class="font-mono text-xs uppercase tracking-wider text-slate-300">02 // Глубина погружения</label>
+                                <span id="radar-depth-value" class="font-mono text-xs px-2.5 py-0.5 rounded bg-neonMagenta/20 border border-neonMagenta/40 text-neonMagenta font-bold">65%</span>
+                            </div>
+                            <div class="p-5 rounded-xl bg-void/85 border border-neonCyan/20 space-y-4">
+                                <input id="radar-depth-slider" type="range" min="10" max="100" value="65" class="radar-slider">
+                                <div class="flex justify-between text-[11px] font-mono text-cyberMuted">
+                                    <span>Лёгкий неон и тренды</span>
+                                    <span>Хардкор и архитектура</span>
+                                </div>
+                                <div id="radar-depth-desc" class="text-xs text-slate-200 pt-2 border-t border-white/10">
+                                    Баланс живых инсайдов, практических выводов и понятной технической базы.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-5 gap-1.5 pt-2" id="depth-bars">
+                            <div class="h-1.5 rounded-sm bg-neonCyan"></div>
+                            <div class="h-1.5 rounded-sm bg-neonCyan"></div>
+                            <div class="h-1.5 rounded-sm bg-neonCyan"></div>
+                            <div class="h-1.5 rounded-sm bg-white/10"></div>
+                            <div class="h-1.5 rounded-sm bg-white/10"></div>
+                        </div>
+                    </div>
+
+                    <!-- Контрол 3: Фокус интереса -->
+                    <div class="space-y-3.5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <label class="font-mono text-xs uppercase tracking-wider text-slate-300">03 // Фокус интереса</label>
+                                <span class="font-mono text-xs text-neonLime">Мультивыбор</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2.5" id="radar-topics-group">
+                                <button type="button" data-topic="ИИ и Нейросети" class="radar-topic-chip active px-4 py-2.5 rounded-lg border border-neonCyan bg-neonCyan/15 text-xs font-mono text-neonCyan transition-all">
+                                    ◈ ИИ и Нейросети
+                                </button>
+                                <button type="button" data-topic="Смартфоны и Гаджеты" class="radar-topic-chip px-4 py-2.5 rounded-lg border border-white/10 bg-void/80 text-xs font-mono text-slate-300 hover:border-neonMagenta/50 transition-all">
+                                    Смартфоны и Гаджеты
+                                </button>
+                                <button type="button" data-topic="Железо и ПК" class="radar-topic-chip px-4 py-2.5 rounded-lg border border-white/10 bg-void/80 text-xs font-mono text-slate-300 hover:border-neonLime/50 transition-all">
+                                    Железо и ПК
+                                </button>
+                                <button type="button" data-topic="IT и Инфобез" class="radar-topic-chip px-4 py-2.5 rounded-lg border border-white/10 bg-void/80 text-xs font-mono text-slate-300 hover:border-neonCyan/50 transition-all">
+                                    IT и Инфобез
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="button" id="run-radar-btn" class="w-full py-4 px-6 cyber-clip-sm bg-neonMagenta hover:bg-neonCyan text-white hover:text-void font-display font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 mt-4">
+                            <span>Синхронизировать подборку</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="radar-results-wrapper" class="pt-8 border-t border-neonCyan/20">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="font-mono text-xs uppercase tracking-wider text-neonLime">
+                            ◈ ТОП-3 СОВПАДЕНИЯ ПО ТЕХНО-РАДАРУ
+                        </div>
+                        <span class="font-mono text-xs text-cyberMuted hidden sm:inline">REAL-TIME MATCH ENGINE</span>
+                    </div>
+                    <div id="radar-results-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         4. ЛЕНТА ТЕХНО-СТАТЕЙ
+         ====================================================================== -->
+    <section id="feed" class="relative z-10 py-16 sm:py-24 px-4 sm:px-8 border-t border-neonCyan/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-3xl mb-10">
+                <div class="font-mono text-xs text-neonCyan uppercase tracking-widest mb-2">
+                    ◈ БАЗА ЗНАНИЙ // ЛЕНТА ТЕХНО-СТАТЕЙ
+                </div>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white leading-tight">
+                    Свежие разборы из <span class="text-neonCyan neon-text-cyan">техно-Telegram</span>
+                </h2>
+                <p class="text-cyberMuted text-sm sm:text-base mt-3 leading-relaxed">
+                    Отборные статьи, инсайды и технические обзоры из популярных каналов и блогов. Фильтруйте по темам, источникам и форматам, сохраняйте в закладки или открывайте в окне чтения.
+                </p>
+            </div>
+
+            <div class="cyber-panel rounded-2xl p-4 sm:p-5 mb-8 space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+                    <div class="md:col-span-5 relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-neonCyan font-mono text-sm">&gt;_</span>
+                        <input id="search-input" type="text" placeholder="Поиск по статьям, тегам и @каналам..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-void border border-neonCyan/25 focus:border-neonCyan focus:outline-none text-sm text-white placeholder-cyberMuted transition-colors">
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <select id="filter-category" class="w-full px-3.5 py-3 rounded-xl bg-void border border-white/15 focus:border-neonCyan focus:outline-none text-sm text-slate-200 transition-colors">
+                            <option value="all">Все темы</option>
+                            <option value="ИИ и Нейросети">ИИ и Нейросети</option>
+                            <option value="Смартфоны и Гаджеты">Смартфоны и Гаджеты</option>
+                            <option value="Железо и ПК">Железо и ПК</option>
+                            <option value="IT и Инфобез">IT и Инфобез</option>
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <select id="filter-channel" class="w-full px-3.5 py-3 rounded-xl bg-void border border-white/15 focus:border-neonMagenta focus:outline-none text-sm text-slate-200 font-mono transition-colors">
+                            <option value="all">Все каналы</option>
+                            <option value="@rozetked">@rozetked</option>
+                            <option value="@wylsared">@wylsared</option>
+                            <option value="@exploitex">@exploitex</option>
+                            <option value="@denissexy">@denissexy</option>
+                            <option value="@habr_com">@habr_com</option>
+                            <option value="@prohitec">@prohitec</option>
+                            <option value="@droidergram">@droidergram</option>
+                            <option value="@d_code">@d_code</option>
+                            <option value="@iPhonesRu">@iPhonesRu</option>
+                            <option value="@seeallochnaya">@seeallochnaya</option>
+                            <option value="@addmeto">@addmeto</option>
+                            <option value="@techsparks">@techsparks</option>
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <select id="filter-format" class="w-full px-3.5 py-3 rounded-xl bg-void border border-white/15 focus:border-neonLime focus:outline-none text-sm text-slate-200 transition-colors">
+                            <option value="all">Любой формат</option>
+                            <option value="Инсайд">Инсайд</option>
+                            <option value="Обзор">Обзор</option>
+                            <option value="Гайд / Разбор">Гайд / Разбор</option>
+                            <option value="Мнение">Мнение</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 text-xs font-mono text-cyberMuted">
+                    <div>ACTIVE NODES FOUND: <span id="articles-counter" class="text-neonCyan font-bold">12</span></div>
+                    <button type="button" id="clear-filters-btn" class="text-neonMagenta hover:underline hidden">Сбросить фильтры ×</button>
+                </div>
+            </div>
+
+            <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         5. ПОДБОР СМАРТФОНОВ (2018–2026: OZON, М.ВИДЕО, TAOBAO, GOOFISH, АВИТО)
+         ====================================================================== -->
+    <section id="devices" class="relative z-10 py-16 sm:py-24 px-4 sm:px-8 border-t border-neonGold/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <div class="font-mono text-xs text-neonGold uppercase tracking-widest mb-2">
+                        ◈ HARDWARE MATRIX // СМАРТФОНЫ С 2018 ГОДА
+                    </div>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-white leading-tight">
+                        Подбор смартфонов: <span class="text-neonCyan neon-text-cyan">б/у</span> и <span class="text-neonMagenta neon-text-magenta">магазины</span>
+                    </h2>
+                    <p class="text-cyberMuted text-sm sm:text-base mt-3 max-w-3xl leading-relaxed">
+                        Модели с 2018 года на площадках <span class="text-neonCyan font-mono">OZON</span>, <span class="text-neonMagenta font-mono">М.Видео</span>, <span class="text-neonGold font-mono">Taobao</span>, <span class="text-purple-300 font-mono">Goofish</span> и <span class="text-neonLime font-mono">Авито б/у</span>. Выбирайте бренд, площадку, год выпуска и лимит бюджета.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-2" id="market-filter-group">
+                    <button type="button" data-market="all" class="market-tab-btn active px-4 py-2.5 rounded-lg bg-neonGold text-void font-mono font-bold text-xs transition-all">
+                        Все модели
+                    </button>
+                    <button type="button" data-market="samsung" class="market-tab-btn px-4 py-2.5 rounded-lg bg-cyberPanel border border-neonCyan/30 text-neonCyan hover:border-neonCyan font-mono text-xs transition-all">
+                        Samsung
+                    </button>
+                    <button type="button" data-market="oneplus" class="market-tab-btn px-4 py-2.5 rounded-lg bg-cyberPanel border border-neonCyan/30 text-neonCyan hover:border-neonCyan font-mono text-xs transition-all">
+                        OnePlus (с 2018)
+                    </button>
+                    <button type="button" data-market="xiaomi" class="market-tab-btn px-4 py-2.5 rounded-lg bg-cyberPanel border border-neonLime/30 text-neonLime hover:border-neonLime font-mono text-xs transition-all">
+                        Xiaomi / Redmi / POCO
+                    </button>
+                    <button type="button" data-market="huawei" class="market-tab-btn px-4 py-2.5 rounded-lg bg-cyberPanel border border-neonMagenta/30 text-neonMagenta hover:border-neonMagenta font-mono text-xs transition-all">
+                        Huawei
+                    </button>
+                    <button type="button" data-market="meizu" class="market-tab-btn px-4 py-2.5 rounded-lg bg-cyberPanel border border-neonViolet/30 text-purple-300 hover:border-neonViolet font-mono text-xs transition-all">
+                        Meizu
+                    </button>
+                    <button type="button" data-market="oppo" class="market-tab-btn px-4 py-2.5 rounded-lg bg-cyberPanel border border-neonLime/30 text-neonLime hover:border-neonLime font-mono text-xs transition-all">
+                        OPPO
+                    </button>
+                    <button type="button" data-market="vivo" class="market-tab-btn px-4 py-2.5 rounded-lg bg-cyberPanel border border-neonCyan/30 text-neonCyan hover:border-neonCyan font-mono text-xs transition-all">
+                        vivo
+                    </button>
+                    <button type="button" data-market="apple" class="market-tab-btn px-4 py-2.5 rounded-lg bg-cyberPanel border border-white/20 text-slate-200 hover:border-white font-mono text-xs transition-all">
+                        iPhone
+                    </button>
+                    <button type="button" data-market="budget-retail" class="market-tab-btn px-4 py-2.5 rounded-lg bg-cyberPanel border border-neonMagenta/30 text-neonMagenta hover:border-neonMagenta font-mono text-xs transition-all">
+                        Бюджетки до 20к (маг.)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Быстрый подбор по сценариям -->
+            <div class="cyber-panel rounded-2xl p-5 sm:p-6 mb-6 border border-neonCyan/30">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="font-mono text-xs text-neonCyan uppercase tracking-wider">
+                            ◈ INSTANT DROP HUNTER // БЫСТРЫЙ ПОИСК СМАРТФОНА (2018–2026)
+                        </div>
+                        <div id="hunter-recommendation-text" class="text-xs sm:text-sm text-slate-200">
+                            Выберите сценарий и площадку — система сразу подсветит подходящие модели с 2018 года с учётом вашего бюджета.
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 shrink-0" id="hunter-preset-group">
+                        <button type="button" data-preset="camera-pro" class="hunter-preset-btn px-3.5 py-2 rounded-lg bg-void border border-neonMagenta/40 hover:border-neonMagenta text-neonMagenta font-mono text-xs transition-all">
+                            📷 Топ-камера
+                        </button>
+                        <button type="button" data-preset="china-hunt" class="hunter-preset-btn px-3.5 py-2 rounded-lg bg-void border border-neonCyan/40 hover:border-neonCyan text-neonCyan font-mono text-xs transition-all">
+                            🐉 Охота в Китае (Taobao / Goofish)
+                        </button>
+                        <button type="button" data-preset="retail-safe" class="hunter-preset-btn px-3.5 py-2 rounded-lg bg-void border border-neonLime/40 hover:border-neonLime text-neonLime font-mono text-xs transition-all">
+                            🛡️ Гарантия OZON / М.Видео
+                        </button>
+                        <button type="button" data-preset="retro-2018" class="hunter-preset-btn px-3.5 py-2 rounded-lg bg-void border border-neonGold/40 hover:border-neonGold text-neonGold font-mono text-xs transition-all">
+                            🕰️ Классика с 2018 года
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Фильтры по площадке, году и бюджету -->
+            <div class="cyber-panel rounded-2xl p-5 sm:p-6 mb-8 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2" id="condition-filter-group">
+                        <span class="font-mono text-xs text-cyberMuted mr-1">Площадка:</span>
+                        <button type="button" data-condition="all" class="condition-tab-btn active px-3.5 py-1.5 rounded-lg bg-neonCyan text-void font-mono font-bold text-xs transition-all">
+                            Все площадки
+                        </button>
+                        <button type="button" data-condition="ozon" class="condition-tab-btn px-3.5 py-1.5 rounded-lg bg-void border border-neonCyan/30 text-neonCyan hover:border-neonCyan font-mono text-xs transition-all">
+                            OZON
+                        </button>
+                        <button type="button" data-condition="mvideo" class="condition-tab-btn px-3.5 py-1.5 rounded-lg bg-void border border-neonMagenta/30 text-neonMagenta hover:border-neonMagenta font-mono text-xs transition-all">
+                            М.Видео
+                        </button>
+                        <button type="button" data-condition="taobao" class="condition-tab-btn px-3.5 py-1.5 rounded-lg bg-void border border-neonGold/30 text-neonGold hover:border-neonGold font-mono text-xs transition-all">
+                            Taobao
+                        </button>
+                        <button type="button" data-condition="goofish" class="condition-tab-btn px-3.5 py-1.5 rounded-lg bg-void border border-neonViolet/30 text-purple-300 hover:border-neonViolet font-mono text-xs transition-all">
+                            Goofish (Xianyu)
+                        </button>
+                        <button type="button" data-condition="used" class="condition-tab-btn px-3.5 py-1.5 rounded-lg bg-void border border-neonLime/30 text-neonLime hover:border-neonLime font-mono text-xs transition-all">
+                            Авито б/у
+                        </button>
+                    </div>
+
+                    <span id="devices-counter" class="font-mono text-xs text-cyberMuted">Показано: 0</span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+                    <div class="flex flex-wrap items-center gap-2" id="year-filter-group">
+                        <span class="font-mono text-xs text-cyberMuted mr-1">Год выпуска (с 2018):</span>
+                        <button type="button" data-year="2018" class="year-tab-btn active px-3 py-1.5 rounded-lg bg-neonLime text-void font-mono font-bold text-xs transition-all">
+                            2018–2026 (все)
+                        </button>
+                        <button type="button" data-year="2018-2021" class="year-tab-btn px-3 py-1.5 rounded-lg bg-void border border-white/15 hover:border-neonLime text-slate-200 font-mono text-xs transition-all">
+                            2018–2021
+                        </button>
+                        <button type="button" data-year="2022-2024" class="year-tab-btn px-3 py-1.5 rounded-lg bg-void border border-white/15 hover:border-neonLime text-slate-200 font-mono text-xs transition-all">
+                            2022–2024
+                        </button>
+                        <button type="button" data-year="2025-2026" class="year-tab-btn px-3 py-1.5 rounded-lg bg-void border border-white/15 hover:border-neonLime text-slate-200 font-mono text-xs transition-all">
+                            2025–2026
+                        </button>
+                    </div>
+                    <span class="font-mono text-[11px] text-neonLime">БАЗА С 2018 ГОДА</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-white/10">
+                    <label for="device-budget-slider" class="font-mono text-xs uppercase tracking-wider text-slate-200">
+                        ◈ ЛИМИТ БЮДЖЕТА ДЛЯ ПОДБОРА
+                    </label>
+                    <span id="device-budget-label" class="px-3 py-1 rounded bg-neonGold/15 border border-neonGold/40 text-neonGold font-mono text-xs font-bold self-start sm:self-auto">
+                        До 90 000 ₽
+                    </span>
+                </div>
+                <input id="device-budget-slider" type="range" min="10000" max="90000" step="5000" value="90000" class="radar-slider">
+                <div class="flex justify-between font-mono text-[11px] text-cyberMuted mt-1">
+                    <span>10 000 ₽</span>
+                    <span>30 000 ₽</span>
+                    <span>50 000 ₽</span>
+                    <span>90 000 ₽</span>
+                </div>
+            </div>
+
+            <div id="devices-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         6. ВИДЕОРОЛИКИ: ВСЕ ВИДЕО, СНГ БЛОГЕРЫ И АМЕРИКАНСКИЕ БЛОГЕРЫ
+         ====================================================================== -->
+    <section id="videos" class="relative z-10 py-16 sm:py-24 px-4 sm:px-8 border-t border-neonCyan/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <div class="font-mono text-xs text-neonCyan uppercase tracking-widest mb-2">
+                        ◈ VIDEO STREAM // YOUTUBE, SHORTS &amp; TIKTOK
+                    </div>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-white leading-tight">
+                        Видеоролики: <span class="text-neonCyan neon-text-cyan">Все видео</span>, <span class="text-neonLime neon-text-lime">СНГ</span> и <span class="text-neonMagenta neon-text-magenta">Американские блогеры</span>
+                    </h2>
+                    <p class="text-cyberMuted text-sm sm:text-base mt-3 max-w-3xl leading-relaxed">
+                        Вкладка <strong>«Все видео»</strong> объединяет горизонтальные видео и короткие ролики Shorts / TikTok от авторов из СНГ и американских техноблогеров. Если встроенный плеер выдаёт «Ошибка 153», нажмите кнопку быстрой ссылки или откройте видео напрямую.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-2.5" id="video-region-tabs">
+                    <button type="button" data-region="all" class="video-region-btn active px-5 py-2.5 rounded-lg bg-neonCyan text-void font-mono font-bold text-xs transition-all">
+                        🌐 Все видео
+                    </button>
+                    <button type="button" data-region="cis" class="video-region-btn px-5 py-2.5 rounded-lg bg-cyberPanel border border-neonLime/40 text-neonLime hover:border-neonLime font-mono text-xs transition-all">
+                        🇷🇺 СНГ блогеры
+                    </button>
+                    <button type="button" data-region="us" class="video-region-btn px-5 py-2.5 rounded-lg bg-cyberPanel border border-neonMagenta/40 text-neonMagenta hover:border-neonMagenta font-mono text-xs transition-all">
+                        🇺🇸 Американские блогеры
+                    </button>
+                </div>
+            </div>
+
+            <div class="cyber-panel rounded-2xl p-4 sm:p-5 mb-8 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2" id="video-platform-group">
+                    <span class="font-mono text-xs text-cyberMuted mr-1">Формат / Платформа:</span>
+                    <button type="button" data-platform="all" class="video-platform-btn active px-3.5 py-2 rounded-lg bg-neonCyan text-void font-mono font-bold text-xs transition-all">
+                        Все ролики
+                    </button>
+                    <button type="button" data-platform="youtube" class="video-platform-btn px-3.5 py-2 rounded-lg bg-void border border-white/15 hover:border-neonCyan text-slate-200 font-mono text-xs transition-all">
+                        Горизонтальные (YouTube)
+                    </button>
+                    <button type="button" data-platform="tiktok" class="video-platform-btn px-3.5 py-2 rounded-lg bg-void border border-white/15 hover:border-neonMagenta text-slate-200 font-mono text-xs transition-all">
+                        Shorts / TikTok
+                    </button>
+                </div>
+
+                <div class="font-mono text-xs text-cyberMuted">
+                    Активная вкладка: <span id="video-active-tab-label" class="text-neonCyan font-bold">Все видео</span> • <span id="videos-counter" class="text-neonCyan font-bold">0</span>
+                </div>
+            </div>
+
+            <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         7. ВЫБОР РЕДАКЦИИ
+         ====================================================================== -->
+    <section id="editorial" class="relative z-10 py-16 sm:py-24 px-4 sm:px-8 border-t border-neonMagenta/15">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <div class="font-mono text-xs text-neonMagenta uppercase tracking-widest mb-2">
+                        ◈ ВЫБОР РЕДАКЦИИ // РЕЙТИНГ НЕДЕЛИ
+                    </div>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">
+                        Главные тексты по версии <span class="text-neonMagenta neon-text-magenta">PHOTUKE.TECH</span>
+                    </h2>
+                </div>
+
+                <div class="flex flex-wrap gap-2" id="editorial-tabs">
+                    <button type="button" data-tab="editors" class="ed-tab-btn active px-4 py-2.5 rounded-lg bg-neonCyan text-void font-mono font-bold text-xs transition-all">
+                        Топ-3 по мнению редакции
+                    </button>
+                    <button type="button" data-tab="discussed" class="ed-tab-btn px-4 py-2.5 rounded-lg bg-cyberPanel border border-white/15 text-slate-300 hover:border-neonMagenta hover:text-neonMagenta font-mono text-xs transition-all">
+                        Самые обсуждаемые в Telegram
+                    </button>
+                    <button type="button" data-tab="weekend" class="ed-tab-btn px-4 py-2.5 rounded-lg bg-cyberPanel border border-white/15 text-slate-300 hover:border-neonLime hover:text-neonLime font-mono text-xs transition-all">
+                        Лучшие лонгриды на выходные
+                    </button>
+                </div>
+            </div>
+
+            <div id="editorial-ranking-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         8. ПРИНЦИПЫ РАБОТЫ И TELEGRAM @PHOTUKE_TECH
+         ====================================================================== -->
+    <section id="how-it-works" class="relative z-10 py-16 sm:py-24 px-4 sm:px-8 border-t border-neonLime/15">
+        <div class="max-w-7xl mx-auto space-y-12">
+            <div class="max-w-3xl">
+                <div class="font-mono text-xs text-neonLime uppercase tracking-widest mb-2">
+                    ◈ PROTOCOL // ПРИНЦИПЫ ОТБОРА
+                </div>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">
+                    Как работает <span class="text-neonLime neon-text-lime">PHOTUKE.TECH</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="cyber-panel cyber-clip-card p-6 space-y-3">
+                    <div class="font-mono text-xs text-neonCyan">01 // БЕЗ КЛИКБЕЙТА</div>
+                    <h3 class="font-display font-bold text-lg text-white">Факты вместо эмоций</h3>
+                    <p class="text-sm text-cyberMuted leading-relaxed">
+                        Отбираем разборы с конкретными цифрами, тестами и техническим контекстом из проверенных Telegram-каналов и блогов.
+                    </p>
+                </div>
+                <div class="cyber-panel cyber-clip-card p-6 space-y-3">
+                    <div class="font-mono text-xs text-neonMagenta">02 // РАДАР ПОД ТЕМП</div>
+                    <h3 class="font-display font-bold text-lg text-white">Подбор под задачу</h3>
+                    <p class="text-sm text-cyberMuted leading-relaxed">
+                        Нужен быстрый бриф на 5 минут перед встречей или глубокий лонгрид на вечер — радар подстраивается под ваш фокус.
+                    </p>
+                </div>
+                <div class="cyber-panel cyber-clip-card p-6 space-y-3">
+                    <div class="font-mono text-xs text-neonLime">03 // ЛОКАЛЬНЫЕ ЗАКЛАДКИ</div>
+                    <h3 class="font-display font-bold text-lg text-white">Никакого лишнего трекинга</h3>
+                    <p class="text-sm text-cyberMuted leading-relaxed">
+                        Сохранённые статьи хранятся прямо в вашем браузере — возвращайтесь к ним в один клик в любое время.
+                    </p>
+                </div>
+            </div>
+
+            <div class="cyber-panel cyber-clip-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <div class="font-mono text-xs text-neonCyan uppercase">◈ TELEGRAM STREAM // ЕЖЕДНЕВНЫЙ ПОТОК</div>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-white">
+                        Следите за обновлениями в <span class="text-neonCyan neon-text-cyan">@photuke_tech</span>
+                    </h3>
+                    <p class="text-sm text-cyberMuted max-w-2xl">
+                        Короткие выжимки по железу, ИИ-инструментам, софту и свежим ценам на гаджеты без информационного мусора.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
+                    <button type="button" id="copy-tg-tag-btn" class="px-4 py-3 rounded-lg bg-void border border-neonCyan/40 hover:border-neonCyan font-mono text-xs text-neonCyan transition-all">
+                        Копировать @photuke_tech ⧉
+                    </button>
+                    <a href="https://t.me/photuke_tech" target="_blank" rel="noopener noreferrer" class="px-5 py-3 cyber-clip-sm bg-neonCyan hover:bg-neonLime text-void font-display font-bold text-xs transition-all">
+                        Открыть Telegram →
+                    </a>
+                </div>
+            </div>
+
+            <footer class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-cyberMuted">
+                <div>
+                    <span class="text-white font-bold">PHOTUKE.TECH</span> • Техно-медиа, подбор смартфонов и видеоролики
+                </div>
+                <div class="flex items-center gap-4">
+                    <button type="button" id="footer-bookmarks-btn" class="hover:text-neonMagenta transition-colors">
+                        ★ Закладки (<span id="footer-bookmarks-count">0</span>)
+                    </button>
+                    <span>•</span>
+                    <a href="#top" class="hover:text-neonCyan transition-colors">Наверх ↑</a>
+                </div>
+            </footer>
+        </div>
+    </section>
+
+    <!-- Мобильная нижняя панель -->
+    <nav id="mobile-bottom-dock" aria-label="Быстрая навигация на смартфоне" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-3 pb-3 pt-2 bg-void/90 backdrop-blur-xl border-t border-neonCyan/25">
+        <div class="max-w-md mx-auto grid grid-cols-5 gap-1.5 bg-cyberPanel/95 border border-neonCyan/25 rounded-2xl p-1.5">
+            <a href="#radar" class="mobile-dock-link flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-mono text-slate-200 hover:bg-neonCyan/15 hover:text-neonCyan transition-all">
+                <span class="text-sm leading-none mb-1 text-neonCyan">◈</span>
+                <span>Радар</span>
+            </a>
+            <a href="#feed" class="mobile-dock-link flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-mono text-slate-200 hover:bg-neonCyan/15 hover:text-neonCyan transition-all">
+                <span class="text-sm leading-none mb-1 text-neonMagenta">⚡</span>
+                <span>Лента</span>
+            </a>
+            <a href="#devices" class="mobile-dock-link flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-mono text-slate-200 hover:bg-neonGold/15 hover:text-neonGold transition-all">
+                <span class="text-sm leading-none mb-1 text-neonGold">📱</span>
+                <span>Гаджеты</span>
+            </a>
+            <a href="#videos" class="mobile-dock-link flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-mono text-slate-200 hover:bg-neonLime/15 hover:text-neonLime transition-all">
+                <span class="text-sm leading-none mb-1 text-neonLime">▶</span>
+                <span>Видео</span>
+            </a>
+            <button type="button" id="dock-bookmarks-btn" class="flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-mono text-slate-200 hover:bg-neonMagenta/15 hover:text-neonMagenta transition-all">
+                <span class="text-sm leading-none mb-1 text-neonMagenta">★</span>
+                <span>База</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Модальное окно чтения статьи -->
+    <div id="reader-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cyberPanel border border-neonCyan/45 cyber-clip-card max-w-2xl w-full p-6 sm:p-8 relative my-8">
+            <button type="button" id="close-reader-btn" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-void border border-white/15 hover:border-neonMagenta flex items-center justify-center text-slate-300 hover:text-neonMagenta transition-colors font-mono" aria-label="Закрыть статью">
+                ✕
+            </button>
+            <div id="reader-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно разбора смартфона -->
+    <div id="device-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cyberPanel border border-neonGold/45 cyber-clip-card max-w-xl w-full p-6 sm:p-8 relative my-8">
+            <button type="button" id="close-device-btn" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-void border border-white/15 hover:border-neonMagenta flex items-center justify-center text-slate-300 hover:text-neonMagenta transition-colors font-mono" aria-label="Закрыть карточку устройства">
+                ✕
+            </button>
+            <div id="device-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно просмотра видеоролика -->
+    <div id="video-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cyberPanel border border-neonCyan/45 cyber-clip-card max-w-2xl w-full p-6 sm:p-8 relative my-8">
+            <button type="button" id="close-video-btn" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-void border border-white/15 hover:border-neonMagenta flex items-center justify-center text-slate-300 hover:text-neonMagenta transition-colors font-mono" aria-label="Закрыть видео">
+                ✕
+            </button>
+            <div id="video-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно закладок -->
+    <div id="bookmarks-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-cyberPanel border border-neonMagenta/40 cyber-clip-card max-w-xl w-full p-6 sm:p-8 relative">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                <div class="font-display font-bold text-lg text-white">
+                    <span class="text-neonMagenta">★</span> Сохранённые статьи
+                </div>
+                <button type="button" id="close-bookmarks-btn" class="w-9 h-9 rounded-lg bg-void border border-white/15 hover:border-neonCyan flex items-center justify-center text-slate-300 font-mono">
+                    ✕
+                </button>
+            </div>
+            <div id="bookmarks-list" class="py-5 space-y-3 max-h-[60vh] overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно «Предложить пост» -->
+    <div id="suggest-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-cyberPanel border border-neonCyan/40 cyber-clip-card max-w-lg w-full p-6 sm:p-8 relative">
+            <button type="button" id="close-suggest-btn" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-void border border-white/15 hover:border-neonMagenta flex items-center justify-center text-slate-300 font-mono">
+                ✕
+            </button>
+            <span class="font-mono text-xs text-neonCyan uppercase">◈ CONTRIBUTE // ВНЕСТИ ВКЛАД</span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1">Предложить статью или канал</h3>
+            <p class="text-cyberMuted text-xs sm:text-sm mt-2">
+                Нашли сильный разбор в техно-Telegram? Отправьте ссылку — редакция <span class="text-neonCyan">PHOTUKE.TECH</span> проверит материал и добавит в ленту.
+            </p>
+            <form id="suggest-form" class="mt-5 space-y-4">
+                <div>
+                    <label class="block font-mono text-[11px] text-slate-300 mb-1.5">ССЫЛКА НА ПОСТ ИЛИ @КАНАЛ</label>
+                    <input type="text" required placeholder="https://t.me/channel/1234" class="w-full px-4 py-3 rounded-xl bg-void border border-white/15 focus:border-neonCyan focus:outline-none text-sm text-white">
+                </div>
+                <div>
+                    <label class="block font-mono text-[11px] text-slate-300 mb-1.5">ТЕМАТИКА</label>
+                    <select class="w-full px-4 py-3 rounded-xl bg-void border border-white/15 focus:border-neonCyan focus:outline-none text-sm text-white">
+                        <option>ИИ и Нейросети</option>
+                        <option>Смартфоны и Гаджеты</option>
+                        <option>Железо и ПК</option>
+                        <option>IT и Инфобез</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-mono text-[11px] text-slate-300 mb-1.5">ПОЧЕМУ ЭТО СТОИТ ПРОЧИТАТЬ (КРАТКО)</label>
+                    <textarea rows="3" placeholder="Например: отличный разбор тестов автономности без маркетинговой шелухи..." class="w-full px-4 py-3 rounded-xl bg-void border border-white/15 focus:border-neonCyan focus:outline-none text-sm text-white"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3.5 cyber-clip-sm bg-neonCyan hover:bg-neonLime text-void font-display font-bold text-xs sm:text-sm transition-all">
+                    Отправить в редакцию →
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. БАЗА СТАТЕЙ
+           ========================================================================== */
+        const articlesDatabase = [
+            {
+                id: 1,
+                title: "Локальные LLM на ноутбуке в 2026: что реально тянет без облака",
+                category: "ИИ и Нейросети",
+                channel: "@exploitex",
+                channelColor: "#75C6D6",
+                format: "Гайд / Разбор",
+                mode: "analysis",
+                readTime: "6 мин",
+                date: "Сегодня, 14:20",
+                lead: "Протестировали квантованные модели на 14B и 32B параметров на ультрабуках с 24 ГБ объединённой памяти. Спойлер: для кода и саммари облако больше не нужно.",
+                metrics: { depth: 82, hype: 90, utility: 95 },
+                tags: ["LLM", "LocalAI", "NPU", "Софт"],
+                tgUrl: "https://t.me/exploitex",
+                paragraphs: [
+                    "Ещё год назад запуск языковой модели уровня GPT-4 на обычном рабочем ноутбуке казался экспериментом для энтузиастов с шумными видеокартами. В 2026 году ситуация радикально изменилась: новые поколения NPU с высокой пропускной способностью памяти позволяют крутить 14-миллиардные модели в комфортном темпе.",
+                    "Главный секрет кроется в 4-битном квантовании формата Q4_K_M и оптимизированных движках вроде llama.cpp и MLX. При таком подходе модель занимает около 9.5 ГБ оперативной памяти, оставляя ресурсы для браузера, редактора кода и мессенджеров.",
+                    "В наших тестах локальная связка хорошо справилась с подсказками по коду, суммаризацией длинных документов и переводом технической документации без подключения к сети."
+                ]
+            },
+            {
+                id: 2,
+                title: "Кремний-углеродные батареи на 7500 мАч: конец эпохи пауэрбанков?",
+                category: "Смартфоны и Гаджеты",
+                channel: "@rozetked",
+                channelColor: "#D492AC",
+                format: "Обзор",
+                mode: "brief",
+                readTime: "4 мин",
+                date: "Сегодня, 12:05",
+                lead: "Толщина корпуса осталась на уровне 7.9 мм, а автономность выросла почти вдвое. Разбираемся, как новая химия анодов изменила смартфоны.",
+                metrics: { depth: 64, hype: 94, utility: 88 },
+                tags: ["Аккумуляторы", "Флагманы", "Инженерия"],
+                tgUrl: "https://t.me/rozetked",
+                paragraphs: [
+                    "Долгие годы индустрия смартфонов упиралась в компромисс между ёмкостью батареи и толщиной корпуса. Переход на кремний-углеродные аноды позволил повысить плотность хранения энергии без раздувания габаритов.",
+                    "На практике смартфон с батареей около 7500 мАч спокойно выдерживает полтора-два дня активной работы с навигацией, камерой и мобильным интернетом, а также лучше переносит прохладную погоду."
+                ]
+            },
+            {
+                id: 3,
+                title: "Почему 16 ГБ видеопамяти стали минимальным порогом для игр и рендера",
+                category: "Железо и ПК",
+                channel: "@prohitec",
+                channelColor: "#A2C77E",
+                format: "Гайд / Разбор",
+                mode: "longread",
+                readTime: "10 мин",
+                date: "Вчера, 21:40",
+                lead: "Сравнили видеокарты с 8, 12 и 16 ГБ VRAM в современных проектах с трассировкой лучей и генерацией кадров.",
+                metrics: { depth: 88, hype: 78, utility: 92 },
+                tags: ["GPU", "VRAM", "СборкаПК", "Тесты"],
+                tgUrl: "https://t.me/prohitec",
+                paragraphs: [
+                    "Покупка видеокарты среднего сегмента с 8 ГБ видеопамяти сегодня быстро превращается в компромисс: текстуры высокого разрешения и буферы трассировки лучей съедают память задолго до исчерпания мощности самого чипа.",
+                    "При нехватке VRAM появляются статтеры и падение показателя 1% Low FPS. Для комфортного запаса на пару лет 16 ГБ выглядят куда спокойнее."
+                ]
+            },
+            {
+                id: 4,
+                title: "Как устроена постквантовая криптография в мессенджерах нового поколения",
+                category: "IT и Инфобез",
+                channel: "@habr_com",
+                channelColor: "#75C6D6",
+                format: "Гайд / Разбор",
+                mode: "longread",
+                readTime: "12 мин",
+                date: "Вчера, 18:15",
+                lead: "Разбираем гибридные протоколы шифрования и объясняем, зачем защищать переписку от будущих квантовых атак уже сейчас.",
+                metrics: { depth: 96, hype: 72, utility: 84 },
+                tags: ["Криптография", "Безопасность", "Протоколы"],
+                tgUrl: "https://t.me/habr_com",
+                paragraphs: [
+                    "Даже если мощные квантовые компьютеры появятся через несколько лет, зашифрованный трафик может быть сохранён заранее с расчётом на будущую расшифровку.",
+                    "Гибридные схемы обмена ключами объединяют классические алгоритмы с постквантовыми стандартами, чтобы сохранить защиту даже при компрометации одного из компонентов."
+                ]
+            },
+            {
+                id: 5,
+                title: "ИИ-агенты в браузере: кто реально экономит время, а кто только мешает",
+                category: "ИИ и Нейросети",
+                channel: "@denissexy",
+                channelColor: "#A2C77E",
+                format: "Мнение",
+                mode: "brief",
+                readTime: "5 мин",
+                date: "2 дня назад",
+                lead: "Делегировали рутину браузерным агентам: сбор таблиц, проверка форм и поиск информации. Честный разбор сильных и слабых сторон.",
+                metrics: { depth: 68, hype: 91, utility: 86 },
+                tags: ["AI-агенты", "Автоматизация", "Продуктивность"],
+                tgUrl: "https://t.me/denissexy",
+                paragraphs: [
+                    "Браузерные агенты хорошо справляются с повторяющимся сбором данных и заполнением однотипных форм, но в сложных сценариях с нестандартными интерфейсами и платежами без контроля человека оставлять их рано."
+                ]
+            },
+            {
+                id: 6,
+                title: "Инсайд: производители дисплеев уменьшают рамки вокруг экрана до 1.1 мм",
+                category: "Смартфоны и Гаджеты",
+                channel: "@wylsared",
+                channelColor: "#75C6D6",
+                format: "Инсайд",
+                mode: "brief",
+                readTime: "3 мин",
+                date: "2 дня назад",
+                lead: "Новая технология упаковки шлейфов позволяет сделать нижнюю рамку смартфона сопоставимой с боковыми.",
+                metrics: { depth: 45, hype: 93, utility: 70 },
+                tags: ["Дисплеи", "Инсайды", "Дизайн"],
+                tgUrl: "https://t.me/wylsared",
+                paragraphs: [
+                    "За счёт более компактного изгиба шлейфа драйвера дисплея инженеры сокращают нижний отступ и выравнивают толщину рамки по всему периметру экрана."
+                ]
+            },
+            {
+                id: 7,
+                title: "Тёмная тема и OLED-шим: как настроить экран, чтобы глаза не уставали к вечеру",
+                category: "Смартфоны и Гаджеты",
+                channel: "@droidergram",
+                channelColor: "#A2C77E",
+                format: "Гайд / Разбор",
+                mode: "analysis",
+                readTime: "7 мин",
+                date: "3 дня назад",
+                lead: "Разбираем частоту ШИМ, режимы снижения мерцания и мягкий контраст для комфортного чтения в темноте.",
+                metrics: { depth: 76, hype: 65, utility: 97 },
+                tags: ["OLED", "Здоровье", "Гайд", "Экраны"],
+                tgUrl: "https://t.me/droidergram",
+                paragraphs: [
+                    "При чтении в темноте глазам часто мешает не только мерцание на низкой яркости, но и слишком резкий контраст чисто чёрного фона и ярко-белого текста. Тёмно-графитовый фон и умеренная яркость читаются спокойнее."
+                ]
+            },
+            {
+                id: 8,
+                title: "Современные SSD PCIe 5.0: где они реально нужны, а где хватит PCIe 4.0",
+                category: "Железо и ПК",
+                channel: "@d_code",
+                channelColor: "#75C6D6",
+                format: "Обзор",
+                mode: "analysis",
+                readTime: "8 мин",
+                date: "3 дня назад",
+                lead: "Смотрим на скорости чтения, нагрев контроллеров и реальную пользу в повседневных задачах, играх и монтаже.",
+                metrics: { depth: 85, hype: 74, utility: 90 },
+                tags: ["SSD", "PCIe5", "Охлаждение", "Железо"],
+                tgUrl: "https://t.me/d_code",
+                paragraphs: [
+                    "В обычных задачах и большинстве игр разница между быстрым PCIe 4.0 и PCIe 5.0 минимальна, зато при работе с большими архивами, видеопотоками и локальными моделями накопитель требует хорошего радиатора."
+                ]
+            },
+            {
+                id: 9,
+                title: "Безопасность расширений браузера: что проверить в списке установленных плагинов",
+                category: "IT и Инфобез",
+                channel: "@seeallochnaya",
+                channelColor: "#A2C77E",
+                format: "Инсайд",
+                mode: "analysis",
+                readTime: "7 мин",
+                date: "4 дня назад",
+                lead: "Разбираем, какие права получают расширения в браузере и почему полезно периодически ревизовать список плагинов.",
+                metrics: { depth: 89, hype: 87, utility: 96 },
+                tags: ["Браузеры", "Приватность", "Аудит"],
+                tgUrl: "https://t.me/seeallochnaya",
+                paragraphs: [
+                    "Расширения могут взаимодействовать с содержимым страниц, поэтому стоит оставлять только нужные инструменты и разделять рабочие и личные профили браузера."
+                ]
+            },
+            {
+                id: 10,
+                title: "Складные смартфоны: почему они стали тоньше и практичнее в повседневной жизни",
+                category: "Смартфоны и Гаджеты",
+                channel: "@addmeto",
+                channelColor: "#D492AC",
+                format: "Обзор",
+                mode: "analysis",
+                readTime: "6 мин",
+                date: "4 дня назад",
+                lead: "Обновлённые шарниры и более тонкие конструкции позволили приблизить складные модели к обычным смартфонам.",
+                metrics: { depth: 72, hype: 88, utility: 81 },
+                tags: ["Foldables", "Шарниры", "Инженерия"],
+                tgUrl: "https://t.me/addmeto",
+                paragraphs: [
+                    "Уменьшение толщины в сложенном виде и более аккуратный шарнир сделали складной формат удобнее для ношения в кармане и работы с текстом и таблицами."
+                ]
+            },
+            {
+                id: 11,
+                title: "Домашний NAS на Mini-PC: собираем тихое хранилище для архивов и бэкапов",
+                category: "Железо и ПК",
+                channel: "@techsparks",
+                channelColor: "#75C6D6",
+                format: "Гайд / Разбор",
+                mode: "longread",
+                readTime: "9 мин",
+                date: "5 дней назад",
+                lead: "Как организовать резервные копии фото и проектов на компактном ПК с низким энергопотреблением.",
+                metrics: { depth: 84, hype: 70, utility: 94 },
+                tags: ["NAS", "MiniPC", "Бэкапы", "Homelab"],
+                tgUrl: "https://t.me/techsparks",
+                paragraphs: [
+                    "Компактный Mini-PC в связке с внешними или внутренними накопителями и регулярными снапшотами помогает хранить архивы под собственным контролем."
+                ]
+            },
+            {
+                id: 12,
+                title: "Как выбирать смартфон между вторичным рынком и магазинами",
+                category: "Смартфоны и Гаджеты",
+                channel: "@iPhonesRu",
+                channelColor: "#D8BA70",
+                format: "Мнение",
+                mode: "brief",
+                readTime: "5 мин",
+                date: "5 дней назад",
+                lead: "Сравниваем выгоду б/у рынка, китайских площадок и розничных магазинов с гарантией под разные задачи.",
+                metrics: { depth: 66, hype: 85, utility: 93 },
+                tags: ["Покупка", "Рынок2026", "Советы"],
+                tgUrl: "https://t.me/iPhonesRu",
+                paragraphs: [
+                    "На б/у рынке и китайских площадках можно найти сильные модели по выгодной цене, если внимательно проверять состояние и версию, а розница даёт понятную гарантию и свежую батарею."
+                ]
+            }
+        ];
+
+        const editorialRankings = {
+            editors: [
+                { rank: "01", articleId: 1, reason: "Практичный технический разбор без лишнего хайпа: чётко показано, какие локальные модели реально запускаются на ноутбуках." },
+                { rank: "02", articleId: 7, reason: "Полезная инструкция для тех, кто много читает с экрана и хочет снизить зрительную усталость вечером." },
+                { rank: "03", articleId: 3, reason: "Наглядные выводы по объёму видеопамяти помогут не ошибиться при выборе видеокарты." }
+            ],
+            discussed: [
+                { rank: "01", articleId: 2, reason: "Большие батареи в тонких корпусах стабильно вызывают живой интерес у любителей автономности." },
+                { rank: "02", articleId: 5, reason: "Читатели активно обсуждают реальную пользу и ограничения браузерных ИИ-агентов." },
+                { rank: "03", articleId: 12, reason: "Спор о том, что выгоднее — проверенная вторичка, китайские витрины или покупка в магазине." }
+            ],
+            weekend: [
+                { rank: "01", articleId: 4, reason: "Спокойный и глубокий разбор постквантовой криптографии для вдумчивого чтения." },
+                { rank: "02", articleId: 11, reason: "Пошаговый гид по организации домашнего хранилища и резервных копий." },
+                { rank: "03", articleId: 8, reason: "Разбор накопителей PCIe 5.0 и охлаждения без лишней спешки." }
+            ]
+        };
+
+        /* ==========================================================================
+           2. БАЗА СМАРТФОНОВ (2018–2026: OZON, М.ВИДЕО, TAOBAO, GOOFISH, АВИТО)
+           ========================================================================== */
+        const smartphonesDatabase = [
+            { id: 100, name: "Samsung Galaxy S21 / S20 Ultra (2020–2021)", brand: "samsung", year: 2020, condition: "used", market: "avito", marketLabel: "Samsung • Авито б/у", price: 9800, priceRange: "до 10 000 ₽", badge: "2020–2021 • ДО 10 000 ₽", specs: "120 Гц AMOLED • S21 или S20 Ultra", verdict: "Доступный вход в линейку Galaxy на вторичке: S21 компактнее, S20 Ultra крупнее и с зумом.", pros: ["Хороший экран за свои деньги", "Удобный формат S21 или большой экран S20 Ultra"], cons: ["Возраст моделей — стоит проверить батарею и дисплей"], checkTip: "Осмотрите экран на однородность заливки и проверьте состояние аккумулятора." },
+            { id: 101, name: "Samsung Galaxy S22 (2022)", brand: "samsung", year: 2022, condition: "used", market: "avito", marketLabel: "Samsung • Авито б/у", price: 18500, priceRange: "до 20 000 ₽", badge: "2022 • ДО 20 000 ₽", specs: "6.1\" AMOLED 120 Гц • 50 МП OIS + 3x телевик • IP68", verdict: "Компактный металлический смартфон с влагозащитой IP68 и честным оптическим зумом 3x.", pros: ["Компактный корпус и IP68", "Отдельный телевик 3x"], cons: ["Небольшая ёмкость батареи под активной нагрузкой"], checkTip: "Проверьте работу слотов SIM/eSIM, разъём зарядки и автономность." },
+            { id: 109, name: "Samsung Galaxy S22 Ultra / S23+ (2022–2023)", brand: "samsung", year: 2023, condition: "used", market: "avito", marketLabel: "Samsung • Авито б/у", price: 29500, priceRange: "до 30 000 ₽", badge: "2022–2023 • ДО 30 000 ₽", specs: "S22 Ultra (S Pen + зум) или S23+ (6.6\" + батарея)", verdict: "S22 Ultra подойдёт для стилуса и зума, S23+ — для более ровной автономности.", pros: ["Сильные экраны и камеры", "Выбор между стилусом и большей выносливостью"], cons: ["Крупные габариты обеих моделей"], checkTip: "Проверьте работу S Pen и камер на S22 Ultra, а на S23+ — состояние корпуса и батареи." },
+            { id: 110, name: "Samsung Galaxy S23 (2023)", brand: "samsung", year: 2023, condition: "used", market: "avito", marketLabel: "Samsung • Авито б/у", price: 24500, priceRange: "22 000 – 27 000 ₽", badge: "2023 • ВТОРИЧКА", specs: "Snapdragon 8 Gen 2 • 6.1\" AMOLED 120 Гц • 3x телевик", verdict: "Удачный компактный флагман на вторичке с быстрым процессором и универсальными камерами.", pros: ["Компактность и плавный экран", "Стабильная производительность"], cons: ["На б/у экземплярах стоит оценить остаток АКБ"], checkTip: "Проверьте сканер отпечатка, камеры и состояние батареи." },
+            { id: 102, name: "Samsung Galaxy S24 / S24+ (2024)", brand: "samsung", year: 2024, condition: "used", market: "avito", marketLabel: "Samsung • Авито б/у", price: 32000, priceRange: "26 000 – 38 000 ₽", badge: "2024 • АВИТО Б/У", specs: "AMOLED 120 Гц • 50 МП OIS + 3x зум", verdict: "Яркий дисплей, актуальные функции и долгая поддержка обновлений на вторичном рынке.", pros: ["Яркий экран и долгий софт", "Универсальный набор камер"], cons: ["Разброс цен в зависимости от памяти и состояния"], checkTip: "Сверяйте серийный номер и проверяйте работу всех камер." },
+            { id: 103, name: "Apple iPhone 15 / 16 (2023–2024)", brand: "apple", year: 2024, condition: "used", market: "avito", marketLabel: "iPhone • Авито б/у", price: 38000, priceRange: "28 000 – 48 000 ₽", badge: "2023–2024 • iOS", specs: "USB-C • Dynamic Island • 48 МП камера", verdict: "Удобный вход в экосистему iOS с разъёмом USB-C и стабильной видеосъёмкой.", pros: ["USB-C и Dynamic Island", "Стабильная видеосъёмка"], cons: ["Встречаются аппараты с изношенной батареей"], checkTip: "Проверяйте состояние аккумулятора, историю деталей и работу Face ID." },
+            { id: 104, name: "Samsung Galaxy A17 (2025, OZON)", brand: "samsung", year: 2025, condition: "retail", market: "ozon", marketLabel: "Samsung • OZON", price: 20150, priceRange: "~20 150 ₽ на OZON", badge: "2025 • OZON", specs: "6.7\" AMOLED 90 Гц • 50 МП OIS • 5000 мАч", verdict: "Практичный вариант на OZON с AMOLED-экраном и оптической стабилизацией основной камеры.", pros: ["AMOLED и оптическая стабилизация", "Батарея 5000 мАч"], cons: ["Не рассчитан на тяжёлые игры"], checkTip: "Сверяйте условия доставки и гарантии продавца на OZON." },
+            { id: 105, name: "Redmi Note 17 Pro 5G (2026, OZON)", brand: "xiaomi", year: 2026, condition: "retail", market: "ozon", marketLabel: "Xiaomi / Redmi • OZON", price: 26950, priceRange: "~26 950 ₽ на OZON", badge: "2026 • OZON", specs: "5G • Большая батарея • Защита IP69K", verdict: "Хороший выбор до 30 тысяч на OZON для тех, кому важны автономность и защита корпуса.", pros: ["Высокая степень защиты корпуса", "Уверенная автономность"], cons: ["Графика скромнее игровых линеек"], checkTip: "Выбирайте конфигурацию с достаточным объёмом памяти." },
+            { id: 106, name: "POCO X8 Pro / Galaxy A57 (2026, М.Видео)", brand: "xiaomi", year: 2026, condition: "retail", market: "mvideo", marketLabel: "Xiaomi / POCO • М.Видео", price: 35390, priceRange: "33 500 – 36 000 ₽ в М.Видео", badge: "2026 • М.ВИДЕО", specs: "AMOLED 120 Гц • 8/256 ГБ • Плавный отклик", verdict: "Сбалансированный средний класс в М.Видео: POCO быстрее в играх, Galaxy A57 спокойнее по оболочке.", pros: ["Плавный экран и 256 ГБ памяти", "Гарантия в М.Видео"], cons: ["Цена выше китайских площадок без скидок"], checkTip: "Уточняйте наличие в выбранном магазине и бонусные предложения." },
+            { id: 107, name: "Xiaomi 17T / 17T Pro (2026, М.Видео)", brand: "xiaomi", year: 2026, condition: "retail", market: "mvideo", marketLabel: "Xiaomi • М.Видео", price: 46550, priceRange: "46 500 – 61 000 ₽ в М.Видео", badge: "2026 • М.ВИДЕО", specs: "Телеобъектив • 12/512 ГБ • Быстрая зарядка", verdict: "Субфлагман в М.Видео с полезным зумом, быстрой зарядкой и большим объёмом памяти.", pros: ["Телеобъектив и быстрая зарядка", "Большой запас памяти"], cons: ["Версия Pro ощутимо дороже базовой"], checkTip: "Сравните разницу в цене между базовой 17T и 17T Pro под ваши задачи." },
+            { id: 108, name: "Galaxy S25 Ultra / iPhone 17 (2025, М.Видео)", brand: "samsung", year: 2025, condition: "retail", market: "mvideo", marketLabel: "Samsung / Apple • М.Видео", price: 77490, priceRange: "77 000 – 90 000 ₽ в М.Видео", badge: "2025 • ДО 90 000 ₽", specs: "Флагманские экраны 120 Гц • Топовые камеры", verdict: "Флагманский уровень в крупной рознице до 90 тысяч рублей с официальной гарантией.", pros: ["Топовые камеры и дисплеи", "Розничная гарантия"], cons: ["Высокая цена"], checkTip: "Проверяйте комплектацию и модификацию памяти при выдаче." },
+            { id: 111, name: "Xiaomi Redmi Note 15 (2025–2026, OZON)", brand: "xiaomi", year: 2025, condition: "retail", market: "ozon", marketLabel: "Xiaomi / Redmi • OZON", price: 19990, priceRange: "от 19 990 ₽ на OZON", badge: "2025 • ДО 20 000 ₽", specs: "AMOLED FHD+ • 8 ГБ ОЗУ • Двойная камера", verdict: "Аккуратный смартфон до 20 тысяч на OZON с AMOLED-экраном и 8 ГБ оперативной памяти.", pros: ["AMOLED-экран и 8 ГБ ОЗУ", "Доступная цена"], cons: ["Средняя автономность в сравнении со сверх-бюджетниками"], checkTip: "Сравнивайте цены продавцов и рейтинг магазина на OZON." },
+            { id: 112, name: "Samsung Galaxy A17 8/256 ГБ (2025, М.Видео)", brand: "samsung", year: 2025, condition: "retail", market: "mvideo", marketLabel: "Samsung • М.Видео", price: 18900, priceRange: "17 500 – 20 000 ₽ в М.Видео", badge: "2025 • ДО 20 000 ₽", specs: "6.7\" AMOLED 90 Гц • 8/256 ГБ • 50 МП OIS", verdict: "Вариант до 20 тысяч в М.Видео с накопителем 256 ГБ, AMOLED-экраном и привычной оболочкой.", pros: ["256 ГБ памяти и AMOLED", "Понятная оболочка"], cons: ["Неигровая производительность"], checkTip: "Уточняйте конфигурацию памяти и гарантию перед оплатой." },
+            { id: 113, name: "HONOR X7d / TECNO SPARK 50 (2025–2026, OZON)", brand: "other", year: 2026, condition: "retail", market: "ozon", marketLabel: "Бюджетка • OZON", price: 15500, priceRange: "14 000 – 17 500 ₽ на OZON", badge: "2026 • ДО 20 000 ₽", specs: "120 Гц экран • Высокая автономность", verdict: "Доступные модели на OZON до 20 тысяч с акцентом на крупный экран и автономность.", pros: ["Низкая цена и большой экран", "Хорошая автономность"], cons: ["Простая камера при слабом свете"], checkTip: "Проверяйте объём памяти и поддержку нужных функций." },
+            { id: 121, name: "OnePlus 6 / 6T (2018, Авито б/у)", brand: "oneplus", year: 2018, condition: "used", market: "avito", marketLabel: "OnePlus 2018 • Авито б/у", price: 10000, priceRange: "8 500 – 11 500 ₽", badge: "2018 • КЛАССИКА", specs: "Snapdragon 845 • Optic AMOLED • Alert Slider", verdict: "Классическая модель 2018 года с фирменным переключателем режимов для коллекции или запасного телефона.", pros: ["Знаковая модель 2018 года", "Невысокая цена на вторичке"], cons: ["Возраст 8 лет: возможен износ батареи"], checkTip: "Проверяйте состояние аккумулятора и экрана." },
+            { id: 122, name: "OnePlus 7 Pro / 7T (2019, Авито б/у)", brand: "oneplus", year: 2019, condition: "used", market: "avito", marketLabel: "OnePlus 2019 • Авито б/у", price: 13500, priceRange: "11 500 – 16 000 ₽", badge: "2019 • 90 ГЦ", specs: "Snapdragon 855 / 855+ • 90 Гц Fluid AMOLED", verdict: "Модели 2019 года с плавным 90 Гц экраном; 7 Pro выделяется экраном без вырезов.", pros: ["Экран 90 Гц и эффектный дизайн", "Доступная цена"], cons: ["Возрастная АКБ и механика фронтальной камеры у 7 Pro"], checkTip: "Проверьте работу камеры, экрана и зарядного разъёма." },
+            { id: 123, name: "OnePlus 8 Pro / 8T (2020, Авито б/у)", brand: "oneplus", year: 2020, condition: "used", market: "avito", marketLabel: "OnePlus 2020 • Авито б/у", price: 16500, priceRange: "14 000 – 19 500 ₽", badge: "2020 • 120 ГЦ", specs: "Snapdragon 865 • 120 Гц • Быстрая зарядка 65 Вт (8T)", verdict: "Поколение 2020 года с 120 Гц и быстрой зарядкой 65 Вт на 8T.", pros: ["120 Гц и быстрая зарядка", "Неплохой запас мощности"], cons: ["Осматривайте OLED-экран на отсутствие полос и выгораний"], checkTip: "Проверьте дисплей на разных уровнях яркости." },
+            { id: 124, name: "OnePlus 9 Pro (2021, Авито б/у)", brand: "oneplus", year: 2021, condition: "used", market: "avito", marketLabel: "OnePlus 2021 • Авито б/у", price: 20500, priceRange: "18 000 – 23 500 ₽", badge: "2021 • ФЛАГМАН", specs: "Snapdragon 888 • 6.7\" LTPO AMOLED 120 Гц", verdict: "Флагман 2021 года с LTPO-экраном и быстрой зарядкой по доступной цене на вторичке.", pros: ["LTPO 120 Гц и быстрая зарядка", "Приятная цена на б/у рынке"], cons: ["Нагрев под длительной высокой нагрузкой"], checkTip: "Проверьте температурный режим и состояние батареи." },
+            { id: 125, name: "OnePlus 10 Pro (2022, Авито б/у)", brand: "oneplus", year: 2022, condition: "used", market: "avito", marketLabel: "OnePlus 2022 • Авито б/у", price: 24500, priceRange: "21 500 – 28 000 ₽", badge: "2022 • 5000 МАЧ", specs: "Snapdragon 8 Gen 1 • 6.7\" LTPO 120 Гц • 80 Вт", verdict: "Крупный флагман 2022 года с батареей 5000 мАч и зарядкой 80 Вт.", pros: ["Батарея 5000 мАч и быстрая зарядка", "Яркий LTPO-экран"], cons: ["Может греться при долгих игровых сессиях"], checkTip: "Проверьте работу камер, сканера отпечатка и скорость зарядки." },
+            { id: 126, name: "OnePlus 11 (2023, Авито б/у)", brand: "oneplus", year: 2023, condition: "used", market: "avito", marketLabel: "OnePlus 2023 • Авито б/у", price: 28500, priceRange: "25 500 – 32 000 ₽", badge: "2023 • ТОП", specs: "Snapdragon 8 Gen 2 • 5000 мАч • 100 Вт зарядка", verdict: "Сбалансированный флагман 2023 года с быстрой зарядкой 100 Вт и стабильным чипом.", pros: ["Стабильный процессор и зарядка 100 Вт", "Возврат физического Alert Slider"], cons: ["Нет беспроводной зарядки"], checkTip: "Уточняйте версию прошивки и проверьте работу камер." },
+            { id: 114, name: "OnePlus 12R 12/256 — 16/512 ГБ (2024, Авито б/у)", brand: "oneplus", year: 2024, condition: "used", market: "avito", marketLabel: "OnePlus 2024 • Авито б/у", price: 25500, priceRange: "22 000 – 29 000 ₽", badge: "2024 • Б/У", specs: "6.78\" AMOLED 120 Гц • Быстрая зарядка", verdict: "Популярный вариант на вторичке с крупным экраном 120 Гц и быстрой зарядкой.", pros: ["Плавный экран и быстрая зарядка", "Часто встречаются версии 16 ГБ ОЗУ"], cons: ["Требует проверки экрана и остатка АКБ"], checkTip: "Проверьте экран на равномерность заливки и здоровье батареи." },
+            { id: 115, name: "OnePlus 13R 12/256 — 16/512 ГБ (2025, Авито б/у)", brand: "oneplus", year: 2025, condition: "used", market: "avito", marketLabel: "OnePlus 2025 • Авито б/у", price: 31000, priceRange: "26 000 – 36 000 ₽", badge: "2025 • ХИТ", specs: "6.78\" дисплей • 12/256 или 16/512 ГБ", verdict: "Востребованная модель OnePlus на вторичке с хорошей автономностью и скоростью.", pros: ["Высокая плавность и автономность", "Часто продаётся в хорошем состоянии"], cons: ["Встречаются экземпляры с дефектами стекла"], checkTip: "Сверяйте версию модели и состояние стекла/экрана." },
+            { id: 116, name: "OnePlus 12 16/512 ГБ (2024, Авито б/у)", brand: "oneplus", year: 2024, condition: "used", market: "avito", marketLabel: "OnePlus 2024 • Авито б/у", price: 33000, priceRange: "28 000 – 37 000 ₽", badge: "2024 • ФЛАГМАН", specs: "6.82\" дисплей • 16/512 ГБ • SIM + eSIM", verdict: "Флагман OnePlus на вторичке с сильными камерами и объёмом памяти 16/512 ГБ.", pros: ["Флагманские камеры и большой объём памяти", "Поддержка SIM + eSIM"], cons: ["Крупный размер корпуса"], checkTip: "Проверьте камеры, состояние батареи и отсутствие пыли под объективами." },
+            { id: 142, name: "Xiaomi Mi 8 / Mi 9 (2018–2019, Goofish)", brand: "xiaomi", year: 2018, condition: "used", market: "goofish", marketLabel: "Xiaomi 2018–2019 • Goofish", price: 10500, priceRange: "8 000 – 12 500 ₽ на Goofish", badge: "2018 • GOOFISH", specs: "AMOLED • Лёгкий корпус • Классика эпохи", verdict: "Недорогая классика 2018–2019 годов на Goofish для редких находок или запасного аппарата.", pros: ["Доступная цена и лёгкий корпус", "Классика эпохи"], cons: ["Возраст модели и возможный износ АКБ"], checkTip: "Запрашивайте живые фото экрана и проверяйте рейтинг продавца." },
+            { id: 117, name: "Xiaomi Redmi Note 13 Pro / Note 14 Pro (2024–2025, Авито б/у)", brand: "xiaomi", year: 2024, condition: "used", market: "avito", marketLabel: "Xiaomi / Redmi • Авито б/у", price: 14500, priceRange: "11 500 – 19 000 ₽", badge: "2024 • Б/У", specs: "AMOLED 120 Гц • 8/256 ГБ • Быстрая зарядка", verdict: "Практичный выбор на вторичке с ярким экраном 120 Гц и быстрой зарядкой.", pros: ["Доступная цена на б/у рынке", "AMOLED 120 Гц и 256 ГБ памяти"], cons: ["Уступает флагманам прошлых лет по мощности"], checkTip: "Проверьте сканер отпечатка, экран и автономность." },
+            { id: 118, name: "Xiaomi POCO F6 / POCO F7 (2024–2025, Авито б/у)", brand: "xiaomi", year: 2025, condition: "used", market: "avito", marketLabel: "Xiaomi / POCO • Авито б/у", price: 27000, priceRange: "22 000 – 34 000 ₽", badge: "2025 • ИГРЫ И СКОРОСТЬ", specs: "6.67\" AMOLED 120 Гц • Мощные чипы • 12/256–512 ГБ", verdict: "Высокая производительность за разумные деньги на вторичке для игр и тяжёлых задач.", pros: ["Высокая скорость и объём памяти", "Плавный дисплей"], cons: ["Камеры проще, чем у флагманских линеек"], checkTip: "Проверьте устройство под нагрузкой и осмотрите экран." },
+            { id: 119, name: "Xiaomi 14T / Xiaomi 14T Pro (2024, Taobao)", brand: "xiaomi", year: 2024, condition: "used", market: "taobao", marketLabel: "Xiaomi 2024 • Taobao", price: 34000, priceRange: "26 000 – 45 000 ₽", badge: "2024 • TAOBAO", specs: "AMOLED 144 Гц • Оптика Leica • 12/256–512 ГБ", verdict: "Сбалансированный вариант с экраном 144 Гц и сильными камерами.", pros: ["Экран 144 Гц и хорошие камеры", "Выгодная цена на Taobao"], cons: ["Учитывайте логистику при заказе с Taobao"], checkTip: "Уточняйте версию прошивки и комплектацию." },
+            { id: 120, name: "Xiaomi 15 / Xiaomi 17 (2025–2026, Taobao)", brand: "xiaomi", year: 2025, condition: "retail", market: "taobao", marketLabel: "Xiaomi 2025–2026 • Taobao", price: 54000, priceRange: "44 000 – 65 000 ₽ на Taobao", badge: "2025 • TAOBAO", specs: "Компактный флагман • Топовые камеры", verdict: "Флагманы Xiaomi с Taobao в компактном корпусе и с сильными камерами.", pros: ["Компактность и флагманские камеры", "Цена ниже розницы"], cons: ["Китайские версии могут иметь региональные нюансы"], checkTip: "Проверяйте поддержку нужных диапазонов связи." },
+            { id: 143, name: "Huawei P20 Pro / Mate 20 Pro (2018, Goofish)", brand: "huawei", year: 2018, condition: "used", market: "goofish", marketLabel: "Huawei 2018 • Goofish", price: 11000, priceRange: "8 500 – 13 000 ₽ на Goofish", badge: "2018 • GOOFISH", specs: "OLED • Классика мобильной съёмки 2018 года", verdict: "Знаковые аппараты 2018 года на Goofish для ценителей истории мобильной фотографии.", pros: ["Легендарные модели 2018 года", "Невысокая цена на Goofish"], cons: ["Возраст 8 лет: возможен износ АКБ"], checkTip: "Проверяйте фото экрана, кнопок и камер." },
+            { id: 127, name: "Huawei P60 / Huawei Pura 70 (2023–2024, Goofish)", brand: "huawei", year: 2024, condition: "used", market: "goofish", marketLabel: "Huawei 2023–2024 • Goofish", price: 33000, priceRange: "26 000 – 42 000 ₽ на Goofish", badge: "2024 • GOOFISH", specs: "OLED 120 Гц • Выразительная съёмка • Быстрая зарядка", verdict: "Вариант с Goofish для любителей детальной фотосъёмки и нестандартного дизайна.", pros: ["Сильная съёмка фото и портретов", "Быстрая зарядка"], cons: ["Специфика экосистемы приложений"], checkTip: "Запрашивайте видео проверки экрана и камер." },
+            { id: 128, name: "Huawei Mate 50 Pro / Mate 60 Pro (2022–2023, Goofish)", brand: "huawei", year: 2023, condition: "used", market: "goofish", marketLabel: "Huawei 2022–2023 • Goofish", price: 42000, priceRange: "32 000 – 54 000 ₽ на Goofish", badge: "2023 • GOOFISH", specs: "OLED 120 Гц • Флагманская камера", verdict: "Крупные флагманы линейки Mate на Goofish с сильными камерами.", pros: ["Флагманский уровень камер и экрана", "Хорошая автономность"], cons: ["Уточняйте версию прошивки"], checkTip: "Проверьте работу сетей и состояние батареи." },
+            { id: 129, name: "Huawei nova 13 / nova 14 (2024–2025, OZON)", brand: "huawei", year: 2025, condition: "retail", market: "ozon", marketLabel: "Huawei 2025 • OZON", price: 29990, priceRange: "26 000 – 36 000 ₽ на OZON", badge: "2025 • OZON", specs: "OLED 120 Гц • Тонкий корпус • Быстрая зарядка", verdict: "Тонкий и лёгкий смартфон на OZON с быстрой зарядкой и OLED-экраном.", pros: ["Тонкий корпус и быстрая зарядка", "OLED 120 Гц"], cons: ["Не игровой уровень графики"], checkTip: "Сверяйте объём памяти перед заказом." },
+            { id: 130, name: "Huawei Pura 80 / Pura 90 (2025–2026, М.Видео)", brand: "huawei", year: 2026, condition: "retail", market: "mvideo", marketLabel: "Huawei 2026 • М.Видео", price: 68000, priceRange: "58 000 – 85 000 ₽ в М.Видео", badge: "2026 • М.ВИДЕО", specs: "LTPO OLED 120 Гц • Флагманская оптика", verdict: "Флагманская серия Pura в М.Видео с акцентом на съёмку и дизайн.", pros: ["Сильная камера и яркий экран", "Гарантия сети М.Видео"], cons: ["Высокая розничная цена"], checkTip: "Уточняйте модификацию памяти при покупке." },
+            { id: 144, name: "Meizu 16th / 16s Pro (2018–2019, Goofish)", brand: "meizu", year: 2018, condition: "used", market: "goofish", marketLabel: "Meizu 2018–2019 • Goofish", price: 10500, priceRange: "7 500 – 12 000 ₽ на Goofish", badge: "2018 • GOOFISH", specs: "OLED без «чёлки» • Лёгкий корпус • Flyme", verdict: "Классика Meizu 2018–2019 годов с симметричными рамками на Goofish.", pros: ["Узнаваемый дизайн без выреза", "Небольшой вес"], cons: ["Устаревший софт и возможный износ АКБ"], checkTip: "Проверьте экран, сканер отпечатка и батарею." },
+            { id: 131, name: "Meizu 20 / Meizu 21 (2023, Goofish)", brand: "meizu", year: 2023, condition: "used", market: "goofish", marketLabel: "Meizu 2023 • Goofish", price: 27500, priceRange: "22 000 – 34 000 ₽ на Goofish", badge: "2023 • MEIZU", specs: "OLED 120 Гц • Симметричные рамки", verdict: "Аккуратный флагман Meizu с Goofish для тех, кто ценит лаконичный дизайн.", pros: ["Симметричные рамки и внешний вид", "Шустрый отклик"], cons: ["Меньше запчастей в наличии, чем у массовых брендов"], checkTip: "Проверьте работу связи, сканера и экрана." },
+            { id: 132, name: "Meizu Note 21 / Note 21 Pro (2024, OZON)", brand: "meizu", year: 2024, condition: "retail", market: "ozon", marketLabel: "Meizu 2024 • OZON", price: 15500, priceRange: "12 500 – 18 500 ₽ на OZON", badge: "2024 • ДО 20 000 ₽", specs: "6.78\" 120 Гц • 8/256 ГБ • Ёмкая батарея", verdict: "Доступный смартфон на OZON с большим экраном 120 Гц и памятью 8/256 ГБ.", pros: ["Большой экран и 256 ГБ памяти", "Доступная цена"], cons: ["Простая камера в темноте"], checkTip: "Уточняйте версию прошивки перед покупкой." },
+            { id: 133, name: "Meizu 22 / Meizu Lucky 08 (2024–2025, Taobao)", brand: "meizu", year: 2025, condition: "retail", market: "taobao", marketLabel: "Meizu 2025 • Taobao", price: 34000, priceRange: "26 000 – 45 000 ₽ на Taobao", badge: "2025 • TAOBAO", specs: "OLED 120 Гц • Заметный блок камер", verdict: "Свежие модели Meizu на Taobao с выразительным дизайном и плавным экраном.", pros: ["Оригинальный дизайн", "Экран 120 Гц"], cons: ["Наличие зависит от поставок"], checkTip: "Проверьте поддержку нужных диапазонов связи." },
+            { id: 145, name: "OPPO Find X / Reno 10x Zoom (2018–2019, Goofish)", brand: "oppo", year: 2019, condition: "used", market: "goofish", marketLabel: "OPPO 2018–2019 • Goofish", price: 12000, priceRange: "9 000 – 15 000 ₽ на Goofish", badge: "2019 • GOOFISH", specs: "Нестандартный механизм камер • Классика OPPO", verdict: "Яркие инженерные решения OPPO конца 2010-х для любителей редких лотов.", pros: ["Необычный дизайн", "Доступная цена на Goofish"], cons: ["Возраст модели требует проверки механики и АКБ"], checkTip: "Запросите видео работы камер и состояния экрана." },
+            { id: 134, name: "OPPO Reno 11 / Reno 12 / Reno 13 (2023–2025, Авито б/у)", brand: "oppo", year: 2024, condition: "used", market: "avito", marketLabel: "OPPO 2023–2025 • Авито б/у", price: 21500, priceRange: "16 500 – 28 000 ₽", badge: "2024 • Б/У", specs: "AMOLED 120 Гц • Быстрая зарядка • Тонкий корпус", verdict: "Лёгкий и быстрый смартфон на вторичке с быстрой зарядкой и аккуратными портретами.", pros: ["Лёгкий корпус и быстрая зарядка", "Яркий AMOLED 120 Гц"], cons: ["Зум скромнее старшей линейки Find X"], checkTip: "Проверьте скорость зарядки и состояние экрана." },
+            { id: 135, name: "OPPO Find X6 / Find X7 (2023–2024, Goofish)", brand: "oppo", year: 2024, condition: "used", market: "goofish", marketLabel: "OPPO 2023–2024 • Goofish", price: 39000, priceRange: "31 000 – 49 000 ₽ на Goofish", badge: "2024 • GOOFISH", specs: "OLED 120 Гц • Продвинутый телевик", verdict: "Сильный вариант с Goofish по камерам и зум-съёмке.", pros: ["Отличные камеры и зум", "Быстрая зарядка"], cons: ["Чаще встречаются китайские версии"], checkTip: "Уточняйте версию ПО и проверьте камеры и батарею." },
+            { id: 136, name: "OPPO Reno 14 / Reno 15 (2025–2026, OZON)", brand: "oppo", year: 2025, condition: "retail", market: "ozon", marketLabel: "OPPO 2025–2026 • OZON", price: 36000, priceRange: "30 000 – 44 000 ₽ на OZON", badge: "2025 • OZON", specs: "AMOLED 120 Гц • Быстрая зарядка", verdict: "Удобный повседневный смартфон на OZON с быстрой зарядкой и плавным экраном.", pros: ["Быстрая зарядка и плавный экран", "Покупка на OZON"], cons: ["Дороже б/у аналогов"], checkTip: "Сравните цены за 256 и 512 ГБ памяти." },
+            { id: 137, name: "OPPO Find X8 / Find X9 (2024–2026, М.Видео / Taobao)", brand: "oppo", year: 2026, condition: "retail", market: "taobao", marketLabel: "OPPO 2026 • Taobao / Розница", price: 76000, priceRange: "65 000 – 89 000 ₽", badge: "2026 • ФЛАГМАН", specs: "LTPO OLED 120 Гц • Флагманские камеры", verdict: "Флагманская серия Find X с сильными камерами и высокой автономностью.", pros: ["Флагманские камеры и автономность", "Высокая производительность"], cons: ["Высокая цена"], checkTip: "Проверяйте комплектацию и версию памяти." },
+            { id: 146, name: "vivo NEX / vivo X23 (2018, Goofish)", brand: "vivo", year: 2018, condition: "used", market: "goofish", marketLabel: "vivo 2018 • Goofish", price: 11500, priceRange: "8 500 – 14 000 ₽ на Goofish", badge: "2018 • GOOFISH", specs: "Тонкие рамки • Классика 2018 года", verdict: "Интересные модели 2018 года на Goofish для ретро-подборки или запасного устройства.", pros: ["Любопытный форм-фактор 2018 года", "Невысокая цена"], cons: ["Возраст модели и возможный износ АКБ"], checkTip: "Проверяйте состояние экрана и камеры." },
+            { id: 138, name: "vivo V30 / V40 / V50 (2024–2025, Авито б/у)", brand: "vivo", year: 2024, condition: "used", market: "avito", marketLabel: "vivo 2024 • Авито б/у", price: 23000, priceRange: "18 000 – 29 000 ₽", badge: "2024 • Б/У", specs: "AMOLED 120 Гц • Портреты • Быстрая зарядка", verdict: "Тонкий смартфон на вторичке с хорошим экраном, портретной съёмкой и быстрой зарядкой.", pros: ["Тонкий корпус и быстрая зарядка", "Приятный экран и портреты"], cons: ["Не игровой уровень мощности"], checkTip: "Проверьте экран, сканер отпечатка и состояние АКБ." },
+            { id: 139, name: "vivo X100 / X200 (2023–2024, Goofish)", brand: "vivo", year: 2024, condition: "used", market: "goofish", marketLabel: "vivo 2023–2024 • Goofish", price: 45000, priceRange: "36 000 – 55 000 ₽ на Goofish", badge: "2024 • КАМЕРОФОН", specs: "LTPO AMOLED 120 Гц • Флагманская оптика", verdict: "Один из самых сильных вариантов на Goofish для съёмки фото и видео.", pros: ["Флагманские камеры и ночная съёмка", "Мощный процессор"], cons: ["Крупный блок камер сзади"], checkTip: "Осмотрите линзы камер и проверьте работу сетей." },
+            { id: 140, name: "vivo V40 / V50 / V60 (2024–2025, OZON)", brand: "vivo", year: 2025, condition: "retail", market: "ozon", marketLabel: "vivo 2025 • OZON", price: 37000, priceRange: "31 000 – 45 000 ₽ на OZON", badge: "2025 • OZON", specs: "AMOLED 120 Гц • Быстрая зарядка", verdict: "Свежий вариант на OZON с хорошим балансом камеры, автономности и экрана.", pros: ["Хороший баланс характеристик", "Быстрая зарядка"], cons: ["В играх уступает игровым моделям"], checkTip: "Уточняйте конфигурацию памяти перед заказом." },
+            { id: 141, name: "vivo X200 / X300 (2024–2026, М.Видео / Taobao)", brand: "vivo", year: 2026, condition: "retail", market: "mvideo", marketLabel: "vivo 2026 • М.Видео / Taobao", price: 74000, priceRange: "64 000 – 88 000 ₽", badge: "2026 • ФЛАГМАН", specs: "LTPO OLED 120 Гц • Флагманские камеры", verdict: "Флагманская серия vivo с сильными камерами и быстрой работой в пределах лимита до 90 000 ₽.", pros: ["Топовые камеры и зум", "Высокая скорость работы"], cons: ["Высокая цена"], checkTip: "Проверяйте комплектацию и гарантию продавца." }
+        ];
+
+        /* ==========================================================================
+           3. БАЗА ВИДЕОРОЛИКОВ (СНГ И АМЕРИКАНСКИЕ БЛОГЕРЫ: YT + SHORTS / TIKTOK)
+           ========================================================================== */
+        const videosDatabase = [
+            { id: 201, region: "cis", regionLabel: "СНГ блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Wylsacom", handle: "@wylsacom", title: "Трикладушка Huawei со складным процессором", duration: "02:51", summary: "Разбор необычного форм-фактора складного устройства и инженерии внутри корпуса.", ytId: "qMke0w0_Z7A", watchUrl: "https://www.youtube.com/watch?v=qMke0w0_Z7A" },
+            { id: 202, region: "cis", regionLabel: "СНГ блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Польза NET", handle: "@polza_net", title: "НЕ ПОКУПАЙ ОГРОМНЫЙ СМАРТФОН! ТОП-10 КОМПАКТНЫХ СМАРТФОНОВ 2026 К РАСПРОДАЖЕ!", duration: "42:17", summary: "Подробный разбор компактных моделей 2026 года с акцентом на эргономику и автономность.", ytId: "wKvZc4OMBOo", watchUrl: "https://www.youtube.com/watch?v=wKvZc4OMBOo" },
+            { id: 203, region: "cis", regionLabel: "СНГ блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Thebox — о технике и гаджетах", handle: "@Thebox", title: "Этот копеечный смартфон УНИЖАЕТ ФЛАГМАНЫ 2026 года. В чем подвох?", duration: "14:35", summary: "Честный тест доступного аппарата против флагманов: где скрыты компромиссы.", ytId: "yn6g7dWZx_c", watchUrl: "https://www.youtube.com/watch?v=yn6g7dWZx_c" },
+            { id: 207, region: "cis", regionLabel: "СНГ блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Rozetked", handle: "@rozetked", title: "Выбираем лучший компактный телефон 2026", duration: "23:20", summary: "Сравнение компактных смартфонов 2026 года по хвату, камерам и автономности.", ytId: "aNkIpc6fGzk", watchUrl: "https://www.youtube.com/watch?v=aNkIpc6fGzk" },
+            { id: 208, region: "cis", regionLabel: "СНГ блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Пшеничный", handle: "@pshenichniy", title: "НЕ ПОКУПАЙ СМАРТФОН в конце 2026, пока не посмотришь это! / Топ от $150 до $1500", duration: "15:57", summary: "Разбор актуальных моделей от бюджетного сегмента до флагманов.", ytId: "IhEBGtwfb-Y", watchUrl: "https://www.youtube.com/watch?v=IhEBGtwfb-Y" },
+            { id: 209, region: "cis", regionLabel: "СНГ блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "ТехноМакс", handle: "@technomax", title: "Все игровые ноутбуки 2026: какие линейки брать, а какие не стоит", duration: "29:14", summary: "Разбор игровых ноутбуков 2026 года, систем охлаждения и конфигураций.", ytId: "3pxpdn1BdyE", watchUrl: "https://www.youtube.com/watch?v=3pxpdn1BdyE" },
+            { id: 210, region: "cis", regionLabel: "СНГ блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Rozetked", handle: "@rozetked", title: "Выбираем лучший камерофон 2026 — Huawei, OPPO, vivo, Xiaomi или iPhone", duration: "09:52", summary: "Сравнение флагманских камерофонов по фото и видео в разных условиях.", ytId: "vqLLpHnYhJA", watchUrl: "https://www.youtube.com/watch?v=vqLLpHnYhJA" },
+            { id: 211, region: "cis", regionLabel: "СНГ блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Лысый из МТ", handle: "@lysiy_iz_mt", title: "Купить и не пожалеть! Лучшие смартфоны 2026 на Черной пятнице и 11.11", duration: "29:53", summary: "Подборка удачных покупок среди смартфонов 2026 года.", ytId: "eKIhEJJnOlQ", watchUrl: "https://www.youtube.com/watch?v=eKIhEJJnOlQ" },
+            { id: 225, region: "cis", regionLabel: "СНГ блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Польза NET", handle: "@polza_net", title: "ТОП 55 ЛУЧШИХ СМАРТФОНОВ 2026! 🔥 Что КУПИТЬ на РАСПРОДАЖЕ и НЕ ПОЖАЛЕТЬ?", duration: "63:44", summary: "Большой разбор смартфонов 2026 года по категориям цены.", ytId: "lUgHwemAsuw", watchUrl: "https://www.youtube.com/watch?v=lUgHwemAsuw" },
+            { id: 226, region: "cis", regionLabel: "СНГ блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "i-shoppers - обзоры от Саныча", handle: "@ishoppers", title: "ТОП-СМАРТФОНЫ 2026 на ЛЮБОЙ КОШЕЛЁК на распродажах ноября-декабря", duration: "22:37", summary: "Актуальные модели на распродажах конца года с разбором плюсов и минусов.", ytId: "lvaTlX_udGw", watchUrl: "https://www.youtube.com/watch?v=lvaTlX_udGw" },
+            { id: 227, region: "cis", regionLabel: "СНГ блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Польза NET", handle: "@polza_net", title: "ТОП 10 ЛУЧШИХ ГЛОБАЛЬНЫХ СМАРТФОНОВ 2026 ОТ 10000 ДО 100 000 ₽", duration: "49:19", summary: "Гид по глобальным версиям смартфонов от 10 000 до 100 000 ₽.", ytId: "WDo-NIRoaNU", watchUrl: "https://www.youtube.com/watch?v=WDo-NIRoaNU" },
+            { id: 228, region: "cis", regionLabel: "СНГ блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Пшеничный", handle: "@pshenichniy", title: "Лучшие бюджетные смартфоны 2026: что купить на Aliexpress за недорого и не пожалеть?", duration: "11:49", summary: "Обзор недорогих смартфонов 2026 года с фокусом на практичность.", ytId: "V30Jdq3k9TY", watchUrl: "https://www.youtube.com/watch?v=V30Jdq3k9TY" },
+
+            { id: 204, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Wishmaster", handle: "@wishmaster_tech", title: "🔥 ТОП-5 ЛУЧШИХ СМАРТФОНОВ 2026 — КАКОЙ СТОИТ КУПИТЬ?", duration: "01:15", summary: "Быстрый вертикальный разбор смартфонов сезона в формате Shorts / TikTok.", ytId: "gtu_-gmRfBc", watchUrl: "https://www.tiktok.com/tag/техноблог" },
+            { id: 205, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Factologist", handle: "@factologist_ru", title: "Топ-5 самых безумных телефонов 2026 года", duration: "00:57", summary: "Короткий ролик о нестандартных экспериментах в мире мобильных устройств.", ytId: "nZnhGrwgZKY", watchUrl: "https://www.tiktok.com/tag/гаджеты2026" },
+            { id: 206, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Личный опыт", handle: "@personal_exp_tt", title: "MYWAY — обзор аккумулятора в формате короткого ролика", duration: "00:38", summary: "Практическая заметка об автономности и зарядке гаджетов.", ytId: "RvAu-UCdipk", watchUrl: "https://www.tiktok.com/tag/обзоргаджетов" },
+            { id: 212, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Тимур Сидельников", handle: "@timur_sidelnikov", title: "В чем прикол складных смартфонов в 2к26-ом?", duration: "02:07", summary: "Короткий взгляд на практичность складных смартфонов.", ytId: "yy_00OePDh8", watchUrl: "https://www.tiktok.com/tag/складныесмартфоны" },
+            { id: 213, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "сами характеристики", handle: "@sami_harakteristiki", title: "концепт TECNO с первым безрамочным экраном", duration: "00:28", summary: "Быстрый разбор концепта дисплея с минимальными рамками.", ytId: "A-moFeLq0WY", watchUrl: "https://www.tiktok.com/tag/tecno" },
+            { id: 214, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "PeakStreamMoments", handle: "@peakstream_cis", title: "Tecno Phantom V Fold 2: ТОЛЬКО В РОССИИ?! Дешевле всех складушек! #shorts", duration: "01:20", summary: "Короткий обзор складного смартфона с акцентом на цену.", ytId: "TnSdVt-Ax3k", watchUrl: "https://www.tiktok.com/tag/foldablephone" },
+            { id: 215, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "РОМАНЫЧ", handle: "@romanych_tech", title: "Лучший Телефон до 15.000 сейчас? Распаковал TECNO SPARK 40 PRO #новинки #2025", duration: "02:00", summary: "Быстрая распаковка и первое впечатление от доступного смартфона.", ytId: "HGfLF3lxMKs", watchUrl: "https://www.tiktok.com/tag/бюджетныйсмартфон" },
+            { id: 216, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Назаров Михаил 📱", handle: "@mikhail_nazarov_tech", title: "😳[Какие Смартфоны у Владельцев Техно Компаний?!]⚙️📲", duration: "00:30", summary: "Короткий разбор выбора смартфонов руководителями технокомпаний.", ytId: "B32F6cq2giY", watchUrl: "https://www.tiktok.com/tag/смартфоны2026" },
+            { id: 217, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Крутон", handle: "@kruton_shorts", title: "Гаджеты — гад же ты! 📱 #shorts #тикток", duration: "00:23", summary: "Короткий ролик в стиле TikTok о гаджетах.", ytId: "b1-91rN_gOE", watchUrl: "https://www.tiktok.com/tag/тиктокгаджеты" },
+            { id: 218, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Wylsacom", handle: "@wylsacom", title: "Сравнение камер лучших смартфонов", duration: "02:41", summary: "Динамичное сравнение камер топовых смартфонов в коротком формате.", ytId: "zaJwmAtygGA", watchUrl: "https://www.tiktok.com/tag/камерофоны" },
+            { id: 219, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Verba", handle: "@verba_tech", title: "Главный развод 2026–2027 года: ультратонкие смартфоны!", duration: "00:29", summary: "Короткий разбор компромиссов ультратонких корпусов.", ytId: "OB13HZ_kQ90", watchUrl: "https://www.tiktok.com/tag/ультратонкийсмартфон" },
+            { id: 220, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "AppleTheme", handle: "@appletheme_ru", title: "Android приложения на iPhone?! Да, это реально через PlugMate #Shorts", duration: "00:51", summary: "Короткий ролик о нестандартных сценариях на iOS.", ytId: "HLbbIw8FALU", watchUrl: "https://www.tiktok.com/tag/iphoneфишки" },
+            { id: 221, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "UNIT | ЮНИТ | IPHONE 18", handle: "@unit_iphone_cis", title: "Скрытая диагностика iPhone! #shorts", duration: "01:08", summary: "Быстрая подсказка по проверке состояния компонентов iPhone.", ytId: "ifQfBF9lt40", watchUrl: "https://www.tiktok.com/tag/диагностикаiphone" },
+            { id: 222, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Don Andriano Production", handle: "@don_andriano_tech", title: "Ферма телефонов: iPhone или Android? Показываю 3 бокса #shorts", duration: "00:54", summary: "Короткий обзор тестовых стендов на iOS и Android.", ytId: "1y3IdCz0bNg", watchUrl: "https://www.tiktok.com/tag/androidvsios" },
+            { id: 223, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "RuNewsDaily", handle: "@runewsdaily_tech", title: "Ray-Ban Meta: Сложно докопаться! Обзор умных очков с юмором! #shorts", duration: "00:37", summary: "Короткий обзор смарт-очков Ray-Ban Meta.", ytId: "Ltc6hFk-UDw", watchUrl: "https://www.tiktok.com/tag/умныеочки" },
+            { id: 224, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "lifegoodd", handle: "@lifegoodd_tech", title: "Главная Боль, когда взял Новый Samsung S26 #Shorts", duration: "00:38", summary: "Быстрая заметка о первых впечатлениях от нового смартфона Samsung.", ytId: "cUzbmjkHtHc", watchUrl: "https://www.tiktok.com/tag/galaxys26" },
+            { id: 229, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Romancev768", handle: "@romancev768", title: "ТОП гаджетов для съемки видео", duration: "00:50", summary: "Короткий разбор гаджетов и аксессуаров для техноблогеров и съёмки.", ytId: "ltRT2Hu5uPo", watchUrl: "https://www.tiktok.com/tag/техноблог" },
+            { id: 230, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Будь в теме", handle: "@budvteme_tech", title: "⏳ Samsung Galaxy A56: купил и забыл на 6 лет?", duration: "01:02", summary: "Короткий обзор смартфона с акцентом на долгую актуальность.", ytId: "ZiQP2wiOtJY", watchUrl: "https://www.tiktok.com/tag/обзорсмартфона" },
+            { id: 231, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Илья Фашион", handle: "@ilya_fashon", title: "Как правильно загружать ютуб шортс в 2026? ✅", duration: "01:23", summary: "Практические советы для авторов коротких видео о публикации Shorts.", ytId: "_9aQCD83U14", watchUrl: "https://www.tiktok.com/tag/блогинг" },
+            { id: 232, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Студия Велижанина", handle: "@velizhanin_studio", title: "Самый КРУТОЙ прием для Reels и Shorts! #шортс #рилс #идеи", duration: "00:17", summary: "Короткий приём монтажа и подачи для вертикальных роликов.", ytId: "umfDXqyFbhQ", watchUrl: "https://www.tiktok.com/tag/shorts" },
+            { id: 233, region: "cis", regionLabel: "СНГ блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Demin's Lounge", handle: "@demins_lounge", title: "😳ДИЧЬ из Китая😱", duration: "00:30", summary: "Короткий ролик с необычными находками и гаджетами.", ytId: "frx3NFOACok", watchUrl: "https://www.tiktok.com/tag/гаджеты" },
+
+            { id: 301, region: "us", regionLabel: "Американские блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Dave2D", handle: "@Dave2D", title: "iPhone 18 Pro Max Review — Apple's Hyping The Wrong Thing", duration: "11:49", summary: "Аналитический обзор флагмана от Dave2D с фокусом на реальную пользу новых фишек.", ytId: "eHYaESEzFHc", watchUrl: "https://www.youtube.com/watch?v=eHYaESEzFHc" },
+            { id: 302, region: "us", regionLabel: "Американские блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Linus Tech Tips", handle: "@LinusTechTips", title: "Almost literally EVERYONE is wrong about the iPhone Duo", duration: "17:57", summary: "Разбор складного iPhone Duo с точки зрения конструкции и сценариев использования.", ytId: "Gro5z03a_Qw", watchUrl: "https://www.youtube.com/watch?v=Gro5z03a_Qw" },
+            { id: 303, region: "us", regionLabel: "Американские блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Linus Tech Tips", handle: "@LinusTechTips", title: "\"Pro\" phones are stupid — Pixel 11 Announcement", duration: "11:03", summary: "Разбор позиционирования смартфонов Pixel и логики «Pro»-моделей.", ytId: "J261Rg0LTDA", watchUrl: "https://www.youtube.com/watch?v=J261Rg0LTDA" },
+            { id: 307, region: "us", regionLabel: "Американские блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Mrwhosetheboss", handle: "@Mrwhosetheboss", title: "I tested the most Futuristic Tech - it scared me.", duration: "24:32", summary: "Тест футуристичных гаджетов и прототипов нового поколения.", ytId: "nQdXp6HKKik", watchUrl: "https://www.youtube.com/watch?v=nQdXp6HKKik" },
+            { id: 308, region: "us", regionLabel: "Американские блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "TechBar", handle: "@TechBar", title: "TechBar Awards - The BEST Phones of 2026 !", duration: "14:50", summary: "Разбор лучших смартфонов 2026 года по камерам, автономности и цене.", ytId: "JsWuLidBL1M", watchUrl: "https://www.youtube.com/watch?v=JsWuLidBL1M" },
+            { id: 309, region: "us", regionLabel: "Американские блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Just Josh", handle: "@JustJosh", title: "Best Laptops of 2026 – Our Laptop of the Year Awards!", duration: "15:11", summary: "Разбор лучших ноутбуков 2026 года по клавиатуре, экранам и автономности.", ytId: "UisOYzhm_HQ", watchUrl: "https://www.youtube.com/watch?v=UisOYzhm_HQ" },
+            { id: 310, region: "us", regionLabel: "Американские блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Techmo", handle: "@Techmo", title: "Galaxy S26 Ultra vs. iPhone 18 Pro Max vs. Pixel 11 Pro XL: Long-Term Review!", duration: "13:19", summary: "Долгосрочное сравнение трёх главных флагманов после месяцев эксплуатации.", ytId: "lx-w52ufAZ4", watchUrl: "https://www.youtube.com/watch?v=lx-w52ufAZ4" },
+            { id: 311, region: "us", regionLabel: "Американские блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "TechWiser", handle: "@TechWiser", title: "The Best Camera Phone Of 2026?? *vivo X500*", duration: "17:05", summary: "Тест возможностей камеры vivo X500 в портретах, ночных сценах и видео.", ytId: "rtdvXELg76o", watchUrl: "https://www.youtube.com/watch?v=rtdvXELg76o" },
+            { id: 325, region: "us", regionLabel: "Американские блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Technical Guruji", handle: "@TechnicalGuruji", title: "Top Upcoming Smartphones - December 2026🔥🔥🔥", duration: "04:07", summary: "Быстрый разбор главных смартфонов, готовящихся к выходу в декабре 2026 года.", ytId: "m2PfjLH47YA", watchUrl: "https://www.youtube.com/watch?v=m2PfjLH47YA" },
+            { id: 326, region: "us", regionLabel: "Американские блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Techno Mike", handle: "@TechnoMike", title: "TOP 5 BEST Tech Gadgets to Buy on Black Friday 2026! (Must-Have Gadgets)", duration: "06:03", summary: "Подборка интересных гаджетов и аксессуаров для покупки во время распродаж.", ytId: "UxAoPtQbbsk", watchUrl: "https://www.youtube.com/watch?v=UxAoPtQbbsk" },
+            { id: 327, region: "us", regionLabel: "Американские блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Gadget Tech Tips", handle: "@GadgetTechTips", title: "10 PERFECT SMARTPHONES NG 2026 !", duration: "15:37", summary: "Обзор десяти заметных смартфонов 2026 года.", ytId: "hIS7OCV-eOw", watchUrl: "https://www.youtube.com/watch?v=hIS7OCV-eOw" },
+            { id: 328, region: "us", regionLabel: "Американские блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Trakin Tech", handle: "@TrakinTech", title: "Top 12+ Best Upcoming Phone Launches ⚡ December 2026", duration: "07:08", summary: "Анонс и разбор предстоящих смартфонных релизов декабря 2026 года.", ytId: "UzM9_Wu7Hz8", watchUrl: "https://www.youtube.com/watch?v=UzM9_Wu7Hz8" },
+            { id: 329, region: "us", regionLabel: "Американские блогеры", platform: "youtube", platformLabel: "Горизонтальное • YouTube", author: "Kayizzi On Tech", handle: "@KayizziOnTech", title: "TOP 10 BEST PHONES OF 2026!", duration: "03:01", summary: "Короткий итоговый дайджест лучших смартфонов 2026 года.", ytId: "mE9LYgFJ2vE", watchUrl: "https://www.youtube.com/watch?v=mE9LYgFJ2vE" },
+
+            { id: 304, region: "us", regionLabel: "Американские блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Crimpin' Cardboard", handle: "@crimpincardboard", title: "Don't Buy These TERRIBLE TikTok Phones... 😬", duration: "01:06", summary: "Разбор сомнительных «вирусных» телефонов из TikTok.", ytId: "MaurtEYCsSI", watchUrl: "https://www.tiktok.com/tag/techreview" },
+            { id: 305, region: "us", regionLabel: "Американские блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Crimpin' Cardboard", handle: "@crimpincardboard", title: "Dual-Screen Phone from TIKTOK... Scam or Score?? 🏆", duration: "01:04", summary: "Проверка двухэкранного гаджета из трендов TikTok.", ytId: "H5L3ETQSboQ", watchUrl: "https://www.tiktok.com/tag/tiktokphones" },
+            { id: 306, region: "us", regionLabel: "Американские блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Akkel Short", handle: "@akkelshort", title: "Samsung Galaxy Fit3 Charging Test 2026 🔋⚡ How Fast Does It Charge?", duration: "00:58", summary: "Короткий тест скорости зарядки носимого гаджета.", ytId: "O0pPX7hU6gM", watchUrl: "https://www.tiktok.com/tag/techshorts" },
+            { id: 312, region: "us", regionLabel: "Американские блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Amazing Tech YT", handle: "@amazingtech_yt", title: "3 Unexpected Gadgets You Need to See! 🔥🤯 #shorts #tech2026 #gadgets", duration: "00:36", summary: "Быстрая подборка из трёх необычных гаджетов.", ytId: "KmXoUagLEqg", watchUrl: "https://www.tiktok.com/tag/tech2026" },
+            { id: 313, region: "us", regionLabel: "Американские блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Justice Buys", handle: "@justicebuys", title: "15 Tech Gadgets I Use Every Day #shorts #justicebuys #tech", duration: "01:00", summary: "Список гаджетов для повседневных задач и рабочего стола.", ytId: "4wZwXhoxRIA", watchUrl: "https://www.tiktok.com/tag/justicebuys" },
+            { id: 314, region: "us", regionLabel: "Американские блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Amazing Tech YT", handle: "@amazingtech_yt", title: "future Technology gadgets 🤯 | Ai Smart Cemera Glasses| #shorts #tech", duration: "00:45", summary: "Короткий ролик об умных очках со встроенной камерой.", ytId: "VINV3475TNg", watchUrl: "https://www.tiktok.com/tag/smartglasses" },
+            { id: 315, region: "us", regionLabel: "Американские блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Justice Buys", handle: "@justicebuys", title: "My FAVORITE Products at CES 2026 #shorts #justicebuys #tech", duration: "00:56", summary: "Запоминающиеся новинки выставки CES 2026 в коротком формате.", ytId: "ZHA1_JIJSK8", watchUrl: "https://www.tiktok.com/tag/ces2026" },
+            { id: 316, region: "us", regionLabel: "Американские блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "CNET", handle: "@cnet", title: "5.6mm Thick iPhone Air vs. 4.6mm Thick Tecno Ultra Thin Concept Phone", duration: "00:12", summary: "Сравнение толщины ультратонких корпусов смартфонов.", ytId: "ZatBOa1lUGw", watchUrl: "https://www.tiktok.com/tag/cnet" },
+            { id: 317, region: "us", regionLabel: "Американские блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Zach's Tech Turf", handle: "@zachstechturf", title: "Buying a Gaming Laptop in 2026? Watch This First.", duration: "01:03", summary: "Короткий чек-лист перед покупкой игрового ноутбука.", ytId: "1RwEOiFvBVM", watchUrl: "https://www.tiktok.com/tag/gaminglaptop" },
+            { id: 318, region: "us", regionLabel: "Американские блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Justice Buys", handle: "@justicebuys", title: "Top 10 TRAVEL Gadgets for 2026 #shorts", duration: "00:48", summary: "Подборка компактных гаджетов и аксессуаров для поездок.", ytId: "MpyJYVdKRBg", watchUrl: "https://www.tiktok.com/tag/travelgadgets" },
+            { id: 319, region: "us", regionLabel: "Американские блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "VJ MEHTA", handle: "@vjmehta_tech", title: "Lava Phones Just Got a Crazy iPhone Look! 🤯 #shorts", duration: "00:59", summary: "Короткий обзор дизайна смартфона.", ytId: "d47C-QRWvGk", watchUrl: "https://www.tiktok.com/tag/phonedesign" },
+            { id: 320, region: "us", regionLabel: "Американские блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Maphuma", handle: "@maphuma_tech", title: "Samsung vs Apple over iPhone outdoor screen brightness 💀 #shorts #samsung #apple", duration: "00:06", summary: "Короткое сравнение читаемости дисплеев на ярком солнце.", ytId: "D6WYnjkrmIk", watchUrl: "https://www.tiktok.com/tag/screenbrightness" },
+            { id: 321, region: "us", regionLabel: "Американские блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Phone Repair Guru", handle: "@phonerepairguru", title: "This Is More Than A Dumb Phone #Shorts", duration: "00:29", summary: "Короткий ролик о минималистичных телефонах.", ytId: "0iBA1wViI5Q", watchUrl: "https://www.tiktok.com/tag/dumbphone" },
+            { id: 322, region: "us", regionLabel: "Американские блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Trakin Tech English", handle: "@trakintechenglish", title: "Why Everyone Prefers iPhones Over Android? #shorts", duration: "00:55", summary: "Короткий разбор выбора между iPhone и Android.", ytId: "8hsTrM-Y86E", watchUrl: "https://www.tiktok.com/tag/iphonevsandroid" },
+            { id: 323, region: "us", regionLabel: "Американские блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Justice Buys", handle: "@justicebuys", title: "Top 10 TECH Black Friday Deals #gifts #hometech", duration: "00:57", summary: "Быстрая подборка интересных гаджетов для дома и подарков.", ytId: "WnJJErWm-AY", watchUrl: "https://www.tiktok.com/tag/hometech" },
+            { id: 324, region: "us", regionLabel: "Американские блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "TechLunar", handle: "@techlunar", title: "2025 vs 2026 iPhones Volume Shader Test 🤯 #iphone18pro #iphoneduo #volume #apple #fyp", duration: "01:10", summary: "Короткий визуальный тест интерфейса на смартфонах.", ytId: "B6irQwyS2Ag", watchUrl: "https://www.tiktok.com/tag/iphone18pro" },
+            { id: 330, region: "us", regionLabel: "Американские блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Savvy Buys", handle: "@savvybuys", title: "Tech Gadgets 👀 TikTok Made Me Buy it 🔥#shorts #amazonfinds", duration: "00:59", summary: "Короткий обзор вирусных техно-находок из TikTok.", ytId: "G7X_qffJgso", watchUrl: "https://www.tiktok.com/tag/techfinds" },
+            { id: 331, region: "us", regionLabel: "Американские блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Must-Have Products", handle: "@musthaveproducts_tt", title: "TIKTOK Made Me Buy It: My Ultimate Haul Review! #shorts #tiktok #viral", duration: "00:29", summary: "Быстрая распаковка и проверка трендовых гаджетов.", ytId: "lf4FwjkXcFk", watchUrl: "https://www.tiktok.com/tag/tiktokmademebuyit" },
+            { id: 332, region: "us", regionLabel: "Американские блогеры", platform: "tiktok", platformLabel: "Shorts / TikTok", author: "Smart home gadgets 2.0", handle: "@smarthomegadgets2", title: "This product is really crazy 🤣 #smarthome #gadgets #shorts #viral #tiktok", duration: "00:09", summary: "Короткий вертикальный ролик о необычном гаджете.", ytId: "u_JI5EJXfyU", watchUrl: "https://www.tiktok.com/tag/smarthome" }
+        ];
+
+        /* ==========================================================================
+           4. СОСТОЯНИЕ И ИНТЕРФЕЙСНАЯ ЛОГИКА
+           ========================================================================== */
+        let currentMarketFilter = "all";
+        let currentConditionFilter = "all";
+        let currentYearFilter = "2018";
+        let currentDeviceBudget = 90000;
+        let currentVideoRegion = "all";
+        let currentVideoPlatform = "all";
+        let radarState = { mode: "brief", depth: 65, topics: ["ИИ и Нейросети"] };
+        let bookmarks = [];
+
+        try {
+            const saved = JSON.parse(localStorage.getItem("photuke_tech_bookmarks") || "[]");
+            if (Array.isArray(saved)) bookmarks = saved.filter(id => typeof id === "number");
+        } catch (e) {
+            bookmarks = [];
+        }
+
+        function showToast(message) {
+            const container = document.getElementById("toast-container");
+            if (!container) return;
+            const toast = document.createElement("div");
+            toast.className = "px-4 py-3 rounded-xl bg-cyberPanel border border-neonCyan/50 text-white font-mono text-xs shadow-lg transition-all duration-300";
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        function copyTextToClipboard(text, successMessage = "Скопировано!") {
+            try {
+                const area = document.createElement("textarea");
+                area.value = text;
+                area.setAttribute("readonly", "");
+                area.style.position = "absolute";
+                area.style.left = "-9999px";
+                document.body.appendChild(area);
+                area.select();
+                document.execCommand("copy");
+                document.body.removeChild(area);
+                showToast(successMessage);
+            } catch (e) {
+                showToast("Не удалось скопировать");
+            }
+        }
+
+        function updateBookmarksCounters() {
+            const count = bookmarks.length;
+            const headerBadge = document.getElementById("bookmarks-count");
+            const footerBadge = document.getElementById("footer-bookmarks-count");
+            if (headerBadge) headerBadge.textContent = count;
+            if (footerBadge) footerBadge.textContent = count;
+        }
+
+        function toggleBookmark(articleId, event) {
+            if (event) event.stopPropagation();
+            if (bookmarks.includes(articleId)) {
+                bookmarks = bookmarks.filter(id => id !== articleId);
+                showToast("Удалено из закладок");
+            } else {
+                bookmarks.push(articleId);
+                showToast("Сохранено в закладки ★");
+            }
+            try {
+                localStorage.setItem("photuke_tech_bookmarks", JSON.stringify(bookmarks));
+            } catch (e) {}
+            updateBookmarksCounters();
+            renderRadarResults();
+            renderArticlesFeed();
+        }
+
+        function computeRadarMatch(article) {
+            let score = 45;
+            if (article.mode === radarState.mode) score += 24;
+            else if ((radarState.mode === "analysis" && article.mode === "longread") || (radarState.mode === "longread" && article.mode === "analysis")) score += 12;
+            const depthDiff = Math.abs((article.metrics?.depth || 65) - radarState.depth);
+            score += Math.max(0, 18 - Math.round(depthDiff / 5));
+            if (radarState.topics.length > 0) {
+                score += radarState.topics.includes(article.category) ? 13 : -6;
+            }
+            return Math.min(99, Math.max(52, score));
+        }
+
+        function renderRadarResults() {
+            const grid = document.getElementById("radar-results-grid");
+            if (!grid) return;
+            const ranked = articlesDatabase
+                .map(article => ({ article, match: computeRadarMatch(article) }))
+                .sort((a, b) => b.match - a.match)
+                .slice(0, 3);
+
+            grid.innerHTML = ranked.map(({ article, match }) => {
+                const isSaved = bookmarks.includes(article.id);
+                return `
+                <article onclick="openArticleModal(${article.id})" class="p-5 rounded-2xl bg-void/90 border border-neonCyan/25 hover:border-neonMagenta transition-all cursor-pointer flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3 font-mono text-xs">
+                            <span class="px-2.5 py-0.5 rounded bg-neonLime/15 border border-neonLime/40 text-neonLime font-bold">${match}% MATCH</span>
+                            <span class="text-neonCyan">${article.channel} • ${article.readTime}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-white group-hover:text-neonCyan transition-colors leading-snug">${article.title}</h3>
+                        <p class="text-xs text-cyberMuted mt-2.5 leading-relaxed">${article.lead}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between font-mono text-xs">
+                        <span class="text-cyberMuted">${article.category}</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="toggleBookmark(${article.id}, event)" class="px-2 py-1 rounded bg-cyberPanel border border-white/10 hover:border-neonMagenta ${isSaved ? 'text-neonMagenta' : 'text-cyberMuted'}">${isSaved ? '★' : '☆'}</button>
+                            <span class="text-neonCyan font-semibold">Читать →</span>
+                        </div>
+                    </div>
+                </article>`;
+            }).join("");
+        }
+
+        function openArticleModal(articleId) {
+            const article = articlesDatabase.find(a => a.id === articleId);
+            const modal = document.getElementById("reader-modal");
+            const content = document.getElementById("reader-modal-content");
+            if (!article || !modal || !content) return;
+
+            const isSaved = bookmarks.includes(article.id);
+            content.innerHTML = `
+                <div class="flex flex-wrap items-center gap-2 text-xs font-mono mb-3 pr-8">
+                    <span class="px-2.5 py-1 rounded bg-neonCyan/15 border border-neonCyan/40 text-neonCyan font-bold">${article.category}</span>
+                    <span class="px-2.5 py-1 rounded bg-neonMagenta/15 border border-neonMagenta/40 text-neonMagenta font-bold">${article.channel}</span>
+                    <span class="text-cyberMuted">• ${article.format} • ${article.readTime} • ${article.date}</span>
+                </div>
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-white leading-snug">${article.title}</h2>
+                <p class="mt-3 p-4 rounded-xl bg-void/90 border border-neonCyan/20 text-sm text-slate-200 leading-relaxed">${article.lead}</p>
+                <div class="mt-5 space-y-4 max-w-[65ch]">
+                    ${(article.paragraphs || []).map(p => `<p class="text-sm sm:text-base text-slate-200 leading-relaxed">${p}</p>`).join("")}
+                </div>
+                <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap gap-2">
+                        ${(article.tags || []).map(tag => `<span class="px-2.5 py-1 rounded bg-void border border-white/10 font-mono text-[11px] text-cyberMuted">#${tag}</span>`).join("")}
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <button type="button" onclick="toggleBookmark(${article.id}, event); openArticleModal(${article.id});" class="px-3.5 py-2 rounded-lg bg-void border border-neonMagenta/40 hover:border-neonMagenta font-mono text-xs text-neonMagenta transition-colors">
+                            ${isSaved ? '★ В закладках' : '☆ В закладки'}
+                        </button>
+                        <a href="${article.tgUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 cyber-clip-sm bg-neonCyan hover:bg-neonLime text-void font-display font-bold text-xs transition-all">
+                            Открыть в Telegram ↗
+                        </a>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeReaderModal() {
+            const modal = document.getElementById("reader-modal");
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function renderArticlesFeed() {
+            const grid = document.getElementById("articles-grid");
+            const counter = document.getElementById("articles-counter");
+            const clearBtn = document.getElementById("clear-filters-btn");
+            if (!grid) return;
+
+            const searchQuery = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+            const selectedCategory = document.getElementById("filter-category")?.value || "all";
+            const selectedChannel = document.getElementById("filter-channel")?.value || "all";
+            const selectedFormat = document.getElementById("filter-format")?.value || "all";
+
+            const filtered = articlesDatabase.filter(article => {
+                if (selectedCategory !== "all" && article.category !== selectedCategory) return false;
+                if (selectedChannel !== "all" && article.channel !== selectedChannel) return false;
+                if (selectedFormat !== "all" && article.format !== selectedFormat) return false;
+                if (searchQuery) {
+                    const haystack = [article.title, article.lead, article.category, article.channel, article.format, ...(article.tags || [])].join(" ").toLowerCase();
+                    if (!haystack.includes(searchQuery)) return false;
+                }
+                return true;
+            });
+
+            if (counter) counter.textContent = filtered.length;
+            const hasFilters = Boolean(searchQuery) || selectedCategory !== "all" || selectedChannel !== "all" || selectedFormat !== "all";
+            if (clearBtn) clearBtn.classList.toggle("hidden", !hasFilters);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                <div class="col-span-full cyber-panel rounded-2xl p-10 text-center space-y-3">
+                    <div class="font-mono text-neonMagenta text-xl">◈ Ничего не найдено</div>
+                    <p class="text-sm text-cyberMuted">Попробуйте изменить запрос или сбросить фильтры.</p>
+                    <button type="button" onclick="resetAllFeedFilters()" class="mt-2 px-5 py-2.5 rounded-lg bg-neonCyan text-void font-mono font-bold text-xs">Сбросить фильтры</button>
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(article => {
+                const isSaved = bookmarks.includes(article.id);
+                return `
+                <article onclick="openArticleModal(${article.id})" class="cyber-panel cyber-clip-card p-6 flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-2.5 py-1 rounded bg-void border border-neonCyan/25 font-mono text-[11px] text-neonCyan">${article.category}</span>
+                            <div class="flex items-center gap-1.5 font-mono text-xs">
+                                <span class="w-2 h-2 rounded-full" style="background-color: ${article.channelColor}"></span>
+                                <span class="text-white font-semibold">${article.channel}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-[11px] font-mono text-cyberMuted mb-2.5">
+                            <span class="text-neonMagenta">${article.format}</span>
+                            <span>•</span>
+                            <span>${article.readTime}</span>
+                            <span>•</span>
+                            <span>${article.date}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white group-hover:text-neonCyan transition-colors leading-snug">${article.title}</h3>
+                        <p class="text-sm text-cyberMuted mt-3 leading-relaxed">${article.lead}</p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-white/10 space-y-2.5">
+                        <div class="grid grid-cols-3 gap-3 text-[10px] font-mono">
+                            <div>
+                                <div class="flex justify-between text-cyberMuted mb-1"><span>Глубина</span><span class="text-neonCyan">${article.metrics.depth}%</span></div>
+                                <div class="h-1.5 rounded-full bg-void overflow-hidden"><div class="h-full rounded-full bg-neonCyan" style="width: ${article.metrics.depth}%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-cyberMuted mb-1"><span>Хайп</span><span class="text-neonMagenta">${article.metrics.hype}%</span></div>
+                                <div class="h-1.5 rounded-full bg-void overflow-hidden"><div class="h-full rounded-full bg-neonMagenta" style="width: ${article.metrics.hype}%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-cyberMuted mb-1"><span>Польза</span><span class="text-neonLime">${article.metrics.utility}%</span></div>
+                                <div class="h-1.5 rounded-full bg-void overflow-hidden"><div class="h-full rounded-full bg-neonLime" style="width: ${article.metrics.utility}%"></div></div>
+                            </div>
+                        </div>
+                        <div class="pt-3 flex items-center justify-between">
+                            <div class="flex flex-wrap gap-1.5">${article.tags.slice(0, 2).map(t => `<span class="font-mono text-[10px] text-cyberMuted">#${t}</span>`).join("")}</div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="toggleBookmark(${article.id}, event)" class="px-2.5 py-1.5 rounded-lg bg-void border border-white/10 hover:border-neonMagenta text-xs transition-colors ${isSaved ? 'text-neonMagenta border-neonMagenta/50' : 'text-cyberMuted'}">${isSaved ? '★ В закладках' : '☆ Сохранить'}</button>
+                                <span class="px-3 py-1.5 rounded-lg bg-neonCyan/10 border border-neonCyan/30 group-hover:bg-neonCyan group-hover:text-void font-mono text-xs font-semibold text-neonCyan transition-all">Читать →</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>`;
+            }).join("");
+        }
+
+        function resetAllFeedFilters() {
+            document.getElementById("search-input").value = "";
+            document.getElementById("filter-category").value = "all";
+            document.getElementById("filter-channel").value = "all";
+            document.getElementById("filter-format").value = "all";
+            renderArticlesFeed();
+        }
+
+        function renderEditorialRanking(tabKey = "editors") {
+            const grid = document.getElementById("editorial-ranking-grid");
+            const list = editorialRankings[tabKey] || editorialRankings.editors;
+            grid.innerHTML = list.map(item => {
+                const article = articlesDatabase.find(a => a.id === item.articleId);
+                if (!article) return "";
+                return `
+                <div onclick="openArticleModal(${article.id})" class="cyber-panel cyber-clip-card p-7 flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="font-display font-extrabold text-3xl sm:text-4xl text-neonMagenta neon-text-magenta">${item.rank}</span>
+                            <span class="px-3 py-1 rounded-lg bg-void border border-neonCyan/30 font-mono text-xs text-neonCyan">${article.channel} • ${article.readTime}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-white group-hover:text-neonCyan transition-colors leading-snug">${article.title}</h3>
+                        <div class="mt-4 p-4 rounded-xl bg-void/85 border border-neonMagenta/20 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            <span class="font-mono text-[11px] text-neonLime uppercase block mb-1">// Вердикт редакции:</span>
+                            ${item.reason}
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs">
+                        <span class="text-cyberMuted">${article.category}</span>
+                        <span class="text-neonCyan group-hover:translate-x-0.5 transition-transform font-semibold">Открыть разбор →</span>
+                    </div>
+                </div>`;
+            }).join("");
+        }
+
+        function renderSmartphonesGrid() {
+            const grid = document.getElementById("devices-grid");
+            const counter = document.getElementById("devices-counter");
+            if (!grid) return;
+
+            const filtered = smartphonesDatabase.filter(dev => {
+                if (dev.price > currentDeviceBudget) return false;
+                if (currentYearFilter === "2018-2021" && (dev.year < 2018 || dev.year > 2021)) return false;
+                if (currentYearFilter === "2022-2024" && (dev.year < 2022 || dev.year > 2024)) return false;
+                if (currentYearFilter === "2025-2026" && dev.year < 2025) return false;
+                if (currentConditionFilter !== "all" && dev.market !== currentConditionFilter && dev.condition !== currentConditionFilter) return false;
+                if (currentMarketFilter === "all") return true;
+                if (currentMarketFilter === "budget-retail") return dev.price <= 20000 && dev.condition === "retail";
+                return dev.brand === currentMarketFilter;
+            });
+
+            if (counter) counter.textContent = `Показано: ${filtered.length} из ${smartphonesDatabase.length}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                <div class="col-span-full cyber-panel rounded-2xl p-8 text-center space-y-3">
+                    <div class="font-mono text-neonGold text-xl">◈ Модели по заданным условиям не найдены</div>
+                    <p class="text-sm text-cyberMuted">Поднимите лимит бюджета или выберите другую вкладку/площадку.</p>
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(dev => {
+                let badgeClass = "bg-neonMagenta/15 border-neonMagenta/40 text-neonMagenta";
+                if (["samsung", "oneplus", "vivo"].includes(dev.brand)) badgeClass = "bg-neonCyan/15 border-neonCyan/40 text-neonCyan";
+                else if (["xiaomi", "oppo"].includes(dev.brand)) badgeClass = "bg-neonLime/15 border-neonLime/40 text-neonLime";
+                else if (dev.brand === "meizu") badgeClass = "bg-neonViolet/15 border-neonViolet/40 text-purple-300";
+                else if (dev.brand === "apple") badgeClass = "bg-white/10 border-white/30 text-white";
+
+                return `
+                <article onclick="openDeviceModal(${dev.id})" class="cyber-panel cyber-clip-card p-6 flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded border font-mono text-[10px] font-bold uppercase ${badgeClass}">${dev.marketLabel}</span>
+                            <span class="font-mono text-[10px] text-neonGold font-semibold">${dev.badge}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-white group-hover:text-neonGold transition-colors leading-snug">${dev.name}</h3>
+                        <div class="mt-2 font-mono text-sm font-bold text-white">${dev.priceRange}</div>
+                        <p class="font-mono text-[11px] text-neonCyan/90 mt-2 leading-relaxed">${dev.specs}</p>
+                        <p class="text-xs text-cyberMuted mt-3 leading-relaxed">${dev.verdict}</p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs">
+                        <span class="text-cyberMuted">${dev.year} год</span>
+                        <span class="text-neonGold group-hover:translate-x-0.5 transition-transform font-semibold">Разбор →</span>
+                    </div>
+                </article>`;
+            }).join("");
+        }
+
+        function openDeviceModal(deviceId) {
+            const dev = smartphonesDatabase.find(d => d.id === deviceId);
+            const modal = document.getElementById("device-modal");
+            const content = document.getElementById("device-modal-content");
+            if (!dev || !modal || !content) return;
+
+            content.innerHTML = `
+                <div class="flex flex-wrap items-center gap-2 text-xs font-mono mb-3 pr-8">
+                    <span class="px-2.5 py-1 rounded bg-neonGold/15 border border-neonGold/40 text-neonGold font-bold">${dev.marketLabel}</span>
+                    <span class="px-2.5 py-1 rounded bg-neonCyan/15 border border-neonCyan/40 text-neonCyan">${dev.badge}</span>
+                </div>
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-white leading-snug">${dev.name}</h2>
+                <div class="mt-3 font-mono text-lg font-bold text-neonGold">Ориентир цены: ${dev.priceRange}</div>
+                <div class="mt-2 font-mono text-xs text-neonCyan">${dev.specs}</div>
+                <p class="mt-4 text-sm text-slate-200 leading-relaxed">${dev.verdict}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
+                    <div class="p-4 rounded-xl bg-void border border-neonLime/25">
+                        <div class="font-mono text-[11px] text-neonLime uppercase mb-2">// Плюсы</div>
+                        <ul class="space-y-1.5 text-xs text-slate-300">${dev.pros.map(p => `<li>• ${p}</li>`).join("")}</ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-void border border-neonMagenta/25">
+                        <div class="font-mono text-[11px] text-neonMagenta uppercase mb-2">// Нюансы</div>
+                        <ul class="space-y-1.5 text-xs text-slate-300">${dev.cons.map(c => `<li>• ${c}</li>`).join("")}</ul>
+                    </div>
+                </div>
+                <div class="mt-4 p-4 rounded-xl bg-void/90 border border-neonCyan/25 text-xs text-slate-200 leading-relaxed">
+                    <span class="font-mono text-[11px] text-neonCyan uppercase block mb-1">// Совет при покупке:</span>
+                    ${dev.checkTip}
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/10 flex justify-end">
+                    <button type="button" onclick="closeDeviceModal()" class="px-5 py-2.5 cyber-clip-sm bg-neonGold text-void font-display font-bold text-xs transition-all">Закрыть</button>
+                </div>
+            `;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeDeviceModal() {
+            const modal = document.getElementById("device-modal");
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function getMixedAllVideos() {
+            const cisYt = videosDatabase.filter(v => v.region === "cis" && v.platform === "youtube");
+            const usYt = videosDatabase.filter(v => v.region === "us" && v.platform === "youtube");
+            const cisShort = videosDatabase.filter(v => v.region === "cis" && v.platform === "tiktok");
+            const usShort = videosDatabase.filter(v => v.region === "us" && v.platform === "tiktok");
+
+            const mixed = [];
+            const maxLen = Math.max(cisYt.length, usYt.length, cisShort.length, usShort.length);
+            for (let i = 0; i < maxLen; i++) {
+                if (usYt[i]) mixed.push(usYt[i]);
+                if (cisYt[i]) mixed.push(cisYt[i]);
+                if (usShort[i]) mixed.push(usShort[i]);
+                if (cisShort[i]) mixed.push(cisShort[i]);
+            }
+            return mixed;
+        }
+
+        function renderVideosGrid() {
+            const grid = document.getElementById("videos-grid");
+            const counter = document.getElementById("videos-counter");
+            const tabLabel = document.getElementById("video-active-tab-label");
+            if (!grid) return;
+
+            if (tabLabel) {
+                if (currentVideoRegion === "all") {
+                    tabLabel.textContent = "Все видео (СНГ + США, YT + Shorts/TikTok)";
+                    tabLabel.className = "text-neonCyan font-bold";
+                } else if (currentVideoRegion === "cis") {
+                    tabLabel.textContent = "СНГ блогеры";
+                    tabLabel.className = "text-neonLime font-bold";
+                } else {
+                    tabLabel.textContent = "Американские блогеры";
+                    tabLabel.className = "text-neonMagenta font-bold";
+                }
+            }
+
+            const sourceList = currentVideoRegion === "all"
+                ? getMixedAllVideos()
+                : videosDatabase.filter(v => v.region === currentVideoRegion);
+
+            const filtered = sourceList.filter(v => currentVideoPlatform === "all" || v.platform === currentVideoPlatform);
+            if (counter) counter.textContent = filtered.length;
+
+            grid.innerHTML = filtered.map(vid => {
+                const thumbUrl = `https://img.youtube.com/vi/${vid.ytId}/hqdefault.jpg`;
+                const fallbackThumb = `https://placehold.co/640x360/1D2128/75C6D6?text=${encodeURIComponent(vid.author)}`;
+                const isTikTok = vid.platform === "tiktok";
+                const safeWatchUrl = vid.ytId ? `https://www.youtube.com/watch?v=${vid.ytId}` : vid.watchUrl;
+                const badgeStyle = isTikTok
+                    ? "bg-neonMagenta/15 border-neonMagenta/40 text-neonMagenta"
+                    : "bg-neonCyan/15 border-neonCyan/40 text-neonCyan";
+
+                return `
+                <article onclick="openVideoModal(${vid.id})" class="cyber-panel cyber-clip-card overflow-hidden flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="relative aspect-video w-full bg-void overflow-hidden border-b border-white/10">
+                            <img src="${thumbUrl}" alt="${vid.title}" onerror="this.onerror=null;this.src='${fallbackThumb}';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-85 group-hover:opacity-100">
+                            <div class="absolute inset-0 bg-gradient-to-t from-void/85 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded border font-mono text-[10px] font-bold uppercase ${badgeStyle}">${vid.platformLabel}</span>
+                            <span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-void/90 border border-white/15 font-mono text-[10px] text-slate-200">${vid.region === "us" ? "🇺🇸 США" : "🇷🇺 СНГ"}</span>
+                            <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-void/90 border border-white/15 font-mono text-[11px] text-white">${vid.duration}</span>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="w-12 h-12 rounded-full bg-neonCyan text-void font-bold flex items-center justify-center group-hover:bg-neonLime group-hover:scale-110 transition-all">▶</span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <div class="flex items-center justify-between gap-2 font-mono text-xs mb-2">
+                                <span class="text-white font-semibold">${vid.author}</span>
+                                <span class="text-cyberMuted">${vid.handle}</span>
+                            </div>
+                            <h3 class="font-display font-bold text-sm sm:text-base text-white group-hover:text-neonCyan transition-colors leading-snug">${vid.title}</h3>
+                            <p class="text-xs text-cyberMuted mt-2.5 leading-relaxed">${vid.summary}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3.5 border-t border-white/10 flex items-center justify-between font-mono text-xs bg-void/50">
+                        <span class="text-neonCyan group-hover:translate-x-0.5 transition-transform font-semibold">Смотреть ролик →</span>
+                        <a href="${safeWatchUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-cyberMuted hover:text-neonLime transition-colors">${isTikTok ? 'Открыть ↗' : 'YouTube ↗'}</a>
+                    </div>
+                </article>`;
+            }).join("");
+        }
+
+        function openVideoModal(videoId) {
+            const vid = videosDatabase.find(v => v.id === videoId);
+            const modal = document.getElementById("video-modal");
+            const content = document.getElementById("video-modal-content");
+            if (!vid || !modal || !content) return;
+
+            const isTikTok = vid.platform === "tiktok";
+            const youtubeWatchUrl = `https://www.youtube.com/watch?v=${vid.ytId}`;
+            const externalUrl = isTikTok ? (vid.watchUrl || youtubeWatchUrl) : youtubeWatchUrl;
+            const thumbUrl = `https://img.youtube.com/vi/${vid.ytId}/hqdefault.jpg`;
+            const fallbackThumb = `https://placehold.co/640x360/1D2128/75C6D6?text=${encodeURIComponent(vid.author)}`;
+
+            content.innerHTML = `
+                <div class="flex flex-wrap items-center gap-2 text-xs font-mono mb-3 pr-8">
+                    <span class="px-2.5 py-1 rounded bg-neonLime/15 border border-neonLime/40 text-neonLime font-bold">${vid.regionLabel}</span>
+                    <span class="px-2.5 py-1 rounded bg-neonCyan/15 border border-neonCyan/40 text-neonCyan font-bold">${vid.platformLabel}</span>
+                    <span class="text-cyberMuted">• ${vid.author} (${vid.handle}) • ${vid.duration}</span>
+                </div>
+                <h2 class="font-display font-bold text-lg sm:text-2xl text-white leading-snug mb-4">${vid.title}</h2>
+                <div id="video-embed-box" class="aspect-video w-full rounded-xl overflow-hidden bg-void border border-neonCyan/25 mb-4 relative">
+                    <iframe
+                        id="video-yt-iframe"
+                        class="w-full h-full"
+                        src="https://www.youtube-nocookie.com/embed/${vid.ytId}?rel=0&modestbranding=1"
+                        title="${vid.title}"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                    <div id="video-embed-fallback" class="hidden absolute inset-0 bg-void/95 flex flex-col items-center justify-center p-5 text-center space-y-3">
+                        <img src="${thumbUrl}" alt="${vid.title}" onerror="this.onerror=null;this.src='${fallbackThumb}';" class="w-40 aspect-video object-cover rounded-lg border border-white/15 mb-1">
+                        <div class="font-mono text-xs text-neonGold">◈ ОШИБКА 153 / ВСТРАИВАНИЕ ЗАПРЕЩЕНО</div>
+                        <p class="text-xs text-cyberMuted max-w-md">Откройте ролик напрямую по ссылке ниже, если встроенный плеер ограничен.</p>
+                        <a href="${externalUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-neonCyan hover:bg-neonLime text-void font-mono font-bold text-xs transition-all">Открыть ролик напрямую ↗</a>
+                    </div>
+                </div>
+                <div class="mb-4 p-3 rounded-xl bg-void/70 border border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-cyberMuted">
+                    <span>Если появляется «Ошибка 153» или чёрный экран:</span>
+                    <button type="button" onclick="triggerVideoFallback()" class="px-3 py-1.5 rounded-lg bg-cyberPanel border border-neonGold/40 text-neonGold hover:border-neonGold transition-colors">Показать быструю ссылку запуска</button>
+                </div>
+                <p class="text-sm text-slate-300 leading-relaxed">${vid.summary}</p>
+                <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                    <button type="button" onclick="closeVideoModal()" class="px-4 py-2.5 rounded-lg bg-void border border-white/15 hover:border-neonCyan font-mono text-xs text-slate-200 transition-colors">Закрыть плеер</button>
+                    <a href="${externalUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 cyber-clip-sm bg-neonCyan hover:bg-neonLime text-void font-display font-bold text-xs transition-all">${isTikTok ? 'Открыть ролик ↗' : 'Смотреть на YouTube ↗'}</a>
+                </div>
+            `;
+
+            const iframeEl = document.getElementById("video-yt-iframe");
+            if (iframeEl) {
+                iframeEl.addEventListener("error", () => triggerVideoFallback());
+            }
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function triggerVideoFallback() {
+            const iframeEl = document.getElementById("video-yt-iframe");
+            const fallbackEl = document.getElementById("video-embed-fallback");
+            if (iframeEl) {
+                iframeEl.src = "";
+                iframeEl.classList.add("hidden");
+            }
+            if (fallbackEl) fallbackEl.classList.remove("hidden");
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById("video-modal");
+            const content = document.getElementById("video-modal-content");
+            if (content) content.innerHTML = "";
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        }
+
+        function openBookmarksModal() {
+            const modal = document.getElementById("bookmarks-modal");
+            const listEl = document.getElementById("bookmarks-list");
+            if (!modal || !listEl) return;
+
+            if (bookmarks.length === 0) {
+                listEl.innerHTML = `
+                <div class="p-6 rounded-xl bg-void border border-white/10 text-center space-y-2">
+                    <div class="font-mono text-neonMagenta text-base">☆ Закладок пока нет</div>
+                    <p class="text-xs text-cyberMuted">Нажмите «☆ Сохранить» на любой карточке статьи.</p>
+                </div>`;
+            } else {
+                const savedArticles = bookmarks.map(id => articlesDatabase.find(a => a.id === id)).filter(Boolean);
+                listEl.innerHTML = savedArticles.map(art => `
+                <div class="p-4 rounded-xl bg-void border border-white/10 hover:border-neonCyan/40 flex items-start justify-between gap-3 transition-colors">
+                    <div onclick="closeBookmarksModal(); openArticleModal(${art.id});" class="cursor-pointer flex-1">
+                        <div class="font-mono text-[11px] text-neonCyan mb-1">${art.channel} • ${art.readTime}</div>
+                        <div class="font-display font-bold text-sm text-white hover:text-neonCyan transition-colors">${art.title}</div>
+                    </div>
+                    <button type="button" onclick="toggleBookmark(${art.id}, event); openBookmarksModal();" class="px-2.5 py-1 rounded bg-cyberPanel border border-neonMagenta/30 text-neonMagenta font-mono text-xs shrink-0">✕</button>
+                </div>`).join("");
+            }
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeBookmarksModal() {
+            const modal = document.getElementById("bookmarks-modal");
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        window.onload = function () {
+            updateBookmarksCounters();
+            renderRadarResults();
+            renderArticlesFeed();
+            renderSmartphonesGrid();
+            renderVideosGrid();
+            renderEditorialRanking("editors");
+
+            // Видео-вкладки
+            document.querySelectorAll(".video-region-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".video-region-btn").forEach(b => {
+                        b.classList.remove("bg-neonCyan", "bg-neonLime", "bg-neonMagenta", "text-void", "text-white", "font-bold");
+                        b.classList.add("bg-cyberPanel", "border");
+                        if (b.dataset.region === "all") b.classList.add("border-neonCyan/40", "text-neonCyan");
+                        else if (b.dataset.region === "cis") b.classList.add("border-neonLime/40", "text-neonLime");
+                        else b.classList.add("border-neonMagenta/40", "text-neonMagenta");
+                    });
+                    currentVideoRegion = btn.dataset.region;
+                    btn.classList.remove("bg-cyberPanel", "border", "border-neonCyan/40", "border-neonLime/40", "border-neonMagenta/40", "text-neonCyan", "text-neonLime", "text-neonMagenta");
+                    if (currentVideoRegion === "all") btn.classList.add("bg-neonCyan", "text-void", "font-bold");
+                    else if (currentVideoRegion === "cis") btn.classList.add("bg-neonLime", "text-void", "font-bold");
+                    else btn.classList.add("bg-neonMagenta", "text-white", "font-bold");
+                    renderVideosGrid();
+                });
+            });
+
+            document.querySelectorAll(".video-platform-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".video-platform-btn").forEach(b => {
+                        b.classList.remove("bg-neonCyan", "text-void", "font-bold");
+                        b.classList.add("bg-void", "border", "border-white/15", "text-slate-200");
+                    });
+                    btn.classList.remove("bg-void", "border", "border-white/15", "text-slate-200");
+                    btn.classList.add("bg-neonCyan", "text-void", "font-bold");
+                    currentVideoPlatform = btn.dataset.platform;
+                    renderVideosGrid();
+                });
+            });
+
+            // Фильтры смартфонов
+            document.querySelectorAll(".market-tab-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".market-tab-btn").forEach(b => {
+                        b.classList.remove("bg-neonGold", "text-void", "font-bold");
+                        b.classList.add("bg-cyberPanel", "border");
+                    });
+                    btn.classList.remove("bg-cyberPanel", "border");
+                    btn.classList.add("bg-neonGold", "text-void", "font-bold");
+                    currentMarketFilter = btn.dataset.market;
+                    renderSmartphonesGrid();
+                });
+            });
+
+            document.querySelectorAll(".condition-tab-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".condition-tab-btn").forEach(b => {
+                        b.classList.remove("bg-neonCyan", "bg-neonMagenta", "bg-neonGold", "bg-neonLime", "bg-neonViolet", "text-void", "text-white", "font-bold");
+                        b.classList.add("bg-void", "border");
+                        if (b.dataset.condition === "ozon") b.classList.add("border-neonCyan/30", "text-neonCyan");
+                        else if (b.dataset.condition === "mvideo") b.classList.add("border-neonMagenta/30", "text-neonMagenta");
+                        else if (b.dataset.condition === "taobao") b.classList.add("border-neonGold/30", "text-neonGold");
+                        else if (b.dataset.condition === "goofish") b.classList.add("border-neonViolet/30", "text-purple-300");
+                        else if (b.dataset.condition === "used") b.classList.add("border-neonLime/30", "text-neonLime");
+                        else b.classList.add("border-white/15", "text-slate-200");
+                    });
+                    currentConditionFilter = btn.dataset.condition;
+                    btn.classList.remove("bg-void", "border", "border-neonCyan/30", "border-neonMagenta/30", "border-neonGold/30", "border-neonViolet/30", "border-neonLime/30", "border-white/15", "text-neonCyan", "text-neonMagenta", "text-neonGold", "text-purple-300", "text-neonLime", "text-slate-200");
+                    if (currentConditionFilter === "mvideo") btn.classList.add("bg-neonMagenta", "text-white", "font-bold");
+                    else if (currentConditionFilter === "taobao") btn.classList.add("bg-neonGold", "text-void", "font-bold");
+                    else if (currentConditionFilter === "goofish") btn.classList.add("bg-neonViolet", "text-white", "font-bold");
+                    else if (currentConditionFilter === "used") btn.classList.add("bg-neonLime", "text-void", "font-bold");
+                    else btn.classList.add("bg-neonCyan", "text-void", "font-bold");
+                    renderSmartphonesGrid();
+                });
+            });
+
+            document.querySelectorAll(".year-tab-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".year-tab-btn").forEach(b => {
+                        b.classList.remove("bg-neonLime", "text-void", "font-bold");
+                        b.classList.add("bg-void", "border", "border-white/15", "text-slate-200");
+                    });
+                    btn.classList.remove("bg-void", "border", "border-white/15", "text-slate-200");
+                    btn.classList.add("bg-neonLime", "text-void", "font-bold");
+                    currentYearFilter = btn.dataset.year;
+                    renderSmartphonesGrid();
+                });
+            });
+
+            const hunterText = document.getElementById("hunter-recommendation-text");
+            const budgetSliderEl = document.getElementById("device-budget-slider");
+            const budgetLabelEl = document.getElementById("device-budget-label");
+
+            document.querySelectorAll(".hunter-preset-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const preset = btn.dataset.preset;
+                    if (preset === "camera-pro") {
+                        currentMarketFilter = "all"; currentConditionFilter = "goofish"; currentYearFilter = "2018"; currentDeviceBudget = 60000;
+                        if (hunterText) hunterText.textContent = "Режим «Топ-камера»: открыты камерофоны и флагманы (включая Goofish) до 60 000 ₽.";
+                    } else if (preset === "china-hunt") {
+                        currentMarketFilter = "all"; currentConditionFilter = "taobao"; currentYearFilter = "2018"; currentDeviceBudget = 90000;
+                        if (hunterText) hunterText.textContent = "Режим «Охота в Китае»: показаны позиции с Taobao.";
+                    } else if (preset === "retail-safe") {
+                        currentMarketFilter = "all"; currentConditionFilter = "mvideo"; currentYearFilter = "2022-2024"; currentDeviceBudget = 90000;
+                        if (hunterText) hunterText.textContent = "Режим «Гарантия OZON / М.Видео»: фокус на розничных моделях.";
+                    } else if (preset === "retro-2018") {
+                        currentMarketFilter = "all"; currentConditionFilter = "all"; currentYearFilter = "2018-2021"; currentDeviceBudget = 30000;
+                        if (hunterText) hunterText.textContent = "Режим «Классика с 2018 года»: модели 2018–2021 годов.";
+                    }
+                    if (budgetSliderEl) budgetSliderEl.value = currentDeviceBudget;
+                    if (budgetLabelEl) budgetLabelEl.textContent = `До ${currentDeviceBudget.toLocaleString("ru-RU")} ₽`;
+                    renderSmartphonesGrid();
+                    showToast("Подбор обновлён!");
+                });
+            });
+
+            if (budgetSliderEl && budgetLabelEl) {
+                budgetSliderEl.addEventListener("input", (e) => {
+                    currentDeviceBudget = Number(e.target.value);
+                    budgetLabelEl.textContent = `До ${currentDeviceBudget.toLocaleString("ru-RU")} ₽`;
+                    renderSmartphonesGrid();
+                });
+            }
+
+            // Радар
+            const modeLabels = { brief: "БРИФ 5 МИН", analysis: "РАЗБОР", longread: "ЛОНГРИД ВЕЧЕРОМ" };
+            document.querySelectorAll(".radar-mode-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".radar-mode-btn").forEach(b => {
+                        b.classList.remove("border-neonCyan", "bg-neonCyan/15");
+                        b.classList.add("border-white/10", "bg-void/80");
+                    });
+                    btn.classList.remove("border-white/10", "bg-void/80");
+                    btn.classList.add("border-neonCyan", "bg-neonCyan/15");
+                    radarState.mode = btn.dataset.mode;
+                    document.getElementById("radar-mode-label").textContent = modeLabels[radarState.mode];
+                    renderRadarResults();
+                });
+            });
+
+            const depthSlider = document.getElementById("radar-depth-slider");
+            const depthValue = document.getElementById("radar-depth-value");
+            const depthDesc = document.getElementById("radar-depth-desc");
+            const depthBars = document.getElementById("depth-bars").children;
+
+            function updateDepthUI(val) {
+                radarState.depth = Number(val);
+                depthValue.textContent = `${val}%`;
+                if (val < 35) depthDesc.textContent = "Лёгкий темп, свежие новости и короткие заметки.";
+                else if (val < 75) depthDesc.textContent = "Баланс живых инсайдов, практических выводов и технической базы.";
+                else depthDesc.textContent = "Максимальная плотность: архитектура, безопасность и разборы.";
+                const activeCount = Math.ceil(val / 20);
+                Array.from(depthBars).forEach((bar, idx) => {
+                    bar.className = idx < activeCount ? "h-1.5 rounded-sm bg-neonCyan transition-colors" : "h-1.5 rounded-sm bg-white/10 transition-colors";
+                });
+                renderRadarResults();
+            }
+
+            depthSlider.addEventListener("input", (e) => updateDepthUI(e.target.value));
+
+            document.querySelectorAll(".radar-topic-chip").forEach(chip => {
+                chip.addEventListener("click", () => {
+                    const topic = chip.dataset.topic;
+                    if (radarState.topics.includes(topic)) {
+                        radarState.topics = radarState.topics.filter(t => t !== topic);
+                        chip.classList.remove("border-neonCyan", "bg-neonCyan/15", "text-neonCyan");
+                        chip.classList.add("border-white/10", "bg-void/80", "text-slate-300");
+                        chip.textContent = topic;
+                    } else {
+                        radarState.topics.push(topic);
+                        chip.classList.remove("border-white/10", "bg-void/80", "text-slate-300");
+                        chip.classList.add("border-neonCyan", "bg-neonCyan/15", "text-neonCyan");
+                        chip.textContent = `◈ ${topic}`;
+                    }
+                    renderRadarResults();
+                });
+            });
+
+            document.getElementById("run-radar-btn").addEventListener("click", () => {
+                renderRadarResults();
+                document.getElementById("radar-results-wrapper").scrollIntoView({ behavior: "smooth", block: "nearest" });
+                showToast("Подборка синхронизирована!");
+            });
+
+            document.getElementById("reset-radar-btn").addEventListener("click", () => {
+                radarState = { mode: "brief", depth: 65, topics: ["ИИ и Нейросети"] };
+                depthSlider.value = 65;
+                updateDepthUI(65);
+                document.querySelectorAll(".radar-mode-btn").forEach((b, i) => {
+                    b.classList.toggle("border-neonCyan", i === 0);
+                    b.classList.toggle("bg-neonCyan/15", i === 0);
+                    b.classList.toggle("border-white/10", i !== 0);
+                    b.classList.toggle("bg-void/80", i !== 0);
+                });
+                document.getElementById("radar-mode-label").textContent = "БРИФ 5 МИН";
+                document.querySelectorAll(".radar-topic-chip").forEach(chip => {
+                    const isDefault = chip.dataset.topic === "ИИ и Нейросети";
+                    chip.classList.toggle("border-neonCyan", isDefault);
+                    chip.classList.toggle("bg-neonCyan/15", isDefault);
+                    chip.classList.toggle("text-neonCyan", isDefault);
+                    chip.classList.toggle("border-white/10", !isDefault);
+                    chip.classList.toggle("bg-void/80", !isDefault);
+                    chip.classList.toggle("text-slate-300", !isDefault);
+                    chip.textContent = isDefault ? `◈ ${chip.dataset.topic}` : chip.dataset.topic;
+                });
+                renderRadarResults();
+                showToast("Параметры радара сброшены");
+            });
+
+            // Лента и редакция
+            document.getElementById("search-input").addEventListener("input", renderArticlesFeed);
+            document.getElementById("filter-category").addEventListener("change", renderArticlesFeed);
+            document.getElementById("filter-channel").addEventListener("change", renderArticlesFeed);
+            document.getElementById("filter-format").addEventListener("change", renderArticlesFeed);
+            document.getElementById("clear-filters-btn").addEventListener("click", resetAllFeedFilters);
+
+            document.querySelectorAll(".ed-tab-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".ed-tab-btn").forEach(b => {
+                        b.classList.remove("bg-neonCyan", "text-void", "font-bold");
+                        b.classList.add("bg-cyberPanel", "border", "border-white/15", "text-slate-300");
+                    });
+                    btn.classList.remove("bg-cyberPanel", "border", "border-white/15", "text-slate-300");
+                    btn.classList.add("bg-neonCyan", "text-void", "font-bold");
+                    renderEditorialRanking(btn.dataset.tab);
+                });
+            });
+
+            // Модальные окна
+            document.getElementById("close-reader-btn").addEventListener("click", closeReaderModal);
+            document.getElementById("reader-modal").addEventListener("click", (e) => { if (e.target.id === "reader-modal") closeReaderModal(); });
+            document.getElementById("close-device-btn").addEventListener("click", closeDeviceModal);
+            document.getElementById("device-modal").addEventListener("click", (e) => { if (e.target.id === "device-modal") closeDeviceModal(); });
+            document.getElementById("close-video-btn").addEventListener("click", closeVideoModal);
+            document.getElementById("video-modal").addEventListener("click", (e) => { if (e.target.id === "video-modal") closeVideoModal(); });
+
+            document.getElementById("open-bookmarks-btn").addEventListener("click", openBookmarksModal);
+            document.getElementById("footer-bookmarks-btn").addEventListener("click", openBookmarksModal);
+            document.getElementById("dock-bookmarks-btn").addEventListener("click", openBookmarksModal);
+            document.getElementById("close-bookmarks-btn").addEventListener("click", closeBookmarksModal);
+            document.getElementById("bookmarks-modal").addEventListener("click", (e) => { if (e.target.id === "bookmarks-modal") closeBookmarksModal(); });
+
+            const suggestModal = document.getElementById("suggest-modal");
+            document.getElementById("open-suggest-btn").addEventListener("click", () => { suggestModal.classList.remove("hidden"); suggestModal.classList.add("flex"); });
+            document.getElementById("mobile-suggest-btn").addEventListener("click", () => {
+                document.getElementById("mobile-menu").classList.add("hidden");
+                suggestModal.classList.remove("hidden");
+                suggestModal.classList.add("flex");
+            });
+            document.getElementById("close-suggest-btn").addEventListener("click", () => { suggestModal.classList.add("hidden"); suggestModal.classList.remove("flex"); });
+            suggestModal.addEventListener("click", (e) => { if (e.target.id === "suggest-modal") { suggestModal.classList.add("hidden"); suggestModal.classList.remove("flex"); } });
+            document.getElementById("suggest-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                e.target.reset();
+                suggestModal.classList.add("hidden");
+                suggestModal.classList.remove("flex");
+                showToast("Материал отправлен в PHOTUKE.TECH!");
+            });
+
+            document.getElementById("copy-tg-tag-btn").addEventListener("click", () => copyTextToClipboard("@photuke_tech", "Ник @photuke_tech скопирован!"));
+
+            const mobileMenu = document.getElementById("mobile-menu");
+            document.getElementById("mobile-menu-toggle").addEventListener("click", () => { mobileMenu.classList.toggle("hidden"); mobileMenu.classList.toggle("flex"); });
+            document.querySelectorAll(".mobile-nav-link").forEach(link => {
+                link.addEventListener("click", () => { mobileMenu.classList.add("hidden"); mobileMenu.classList.remove("flex"); });
+            });
+        };
+    </script>
+</body>
+</html>
