@@ -52,7 +52,6 @@
     </script>
 
     <style>
-        /* Базовые настройки для комфортного чтения на любых экранах */
         body {
             background-color: #121417;
             color: #E0E5ED;
@@ -61,7 +60,6 @@
             line-height: 1.65;
         }
 
-        /* Мягкий скроллбар */
         ::-webkit-scrollbar {
             width: 6px;
         }
@@ -76,7 +74,6 @@
             background: #75C6D6;
         }
 
-        /* Едва уловимая сетка без резких линий */
         .bg-cyber-grid {
             background-size: 64px 64px;
             background-image:
@@ -84,7 +81,6 @@
                 linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
         }
 
-        /* Аккуратные скругления на панелях */
         .cyber-clip-card {
             border-radius: 20px;
         }
@@ -93,7 +89,6 @@
             border-radius: 12px;
         }
 
-        /* Спокойная панель без резкого свечения */
         .cyber-panel {
             background: linear-gradient(155deg, rgba(29, 33, 40, 0.96), rgba(22, 25, 31, 0.98));
             border: 1px solid rgba(255, 255, 255, 0.09);
@@ -105,7 +100,6 @@
             box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.65);
         }
 
-        /* Приглушённые акценты без утомляющих ореолов */
         .neon-text-cyan {
             color: #7CCBD9;
         }
@@ -116,7 +110,6 @@
             color: #A5C97E;
         }
 
-        /* Полупрозрачная шапка */
         .glass-cyber-header {
             background: rgba(18, 20, 23, 0.92);
             backdrop-filter: blur(14px);
@@ -125,7 +118,6 @@
             box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.6);
         }
 
-        /* Мягкий слайдер */
         input[type="range"].radar-slider {
             -webkit-appearance: none;
             appearance: none;
@@ -173,7 +165,25 @@
     <div class="fixed bottom-0 left-1/3 w-[440px] h-[440px] rounded-full bg-neonViolet/10 blur-[165px] pointer-events-none z-0"></div>
 
     <!-- Всплывающие уведомления -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+    <div id="toast-container" class="fixed bottom-24 lg:bottom-6 right-5 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+    <!-- Плавающая панель VS-сравнения смартфонов -->
+    <div id="compare-floating-bar" class="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-40 hidden w-[94%] max-w-2xl">
+        <div class="bg-cyberPanel/95 backdrop-blur-xl border border-neonCyan/50 rounded-2xl px-4 py-3 shadow-2xl flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="font-mono text-xs text-neonCyan font-bold">⚖️ VS-СРАВНЕНИЕ (<span id="compare-bar-count">0</span>/3):</span>
+                <div id="compare-bar-chips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="clear-compare-btn" class="px-3 py-1.5 rounded-lg bg-void border border-white/15 hover:border-neonMagenta text-cyberMuted hover:text-neonMagenta font-mono text-xs transition-colors">
+                    Очистить
+                </button>
+                <button type="button" id="open-compare-modal-btn" class="px-4 py-1.5 rounded-lg bg-neonCyan hover:bg-neonLime text-void font-display font-bold text-xs transition-all">
+                    Сравнить →
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- ======================================================================
          1. HEADER (НАВИГАЦИЯ PHOTUKE.TECH)
@@ -266,7 +276,7 @@
                     </h1>
 
                     <p class="text-cyberMuted text-base sm:text-lg max-w-2xl leading-relaxed">
-                        Готовая платформа с разборами из Telegram-каналов, подбором смартфонов с 2018 года (OZON, М.Видео, Taobao, Goofish и Авито б/у) и роликами с YouTube, Shorts и TikTok от авторов из СНГ и США.
+                        Готовая платформа с разборами из Telegram-каналов, подбором и VS-сравнением смартфонов с 2018 года (OZON, М.Видео, Taobao, Goofish и Авито б/у), калькулятором заказа из Китая и роликами с YouTube, Shorts и TikTok.
                     </p>
 
                     <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 pt-2">
@@ -539,20 +549,20 @@
     </section>
 
     <!-- ======================================================================
-         5. ПОДБОР СМАРТФОНОВ (2018–2026: OZON, М.ВИДЕО, TAOBAO, GOOFISH, АВИТО)
+         5. ПОДБОР СМАРТФОНОВ (2018–2026: VS-СРАВНЕНИЕ + КАЛЬКУЛЯТОР TAOBAO/GOOFISH)
          ====================================================================== -->
     <section id="devices" class="relative z-10 py-16 sm:py-24 px-4 sm:px-8 border-t border-neonGold/20">
         <div class="max-w-7xl mx-auto">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
                 <div>
                     <div class="font-mono text-xs text-neonGold uppercase tracking-widest mb-2">
-                        ◈ HARDWARE MATRIX // СМАРТФОНЫ С 2018 ГОДА
+                        ◈ HARDWARE MATRIX // СМАРТФОНЫ С 2018 ГОДА + VS-СРАВНЕНИЕ
                     </div>
                     <h2 class="font-display font-bold text-3xl sm:text-5xl text-white leading-tight">
                         Подбор смартфонов: <span class="text-neonCyan neon-text-cyan">б/у</span> и <span class="text-neonMagenta neon-text-magenta">магазины</span>
                     </h2>
                     <p class="text-cyberMuted text-sm sm:text-base mt-3 max-w-3xl leading-relaxed">
-                        Модели с 2018 года на площадках <span class="text-neonCyan font-mono">OZON</span>, <span class="text-neonMagenta font-mono">М.Видео</span>, <span class="text-neonGold font-mono">Taobao</span>, <span class="text-purple-300 font-mono">Goofish</span> и <span class="text-neonLime font-mono">Авито б/у</span>. Выбирайте бренд, площадку, год выпуска и лимит бюджета.
+                        Модели с 2018 года на площадках <span class="text-neonCyan font-mono">OZON</span>, <span class="text-neonMagenta font-mono">М.Видео</span>, <span class="text-neonGold font-mono">Taobao</span>, <span class="text-purple-300 font-mono">Goofish</span> и <span class="text-neonLime font-mono">Авито б/у</span>. Добавляйте до 3 моделей в <strong>VS-сравнение</strong> или рассчитайте заказ из Китая в юанях.
                     </p>
                 </div>
 
@@ -618,6 +628,51 @@
                 </div>
             </div>
 
+            <!-- Калькулятор заказа с Taobao / Goofish (¥ → ₽) -->
+            <div class="cyber-panel rounded-2xl p-5 sm:p-6 mb-6 border border-neonGold/35">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <div class="font-mono text-xs text-neonGold uppercase tracking-wider">
+                            🐉 TAOBAO &amp; GOOFISH CALCULATOR // КОНВЕРТЕР ЮАНЕЙ В РУБЛИ
+                        </div>
+                        <p class="text-xs text-cyberMuted mt-1">
+                            Прикиньте итоговую стоимость смартфона с китайской площадки с учётом курса ¥, комиссии выкупа и доставки в РФ.
+                        </p>
+                    </div>
+                    <div class="px-4 py-2.5 rounded-xl bg-void border border-neonGold/40 flex items-center gap-3 shrink-0">
+                        <span class="font-mono text-xs text-cyberMuted">Итого под ключ:</span>
+                        <span id="cny-total-rub" class="font-display font-bold text-lg sm:text-xl text-neonGold">35 900 ₽</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <div>
+                        <label for="cny-price-input" class="block font-mono text-[11px] text-slate-300 mb-1">ЦЕНА ЛОТА В ЮАНЯХ (¥)</label>
+                        <input id="cny-price-input" type="number" min="100" max="50000" step="50" value="2300" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-neonGold/30 focus:border-neonGold focus:outline-none font-mono text-sm text-white">
+                    </div>
+                    <div>
+                        <label for="cny-rate-input" class="block font-mono text-[11px] text-slate-300 mb-1">КУРС ВЫКУПА (₽ ЗА 1 ¥)</label>
+                        <input id="cny-rate-input" type="number" min="8" max="25" step="0.1" value="13.8" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-white/15 focus:border-neonCyan focus:outline-none font-mono text-sm text-white">
+                    </div>
+                    <div>
+                        <label for="cny-fee-select" class="block font-mono text-[11px] text-slate-300 mb-1">КОМИССИЯ ПОСРЕДНИКА</label>
+                        <select id="cny-fee-select" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-white/15 focus:border-neonCyan focus:outline-none font-mono text-sm text-white">
+                            <option value="0">0% (сам / Alipay)</option>
+                            <option value="5" selected>5% (стандартный выкуп)</option>
+                            <option value="10">10% (с проверкой видео)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="cny-delivery-select" class="block font-mono text-[11px] text-slate-300 mb-1">ДОСТАВКА В РФ (СМАРТФОН)</label>
+                        <select id="cny-delivery-select" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-white/15 focus:border-neonCyan focus:outline-none font-mono text-sm text-white">
+                            <option value="1800">Карго авто (~1 800 ₽)</option>
+                            <option value="2600" selected>Авиа / СДЭК (~2 600 ₽)</option>
+                            <option value="3500">Усиленная страховка (~3 500 ₽)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
             <!-- Фильтры по площадке, году и бюджету -->
             <div class="cyber-panel rounded-2xl p-5 sm:p-6 mb-8 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3">
@@ -662,7 +717,7 @@
                             2025–2026
                         </button>
                     </div>
-                    <span class="font-mono text-[11px] text-neonLime">БАЗА С 2018 ГОДА</span>
+                    <span class="font-mono text-[11px] text-neonLime">НАЖМИТЕ «⚖️ VS» НА КАРТОЧКАХ ДЛЯ СРАВНЕНИЯ</span>
                 </div>
 
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-white/10">
@@ -888,6 +943,22 @@
                 ✕
             </button>
             <div id="device-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно VS-сравнения смартфонов -->
+    <div id="compare-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cyberPanel border border-neonCyan/50 cyber-clip-card max-w-5xl w-full p-6 sm:p-8 relative my-8">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                <div>
+                    <span class="font-mono text-xs text-neonCyan uppercase">◈ HEAD-TO-HEAD MATRIX</span>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Сравнение смартфонов лицом к лицу</h3>
+                </div>
+                <button type="button" id="close-compare-modal-btn" class="w-9 h-9 rounded-lg bg-void border border-white/15 hover:border-neonMagenta flex items-center justify-center text-slate-300 hover:text-neonMagenta transition-colors font-mono" aria-label="Закрыть сравнение">
+                    ✕
+                </button>
+            </div>
+            <div id="compare-modal-content" class="pt-5 overflow-x-auto"></div>
         </div>
     </div>
 
@@ -1336,6 +1407,7 @@
         let currentVideoPlatform = "all";
         let radarState = { mode: "brief", depth: 65, topics: ["ИИ и Нейросети"] };
         let bookmarks = [];
+        let compareIds = [];
 
         try {
             const saved = JSON.parse(localStorage.getItem("photuke_tech_bookmarks") || "[]");
@@ -1397,6 +1469,121 @@
             updateBookmarksCounters();
             renderRadarResults();
             renderArticlesFeed();
+        }
+
+        /* --- VS-СРАВНЕНИЕ СМАРТФОНОВ --- */
+        function toggleCompareDevice(deviceId, event) {
+            if (event) event.stopPropagation();
+            if (compareIds.includes(deviceId)) {
+                compareIds = compareIds.filter(id => id !== deviceId);
+                showToast("Убрано из сравнения");
+            } else {
+                if (compareIds.length >= 3) {
+                    showToast("Максимум 3 смартфона для сравнения");
+                    return;
+                }
+                compareIds.push(deviceId);
+                showToast("Добавлено в VS-сравнение ⚖️");
+            }
+            updateCompareBar();
+            renderSmartphonesGrid();
+        }
+
+        function updateCompareBar() {
+            const bar = document.getElementById("compare-floating-bar");
+            const countEl = document.getElementById("compare-bar-count");
+            const chipsEl = document.getElementById("compare-bar-chips");
+            if (!bar || !countEl || !chipsEl) return;
+
+            countEl.textContent = compareIds.length;
+            if (compareIds.length === 0) {
+                bar.classList.add("hidden");
+                return;
+            }
+            bar.classList.remove("hidden");
+
+            const selected = compareIds.map(id => smartphonesDatabase.find(d => d.id === id)).filter(Boolean);
+            chipsEl.innerHTML = selected.map(dev => `
+                <span class="px-2.5 py-1 rounded-lg bg-void border border-neonCyan/35 text-[11px] font-mono text-white flex items-center gap-1.5">
+                    <span>${dev.name.split("(")[0].trim()}</span>
+                    <button type="button" onclick="toggleCompareDevice(${dev.id}, event)" class="text-neonMagenta hover:text-white">×</button>
+                </span>
+            `).join("");
+        }
+
+        function openCompareModal() {
+            const modal = document.getElementById("compare-modal");
+            const content = document.getElementById("compare-modal-content");
+            if (!modal || !content) return;
+
+            const selected = compareIds.map(id => smartphonesDatabase.find(d => d.id === id)).filter(Boolean);
+            if (selected.length < 2) {
+                showToast("Выберите минимум 2 смартфона для сравнения");
+                return;
+            }
+
+            content.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-${selected.length} gap-4">
+                    ${selected.map(dev => `
+                        <div class="p-5 rounded-2xl bg-void/90 border border-neonCyan/30 flex flex-col justify-between space-y-4">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="px-2 py-0.5 rounded bg-neonGold/15 border border-neonGold/40 text-neonGold font-mono text-[10px] font-bold">${dev.marketLabel}</span>
+                                    <span class="font-mono text-[11px] text-cyberMuted">${dev.year} г.</span>
+                                </div>
+                                <h4 class="font-display font-bold text-base text-white leading-snug">${dev.name}</h4>
+                                <div class="mt-2 font-mono text-base font-bold text-neonCyan">${dev.priceRange}</div>
+                            </div>
+
+                            <div class="space-y-3 text-xs border-t border-white/10 pt-3">
+                                <div>
+                                    <span class="font-mono text-[10px] text-cyberMuted uppercase block">Характеристики:</span>
+                                    <span class="text-slate-200">${dev.specs}</span>
+                                </div>
+                                <div>
+                                    <span class="font-mono text-[10px] text-neonLime uppercase block">Сильные стороны:</span>
+                                    <ul class="text-slate-300 space-y-1 mt-1">${dev.pros.map(p => `<li>+ ${p}</li>`).join("")}</ul>
+                                </div>
+                                <div>
+                                    <span class="font-mono text-[10px] text-neonMagenta uppercase block">Компромиссы:</span>
+                                    <ul class="text-slate-300 space-y-1 mt-1">${dev.cons.map(c => `<li>− ${c}</li>`).join("")}</ul>
+                                </div>
+                                <div class="p-3 rounded-xl bg-cyberPanel border border-white/10">
+                                    <span class="font-mono text-[10px] text-neonGold uppercase block mb-1">Вердикт:</span>
+                                    <p class="text-slate-200 leading-relaxed">${dev.verdict}</p>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="toggleCompareDevice(${dev.id}, event); if(compareIds.length < 2){ closeCompareModal(); } else { openCompareModal(); }" class="w-full py-2 rounded-lg bg-cyberPanel border border-neonMagenta/30 hover:border-neonMagenta text-neonMagenta font-mono text-xs transition-colors">
+                                Убрать из сравнения
+                            </button>
+                        </div>
+                    `).join("")}
+                </div>
+            `;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeCompareModal() {
+            const modal = document.getElementById("compare-modal");
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        /* --- КАЛЬКУЛЯТОР TAOBAO / GOOFISH --- */
+        function recalculateCnyPrice() {
+            const priceCny = Math.max(0, Number(document.getElementById("cny-price-input")?.value || 0));
+            const rate = Math.max(1, Number(document.getElementById("cny-rate-input")?.value || 13.8));
+            const feePercent = Number(document.getElementById("cny-fee-select")?.value || 0);
+            const deliveryRub = Number(document.getElementById("cny-delivery-select")?.value || 0);
+            const totalEl = document.getElementById("cny-total-rub");
+            if (!totalEl) return;
+
+            const baseRub = priceCny * rate;
+            const total = Math.round(baseRub * (1 + feePercent / 100) + deliveryRub);
+            totalEl.textContent = `${total.toLocaleString("ru-RU")} ₽`;
         }
 
         function computeRadarMatch(article) {
@@ -1639,8 +1826,10 @@
                 else if (dev.brand === "meizu") badgeClass = "bg-neonViolet/15 border-neonViolet/40 text-purple-300";
                 else if (dev.brand === "apple") badgeClass = "bg-white/10 border-white/30 text-white";
 
+                const inCompare = compareIds.includes(dev.id);
+
                 return `
-                <article onclick="openDeviceModal(${dev.id})" class="cyber-panel cyber-clip-card p-6 flex flex-col justify-between cursor-pointer group">
+                <article onclick="openDeviceModal(${dev.id})" class="cyber-panel cyber-clip-card p-6 flex flex-col justify-between cursor-pointer group ${inCompare ? 'border-neonCyan' : ''}">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <span class="px-2.5 py-1 rounded border font-mono text-[10px] font-bold uppercase ${badgeClass}">${dev.marketLabel}</span>
@@ -1651,8 +1840,10 @@
                         <p class="font-mono text-[11px] text-neonCyan/90 mt-2 leading-relaxed">${dev.specs}</p>
                         <p class="text-xs text-cyberMuted mt-3 leading-relaxed">${dev.verdict}</p>
                     </div>
-                    <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs">
-                        <span class="text-cyberMuted">${dev.year} год</span>
+                    <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-2 font-mono text-xs">
+                        <button type="button" onclick="toggleCompareDevice(${dev.id}, event)" class="px-2.5 py-1.5 rounded-lg border transition-all ${inCompare ? 'bg-neonCyan text-void border-neonCyan font-bold' : 'bg-void border-white/15 hover:border-neonCyan text-slate-200'}">
+                            ${inCompare ? '✓ В сравнении' : '⚖️ VS'}
+                        </button>
                         <span class="text-neonGold group-hover:translate-x-0.5 transition-transform font-semibold">Разбор →</span>
                     </div>
                 </article>`;
@@ -1665,6 +1856,7 @@
             const content = document.getElementById("device-modal-content");
             if (!dev || !modal || !content) return;
 
+            const inCompare = compareIds.includes(dev.id);
             content.innerHTML = `
                 <div class="flex flex-wrap items-center gap-2 text-xs font-mono mb-3 pr-8">
                     <span class="px-2.5 py-1 rounded bg-neonGold/15 border border-neonGold/40 text-neonGold font-bold">${dev.marketLabel}</span>
@@ -1688,7 +1880,10 @@
                     <span class="font-mono text-[11px] text-neonCyan uppercase block mb-1">// Совет при покупке:</span>
                     ${dev.checkTip}
                 </div>
-                <div class="mt-6 pt-4 border-t border-white/10 flex justify-end">
+                <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                    <button type="button" onclick="toggleCompareDevice(${dev.id}, event); openDeviceModal(${dev.id});" class="px-4 py-2.5 rounded-lg bg-void border border-neonCyan/40 hover:border-neonCyan text-neonCyan font-mono text-xs transition-colors">
+                        ${inCompare ? '✓ В списке сравнения' : '⚖️ Добавить в VS-сравнение'}
+                    </button>
                     <button type="button" onclick="closeDeviceModal()" class="px-5 py-2.5 cyber-clip-sm bg-neonGold text-void font-display font-bold text-xs transition-all">Закрыть</button>
                 </div>
             `;
@@ -1901,6 +2096,29 @@
             renderSmartphonesGrid();
             renderVideosGrid();
             renderEditorialRanking("editors");
+            recalculateCnyPrice();
+
+            // Калькулятор юаней
+            ["cny-price-input", "cny-rate-input", "cny-fee-select", "cny-delivery-select"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener("input", recalculateCnyPrice);
+                    el.addEventListener("change", recalculateCnyPrice);
+                }
+            });
+
+            // Панель сравнения
+            document.getElementById("open-compare-modal-btn")?.addEventListener("click", openCompareModal);
+            document.getElementById("clear-compare-btn")?.addEventListener("click", () => {
+                compareIds = [];
+                updateCompareBar();
+                renderSmartphonesGrid();
+                showToast("Список сравнения очищен");
+            });
+            document.getElementById("close-compare-modal-btn")?.addEventListener("click", closeCompareModal);
+            document.getElementById("compare-modal")?.addEventListener("click", (e) => {
+                if (e.target.id === "compare-modal") closeCompareModal();
+            });
 
             // Видео-вкладки
             document.querySelectorAll(".video-region-btn").forEach(btn => {
