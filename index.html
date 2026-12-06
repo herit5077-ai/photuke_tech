@@ -563,7 +563,7 @@
                         Подбор смартфонов: <span class="text-neonCyan neon-text-cyan">б/у</span> и <span class="text-neonMagenta neon-text-magenta">магазины</span>
                     </h2>
                     <p class="text-cyberMuted text-sm sm:text-base mt-3 max-w-4xl leading-relaxed">
-                        Актуальный каталог из <strong>155 моделей</strong> (минимум <strong>25 смартфонов</strong> на каждой площадке: <span class="text-neonCyan font-mono">OZON</span>, <span class="text-neonMagenta font-mono">М.Видео</span>, <span class="text-neonOrange font-mono">DNS</span>, <span class="text-neonGold font-mono">Taobao</span>, <span class="text-purple-300 font-mono">Goofish</span> и <strong>30 моделей</strong> на <span class="text-neonLime font-mono">Авито б/у</span>). В каждой карточке расписаны экран, чип, камеры, батарея и особенности.
+                        Актуальный каталог из <strong id="devices-intro-total">260+ моделей</strong>: каждая модель из <span class="text-neonCyan font-mono">OZON</span>, <span class="text-neonMagenta font-mono">М.Видео</span>, <span class="text-neonOrange font-mono">DNS</span>, <span class="text-neonGold font-mono">Taobao</span> и <span class="text-purple-300 font-mono">Goofish</span> теперь также представлена в разделе <span class="text-neonLime font-mono">Авито б/у</span> с ориентиром цен вторичного рынка и полными характеристиками.
                     </p>
                 </div>
 
@@ -707,10 +707,10 @@
                 <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-white/10" id="condition-filter-group">
                     <span class="font-mono text-xs text-cyberMuted mr-1">Площадка:</span>
                     <button type="button" data-condition="all" class="condition-tab-btn active px-3.5 py-2 rounded-lg bg-neonCyan text-void font-mono font-bold text-xs transition-all">
-                        Все площадки (<span id="cnt-all">155</span>)
+                        Все площадки (<span id="cnt-all">265</span>)
                     </button>
                     <button type="button" data-condition="avito" class="condition-tab-btn px-3.5 py-2 rounded-lg bg-void border border-neonLime/30 text-neonLime hover:border-neonLime font-mono text-xs transition-all">
-                        Авито б/у (<span id="cnt-avito">30</span>)
+                        Авито б/у (<span id="cnt-avito">140</span>)
                     </button>
                     <button type="button" data-condition="dns" class="condition-tab-btn px-3.5 py-2 rounded-lg bg-void border border-neonOrange/30 text-neonOrange hover:border-neonOrange font-mono text-xs transition-all">
                         DNS (<span id="cnt-dns">25</span>)
@@ -732,12 +732,12 @@
                 <!-- Год выпуска -->
                 <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
                     <div class="flex flex-wrap items-center gap-2" id="year-filter-group">
-                        <span class="font-mono text-xs text-cyberMuted mr-1">Год выпуска (с 2018):</span>
-                        <button type="button" data-year="2018" class="year-tab-btn active px-3 py-1.5 rounded-lg bg-neonLime text-void font-mono font-bold text-xs transition-all">
-                            2018–2026 (все)
+                        <span class="font-mono text-xs text-cyberMuted mr-1">Год выпуска:</span>
+                        <button type="button" data-year="all" class="year-tab-btn active px-3 py-1.5 rounded-lg bg-neonLime text-void font-mono font-bold text-xs transition-all">
+                            Все годы (2013–2026)
                         </button>
-                        <button type="button" data-year="2018-2021" class="year-tab-btn px-3 py-1.5 rounded-lg bg-void border border-white/15 hover:border-neonLime text-slate-200 font-mono text-xs transition-all">
-                            2018–2021
+                        <button type="button" data-year="2013-2021" class="year-tab-btn px-3 py-1.5 rounded-lg bg-void border border-white/15 hover:border-neonLime text-slate-200 font-mono text-xs transition-all">
+                            2013–2021
                         </button>
                         <button type="button" data-year="2022-2024" class="year-tab-btn px-3 py-1.5 rounded-lg bg-void border border-white/15 hover:border-neonLime text-slate-200 font-mono text-xs transition-all">
                             2022–2024
@@ -749,21 +749,51 @@
                     <span class="font-mono text-[11px] text-neonLime">НАЖМИТЕ «⚖️ VS» НА КАРТОЧКАХ ДЛЯ СРАВНЕНИЯ</span>
                 </div>
 
-                <!-- Лимит бюджета -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-white/10">
-                    <label for="device-budget-slider" class="font-mono text-xs uppercase tracking-wider text-slate-200">
-                        ◈ ЛИМИТ БЮДЖЕТА ДЛЯ ПОДБОРА
-                    </label>
-                    <span id="device-budget-label" class="px-3 py-1 rounded bg-neonGold/15 border border-neonGold/40 text-neonGold font-mono text-xs font-bold self-start sm:self-auto">
-                        До 120 000 ₽
-                    </span>
+                <!-- Выбор по приоритету / сценарию: Баланс, Игрофон, Камера, Автономка -->
+                <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-white/10" id="role-filter-group">
+                    <span class="font-mono text-xs text-cyberMuted mr-1">Приоритет выбора:</span>
+                    <button type="button" data-role="all" class="role-tab-btn active px-3.5 py-1.5 rounded-lg bg-neonCyan text-void font-mono font-bold text-xs transition-all">
+                        Все задачи
+                    </button>
+                    <button type="button" data-role="balance" class="role-tab-btn px-3.5 py-1.5 rounded-lg bg-void border border-neonCyan/35 text-neonCyan hover:border-neonCyan font-mono text-xs transition-all">
+                        ⚖️ Баланс
+                    </button>
+                    <button type="button" data-role="gaming" class="role-tab-btn px-3.5 py-1.5 rounded-lg bg-void border border-neonMagenta/35 text-neonMagenta hover:border-neonMagenta font-mono text-xs transition-all">
+                        🎮 Игрофон
+                    </button>
+                    <button type="button" data-role="camera" class="role-tab-btn px-3.5 py-1.5 rounded-lg bg-void border border-neonGold/35 text-neonGold hover:border-neonGold font-mono text-xs transition-all">
+                        📷 Камера
+                    </button>
+                    <button type="button" data-role="battery" class="role-tab-btn px-3.5 py-1.5 rounded-lg bg-void border border-neonLime/35 text-neonLime hover:border-neonLime font-mono text-xs transition-all">
+                        🔋 Автономка
+                    </button>
                 </div>
-                <input id="device-budget-slider" type="range" min="10000" max="120000" step="5000" value="120000" class="radar-slider">
+
+                <!-- Лимит бюджета -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-white/10">
+                    <label for="device-budget-slider" class="font-mono text-xs uppercase tracking-wider text-slate-200">
+                        ◈ ДИАПАЗОН ЦЕНЫ ДЛЯ ПОДБОРА (ВРУЧНУЮ ИЛИ ПОЛЗУНКОМ)
+                    </label>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="flex items-center gap-1.5 bg-void border border-white/15 focus-within:border-neonGold rounded-lg px-2.5 py-1.5">
+                            <span class="font-mono text-[11px] text-cyberMuted">От</span>
+                            <input id="device-min-price-input" type="number" min="0" max="500000" step="500" value="0" placeholder="0" class="w-20 bg-transparent font-mono text-xs text-white focus:outline-none">
+                            <span class="font-mono text-[11px] text-cyberMuted">₽</span>
+                        </div>
+                        <span class="font-mono text-xs text-cyberMuted">—</span>
+                        <div class="flex items-center gap-1.5 bg-void border border-neonGold/40 focus-within:border-neonGold rounded-lg px-2.5 py-1.5">
+                            <span class="font-mono text-[11px] text-cyberMuted">До</span>
+                            <input id="device-max-price-input" type="number" min="1000" max="500000" step="500" value="150000" placeholder="150000" class="w-24 bg-transparent font-mono text-xs text-neonGold font-bold focus:outline-none">
+                            <span class="font-mono text-[11px] text-neonGold">₽</span>
+                        </div>
+                    </div>
+                </div>
+                <input id="device-budget-slider" type="range" min="3000" max="150000" step="1000" value="150000" class="radar-slider">
                 <div class="flex justify-between font-mono text-[11px] text-cyberMuted mt-1">
-                    <span>10 000 ₽</span>
-                    <span>35 000 ₽</span>
-                    <span>70 000 ₽</span>
-                    <span>120 000 ₽</span>
+                    <span>3 000 ₽</span>
+                    <span>40 000 ₽</span>
+                    <span>90 000 ₽</span>
+                    <span>150 000 ₽ (или выше вручную)</span>
                 </div>
             </div>
 
@@ -1300,13 +1330,58 @@
         };
 
         /* ==========================================================================
-           2. РАСШИРЕННАЯ БАЗА СМАРТФОНОВ (155 МОДЕЛЕЙ: 30 АВИТО Б/У + ПО 25 НА DNS, М.ВИДЕО, OZON, TAOBAO, GOOFISH)
+           2. РАСШИРЕННАЯ БАЗА СМАРТФОНОВ (ВКЛЮЧАЯ ПОЛНУЮ ЛИНЕЙКУ IPHONE 5S – 18 PRO MAX)
            ========================================================================== */
         const smartphonesCatalogSeed = {
             avito: [
+                ["Apple iPhone 5s 32 ГБ", "apple", 2013, 3000, "2 500 – 3 500 ₽", "4.0\" Retina IPS (1136×640)", "Apple A7 (64-бит)", "8 МП iSight (f/2.2)", "1560 мАч • Lightning", "Touch ID 1-го поколения • Металл", "Культовый компактный iPhone 2013 года для звонков, музыки и коллекции."],
+                ["Apple iPhone 6 64 ГБ", "apple", 2014, 3800, "3 000 – 4 500 ₽", "4.7\" Retina HD IPS", "Apple A8", "8 МП Focus Pixels • 1080p60", "1810 мАч • Lightning", "Тонкий корпус 6.9 мм • Mini-jack", "Лёгкий и тонкий классический iPhone с разъёмом 3.5 мм для наушников."],
+                ["Apple iPhone 6 Plus 64 ГБ", "apple", 2014, 4500, "3 800 – 5 200 ₽", "5.5\" Retina HD IPS FullHD", "Apple A8", "8 МП OIS (оптическая стабилизация)", "2915 мАч • Lightning", "Первый крупный iPhone • OIS", "Первый фаблет Apple с оптической стабилизацией камеры и крупным экраном."],
+                ["Apple iPhone 6s 64 ГБ", "apple", 2015, 4800, "4 000 – 5 500 ₽", "4.7\" Retina HD + 3D Touch", "Apple A9", "12 МП Live Photos • 4K30 видео", "1715 мАч • Lightning", "Алюминий 7000 • 2 ГБ ОЗУ • 3D Touch", "Легендарный 6s с 2 ГБ оперативной памяти, 4K-видео и разъёмом 3.5 мм."],
+                ["Apple iPhone 6s Plus 64 ГБ", "apple", 2015, 5500, "4 500 – 6 500 ₽", "5.5\" Retina HD FullHD + 3D Touch", "Apple A9", "12 МП OIS • 4K30 видео", "2750 мАч • Lightning", "3D Touch • Mini-jack • OIS", "Классический крупный iPhone прошлых лет с 3D Touch и разъёмом 3.5 мм."],
+                ["Apple iPhone SE (1-го поколения) 64 ГБ", "apple", 2016, 4900, "4 000 – 5 800 ₽", "4.0\" Retina IPS (1136×640)", "Apple A9", "12 МП • 4K30 видео", "1624 мАч • Lightning", "Начинка от 6s в корпусе 5s • Mini-jack", "Классический 4-дюймовый компакт с мощным для своего формата чипом A9."],
+                ["Apple iPhone 7 128 ГБ", "apple", 2016, 6500, "5 500 – 7 500 ₽", "4.7\" Retina HD DCI-P3", "Apple A10 Fusion", "12 МП OIS (f/1.8) • 4K30", "1960 мАч • Lightning", "Влагозащита IP67 • Стереодинамики", "Первый iPhone с защитой от воды IP67, стереозвуком и сенсорной кнопкой Home."],
+                ["Apple iPhone 7 Plus 128 ГБ", "apple", 2016, 8200, "7 000 – 9 500 ₽", "5.5\" Retina HD FullHD", "Apple A10 Fusion", "12+12 МП OIS • 2x зум + Портрет", "2900 мАч • Lightning", "3 ГБ ОЗУ • IP67 • Двойная камера", "Первый iPhone с двойной камерой и портретным режимом размытия фона."],
+                ["Apple iPhone 8 64 ГБ", "apple", 2017, 7900, "6 800 – 9 000 ₽", "4.7\" Retina HD True Tone", "Apple A11 Bionic", "12 МП OIS • 4K60 видео", "1821 мАч • Быстрая + Qi", "Стеклянная спинка • Беспроводная Qi", "Компактный классический iPhone с кнопкой Home, стеклянным корпусом и 4K60."],
+                ["Apple iPhone 8 Plus 64 ГБ", "apple", 2017, 9800, "8 500 – 11 000 ₽", "5.5\" Retina HD True Tone FullHD", "Apple A11 Bionic", "12+12 МП OIS • 2x зум • 4K60", "2691 мАч • Быстрая + Qi", "IP67 • Стеклянный корпус • True Tone", "Крупный iPhone с Touch ID, двойной камерой и беспроводной зарядкой."],
+                ["Apple iPhone X 256 ГБ", "apple", 2017, 11900, "10 500 – 13 500 ₽", "5.8\" Super Retina OLED HDR", "Apple A11 Bionic", "12+12 МП двойной OIS • 2x зум", "2716 мАч • Быстрая + Qi", "Первый безрамочный OLED • Face ID • Сталь", "Юбилейный флагман, задавший современный дизайн iPhone с Face ID и OLED."],
+                ["Apple iPhone XR 128 ГБ", "apple", 2018, 11500, "10 000 – 13 000 ₽", "6.1\" Liquid Retina IPS", "Apple A12 Bionic", "12 МП OIS • Smart HDR • 4K60", "2942 мАч • 15 Вт + Qi", "Face ID • IP67 • eSIM • IPS без ШИМ", "Доступный iPhone на вторичке с IPS-экраном без ШИМ и Face ID."],
+                ["Apple iPhone XS 256 ГБ", "apple", 2018, 13500, "11 800 – 15 000 ₽", "5.8\" Super Retina OLED HDR10", "Apple A12 Bionic", "12+12 МП двойной OIS • 2x зум", "2658 мАч • 15 Вт + Qi", "4 ГБ ОЗУ • Стальная рамка • IP68", "Компактный премиальный iPhone со стальным корпусом, OLED и eSIM."],
+                ["Apple iPhone XS Max 256 ГБ", "apple", 2018, 15900, "14 000 – 17 800 ₽", "6.5\" Super Retina OLED HDR10", "Apple A12 Bionic", "12+12 МП двойной OIS • 2x зум", "3174 мАч • 15 Вт + Qi", "Большой 6.5\" OLED • IP68 • Сталь", "Крупный флагман 2018 года с отличным OLED-дисплеем и стереозвуком."],
+                ["Apple iPhone 11 128 ГБ", "apple", 2019, 16500, "14 500 – 18 500 ₽", "6.1\" Liquid Retina IPS", "Apple A13 Bionic", "12+12 МП (ширик + ночной режим)", "3110 мАч • 18 Вт + Qi", "Ночной режим • IP68 • eSIM", "Народный хит вторичного рынка с ночным режимом камеры и сверхшириком."],
+                ["Apple iPhone 11 Pro 256 ГБ", "apple", 2019, 19500, "17 500 – 22 000 ₽", "5.8\" Super Retina XDR OLED", "Apple A13 Bionic", "12+12+12 МП • 2x телевик", "3046 мАч • 18 Вт + Qi", "Сталь • IP68 • Компактный корпус", "Удобный компактный iPhone со стальной рамкой и тройной камерой."],
+                ["Apple iPhone 11 Pro Max 256 ГБ", "apple", 2019, 22900, "20 500 – 25 500 ₽", "6.5\" Super Retina XDR OLED", "Apple A13 Bionic", "12+12+12 МП • 2x телевик", "3969 мАч • 18 Вт + Qi", "Крупный OLED 6.5\" • IP68 • Сталь", "Крупный Pro Max с тройной камерой и хорошим запасом хода для своего поколения."],
+                ["Apple iPhone SE (2020) 128 ГБ", "apple", 2020, 11200, "9 500 – 12 800 ₽", "4.7\" Retina HD IPS True Tone", "Apple A13 Bionic", "12 МП OIS • Портреты + 4K60", "1821 мАч • 18 Вт + Qi", "Touch ID • eSIM • IP67", "Компактный iPhone с кнопкой Home и процессором A13."],
+                ["Apple iPhone 12 mini 128 ГБ", "apple", 2020, 17500, "15 500 – 19 500 ₽", "5.4\" Super Retina XDR OLED", "Apple A14 Bionic", "12+12 МП • Ночной режим на всех", "2227 мАч • MagSafe 12 Вт", "Вес 133 г • Ультракомпакт • IP68", "Самый лёгкий и компактный безрамочный iPhone с OLED-экраном."],
+                ["Apple iPhone 12 128 ГБ", "apple", 2020, 20500, "18 500 – 22 500 ₽", "6.1\" Super Retina XDR OLED", "Apple A14 Bionic", "12+12 МП • Dolby Vision HDR", "2815 мАч • MagSafe 15 Вт", "Плоские грани • Ceramic Shield • IP68", "Сбалансированный базовый iPhone с OLED-экраном, плоскими гранями и MagSafe."],
+                ["Apple iPhone 12 Pro 256 ГБ", "apple", 2020, 24900, "22 500 – 27 500 ₽", "6.1\" Super Retina XDR OLED", "Apple A14 Bionic (6 ГБ ОЗУ)", "12+12+12 МП + LiDAR • 2x зум", "2815 мАч • MagSafe 15 Вт", "6 ГБ ОЗУ • LiDAR • Apple ProRAW", "Стальной корпус, 6 ГБ оперативной памяти и сканер LiDAR."],
+                ["Apple iPhone 12 Pro Max 256 ГБ", "apple", 2020, 28500, "25 500 – 31 500 ₽", "6.7\" Super Retina XDR OLED", "Apple A14 Bionic", "12+12+12 МП + LiDAR • 2.5x", "3687 мАч • MagSafe 15 Вт", "Стальной корпус • IP68 • Dolby Vision", "Крупный iPhone со стальным корпусом, LiDAR и стабилизацией матрицы."],
+                ["Apple iPhone 13 mini 128 ГБ", "apple", 2021, 22900, "20 500 – 25 000 ₽", "5.4\" Super Retina XDR OLED", "Apple A15 Bionic", "12+12 МП (Sensor-Shift OIS)", "2438 мАч • MagSafe 15 Вт", "Последний компакт 5.4\" • Киноэффект", "Лучший компактный iPhone в истории линейки mini."],
+                ["Apple iPhone 13 128 ГБ", "apple", 2021, 25500, "23 000 – 28 000 ₽", "6.1\" Super Retina XDR OLED", "Apple A15 Bionic", "12+12 МП (Sensor-Shift OIS)", "3240 мАч • MagSafe 15 Вт", "Уменьшенная «чёлка» • Sensor-Shift OIS", "Сбалансированный базовый iPhone на чипе A15 по разумной цене на б/у рынке."],
+                ["Apple iPhone 13 Pro 256 ГБ", "apple", 2021, 33500, "30 000 – 37 000 ₽", "6.1\" Super Retina XDR 120 Гц", "Apple A15 Bionic (5 GPU)", "12+12+12 МП • Макро + 3x зум", "3095 мАч • MagSafe 15 Вт", "ProMotion 120 Гц • ProRes • IP68", "Компактный Pro с экраном 120 Гц, макросъёмкой и 3-кратным зумом."],
+                ["Apple iPhone 13 Pro Max 256 ГБ", "apple", 2021, 37900, "34 500 – 41 500 ₽", "6.7\" Super Retina XDR 120 Гц", "Apple A15 Bionic (5 GPU)", "12+12+12 МП • Макро + 3x зум", "4352 мАч • MagSafe 15 Вт", "Выносливый Pro Max • ProMotion 120 Гц", "Крупный Pro Max с большим 120 Гц дисплеем и высокой автономностью среди iPhone."],
+                ["Apple iPhone SE (2022) 128 ГБ", "apple", 2022, 15500, "13 500 – 17 500 ₽", "4.7\" Retina HD IPS True Tone", "Apple A15 Bionic", "12 МП • Smart HDR 4 + Deep Fusion", "2018 мАч • 20 Вт + Qi", "Touch ID • eSIM • IP67", "Компактный iPhone с кнопкой Home и чипом A15 Bionic."],
+                ["Apple iPhone 14 128 ГБ", "apple", 2022, 29900, "27 000 – 33 000 ₽", "6.1\" Super Retina XDR OLED", "Apple A15 Bionic (5 GPU)", "12+12 МП • Photonic Engine + Action", "3279 мАч • MagSafe 15 Вт", "6 ГБ ОЗУ • Режим стабилизации Action", "Обновлённый базовый iPhone с 6 ГБ ОЗУ и улучшенной ночной камерой."],
+                ["Apple iPhone 14 Plus 128 ГБ", "apple", 2022, 32500, "29 500 – 35 500 ₽", "6.7\" Super Retina XDR OLED", "Apple A15 Bionic (5 GPU)", "12+12 МП • Photonic Engine", "4325 мАч • MagSafe 15 Вт", "Лёгкий 6.7\" корпус • Высокая автономность", "Большой 6.7-дюймовый экран и сильная автономность в лёгком алюминиевом корпусе."],
+                ["Apple iPhone 14 Pro 256 ГБ", "apple", 2022, 39900, "36 500 – 43 500 ₽", "6.1\" Super Retina XDR 120 Гц", "Apple A16 Bionic", "48+12+12 МП • 2x кроп + 3x зум", "3200 мАч • MagSafe 15 Вт", "Dynamic Island • Always-On Display", "Компактный Pro с Dynamic Island, камерой 48 МП и Always-On экраном."],
+                ["Apple iPhone 14 Pro Max 256 ГБ", "apple", 2022, 44500, "40 500 – 48 500 ₽", "6.7\" Super Retina XDR 120 Гц", "Apple A16 Bionic", "48+12+12 МП • 3x телевик", "4323 мАч • MagSafe 15 Вт", "Dynamic Island • Always-On • IP68", "Крупный Pro Max с Dynamic Island, 48 МП камерой и отличной автономностью."],
+                ["Apple iPhone 15 Plus 256 ГБ", "apple", 2023, 45500, "41 500 – 49 500 ₽", "6.7\" Super Retina XDR 2000 нит", "Apple A16 Bionic", "48+12 МП • 2x оптик-кроп", "4383 мАч • USB-C + MagSafe", "Рекордная автономность iPhone • USB-C", "Один из самых долгоживущих iPhone по автономности с разъёмом USB-C."],
+                ["Apple iPhone 15 Pro 256 ГБ", "apple", 2023, 52000, "47 500 – 56 500 ₽", "6.1\" Super Retina XDR 120 Гц", "Apple A17 Pro (3 нм)", "48+12+12 МП • 3x телевик", "3274 мАч • USB-C 10 Гбит/с", "Титановый корпус • Apple Intelligence", "Лёгкий титановый флагман с USB-C, 3x зумом и поддержкой Apple Intelligence."],
+                ["Apple iPhone 15 Pro Max 256 ГБ", "apple", 2023, 59500, "54 500 – 64 500 ₽", "6.7\" Super Retina XDR 120 Гц", "Apple A17 Pro (3 нм)", "48+12+12 МП • 5x тетрапризма", "4441 мАч • USB-C 10 Гбит/с", "5x оптический зум • Титан • ProRes Log", "Мощный камерофон с 5-кратным перископом, титаном и высокой автономностью."],
+                ["Apple iPhone 16 Plus 256 ГБ", "apple", 2024, 59500, "54 500 – 64 500 ₽", "6.7\" Super Retina XDR OLED", "Apple A18 (3 нм)", "48+12 МП Fusion • Макро + 2x", "4674 мАч • MagSafe 25 Вт", "Camera Control • 8 ГБ ОЗУ • Apple AI", "Большой iPhone 16 Plus с чипом A18, 8 ГБ ОЗУ и отличной автономностью."],
+                ["Apple iPhone 16 Pro Max 256 ГБ", "apple", 2024, 78500, "72 500 – 84 500 ₽", "6.9\" Super Retina XDR 120 Гц", "Apple A18 Pro", "48+48+12 МП • 5x тетрапризма", "4685 мАч • MagSafe 25 Вт", "Экран 6.9\" • 4K120 Dolby Vision • Титан", "Крупнейший 6.9-дюймовый Pro Max с мощной батареей и видео 4K120."],
+                ["Apple iPhone 16e 128 ГБ", "apple", 2025, 41500, "37 500 – 45 500 ₽", "6.1\" Super Retina XDR OLED", "Apple A18 + модем Apple C1", "48 МП Fusion • 2x оптик-кроп", "4005 мАч • USB-C + Qi", "Модем Apple C1 • Apple Intelligence", "Доступный современный iPhone 2025 года с чипом A18."],
+                ["Apple iPhone Air 256 ГБ", "apple", 2025, 69500, "64 000 – 75 000 ₽", "6.5\" ProMotion OLED 120 Гц", "Apple A19 Pro", "48 МП Fusion • 2x оптик-кроп", "3149 мАч • MagSafe", "Ультратонкий корпус 5.6 мм • Титан", "Сверхтонкий дизайнерский iPhone толщиной всего 5.6 мм с экраном 120 Гц."],
+                ["Apple iPhone 17 Pro 256 ГБ", "apple", 2025, 84500, "78 500 – 90 500 ₽", "6.3\" ProMotion OLED 120 Гц", "Apple A19 Pro (12 ГБ ОЗУ)", "48+48+48 МП • 5x/8x оптик-зум", "3988 мАч • Быстрая зарядка 40 Вт", "Три камеры по 48 МП • 12 ГБ ОЗУ", "Компактный Pro 2025 года с тремя сенсорами по 48 МП и 12 ГБ памяти."],
+                ["Apple iPhone 17 Pro Max 256 ГБ", "apple", 2025, 96500, "89 500 – 103 500 ₽", "6.9\" ProMotion OLED 120 Гц", "Apple A19 Pro (12 ГБ ОЗУ)", "48+48+48 МП • Телевик 48 МП", "5088 мАч • Зарядка 40 Вт + Qi2", "Батарея >5000 мАч • Испарительная камера", "Флагман 2025 года с батареей более 5000 мАч, 3x48 МП камерами и чипом A19 Pro."],
+                ["Apple iPhone 18 256 ГБ", "apple", 2026, 86500, "80 000 – 93 000 ₽", "6.3\" ProMotion OLED 120 Гц", "Apple A20 (2 нм)", "48+48 МП Fusion • 2x оптик-кроп", "4100 мАч • MagSafe Qi2.2", "2-нм процессор A20 • 12 ГБ ОЗУ", "Сбалансированный базовый iPhone 2026 года на новейшем 2-нм чипе Apple A20."],
+                ["Apple iPhone 18 Pro 256 ГБ", "apple", 2026, 108000, "100 000 – 116 000 ₽", "6.3\" ProMotion OLED 120 Гц", "Apple A20 Pro (2 нм)", "48+48+48 МП (переменная диафрагма)", "4300 мАч • Быстрая зарядка 45 Вт", "Подэкранный Face ID • Переменная диафрагма", "Компактный флагман 2026 года с подэкранными датчиками Face ID и чипом A20 Pro."],
+                ["Apple iPhone 18 Pro Max 256 ГБ", "apple", 2026, 124000, "115 000 – 133 000 ₽", "6.9\" ProMotion OLED 120 Гц", "Apple A20 Pro (2 нм, 12 ГБ)", "48+48+48 МП • Переменная диафрагма", "5300 мАч • 45 Вт + MagSafe Qi2.2", "2-нм A20 Pro • Подэкранный Face ID • 5300 мАч", "Топовый флагман Apple 2026 года на б/у рынке с 2-нм чипом и батареей 5300 мАч."],
+                ["ASUS ROG Phone 8 Pro 16/512 ГБ (б/у)", "nothing", 2024, 52500, "48 000 – 57 000 ₽", "6.78\" Samsung E6 LTPO 165 Гц", "Snapdragon 8 Gen 3", "50 МП Sony IMX890 Gimbal + 3x зум", "5500 мАч • 65 Вт + 15 Вт Qi", "Курки AirTrigger • IP68 • 2x USB-C", "Специализированный игровой флагман с влагозащитой IP68 и курками AirTrigger."],
+                ["RedMagic 9S Pro 16/512 ГБ (б/у)", "nothing", 2024, 46900, "43 000 – 51 000 ₽", "6.8\" BOE Q9+ OLED 120 Гц (без вырезов)", "Snapdragon 8 Gen 3 Leading", "50+50 МП Samsung GN5 OIS", "6500 мАч • Зарядка 80 Вт", "Активный кулер 22 000 об/мин • Курки 520 Гц", "Хардкорный игрофон со встроенной турбиной охлаждения и батареей 6500 мАч."],
+                ["Xiaomi 14 Ultra 16/512 ГБ (б/у)", "xiaomi", 2024, 53500, "49 000 – 58 000 ₽", "6.73\" 2K LTPO OLED 120 Гц", "Snapdragon 8 Gen 3", "50 (1\" LYT-900, f/1.63–4.0) + 3x50 МП", "5000 мАч • 90 Вт + 80 Вт Qi", "Четыре камеры Leica • Переменная диафрагма", "Один из сильнейших камерофонов на вторичном рынке с дюймовым сенсором Sony."],
                 ["OnePlus 6T 8/128 ГБ", "oneplus", 2018, 9500, "8 500 – 10 500 ₽", "6.41\" Optic AMOLED 60 Гц", "Snapdragon 845", "16+20 МП OIS", "3700 мАч • 20 Вт", "Сканер в экране • Alert Slider", "Классика 2018 года с чистым интерфейсом и удобным переключателем режимов."],
                 ["Samsung Galaxy S9+ 6/128 ГБ", "samsung", 2018, 9900, "8 500 – 11 000 ₽", "6.2\" Super AMOLED QHD+", "Exynos 9810 / SD845", "12+12 МП OIS (f/1.5–2.4)", "3500 мАч • 15 Вт", "IP68 • Стерео AKG • Mini-jack", "Надёжный запасной флагман 2018 года с влагозащитой и отличным экраном."],
-                ["Apple iPhone XR 128 ГБ", "apple", 2018, 11500, "10 000 – 13 000 ₽", "6.1\" Liquid Retina IPS", "Apple A12 Bionic", "12 МП OIS • 4K60 видео", "2942 мАч • 15 Вт + Qi", "Face ID • IP67 • eSIM", "Доступный iPhone на вторичке с хорошей видеосъёмкой и живым откликом."],
                 ["OnePlus 7 Pro 8/256 ГБ", "oneplus", 2019, 13900, "12 000 – 15 500 ₽", "6.67\" Fluid AMOLED 90 Гц QHD+", "Snapdragon 855", "48+8+16 МП OIS • 3x зум", "4000 мАч • Warp 30 Вт", "Экран без вырезов • Выдвижная камера", "Культовый безрамочный флагман 2019 года с плавным 90 Гц экраном."],
                 ["Huawei P30 Pro 8/256 ГБ", "huawei", 2019, 14500, "12 500 – 16 500 ₽", "6.47\" OLED FHD+", "Kirin 980", "40+20+8 МП • Перископ 5x", "4200 мАч • 40 Вт + беспроводная", "Google-сервисы из коробки • IP68", "Легендарный камерофон с 5-кратным оптическим зумом и сервисами Google."],
                 ["Samsung Galaxy S10+ 8/128 ГБ", "samsung", 2019, 13500, "11 500 – 15 500 ₽", "6.4\" Dynamic AMOLED QHD+", "Exynos 9820 / SD855", "12+12+16 МП OIS • 2x зум", "4100 мАч • 15 Вт + реверс Qi", "IP68 • Ультразвуковой сканер", "Тонкий и лёгкий флагман с отличным дисплеем и полным набором интерфейсов."],
@@ -1333,7 +1408,7 @@
                 ["Apple iPhone 15 Pro 256 ГБ", "apple", 2023, 52000, "47 500 – 56 500 ₽", "6.1\" Super Retina XDR 120 Гц", "Apple A17 Pro (3 нм)", "48+12+12 МП • 3x телевик", "3274 мАч • USB-C 10 Гбит/с", "Титановый корпус • Кнопка действия", "Лёгкий титановый флагман с разъёмом USB-C и поддержкой Apple Intelligence."],
                 ["Xiaomi 14 12/512 ГБ", "xiaomi", 2024, 36500, "33 000 – 40 000 ₽", "6.36\" LTPO OLED 120 Гц 3000 нит", "Snapdragon 8 Gen 3", "50+50+50 МП Leica Summilux • 3.2x", "4610 мАч • 90 Вт + 50 Вт Qi", "Компакт 6.36\" • IP68 • USB 3.2", "Компактный флагман с тремя модулями по 50 МП и оптикой Leica Summilux."],
                 ["Nothing Phone (2) 12/256 ГБ", "nothing", 2023, 24500, "21 500 – 27 500 ₽", "6.7\" LTPO OLED 120 Гц", "Snapdragon 8+ Gen 1", "50 МП IMX890 OIS + 50 МП ширик", "4700 мАч • 45 Вт + 15 Вт Qi", "Подсветка Glyph • Nothing OS", "Необычный прозрачный дизайн с подсветкой Glyph и чистой быстрой оболочкой."],
-                ["OnePlus 13R 12/256 ГБ", "oneplus", 2025, 32500, "29 000 – 36 000 ₽", "6.78\" LTPO 4.1 AMOLED 120 Гц", "Snapdragon 8 Gen 3", "50+50+8 МП OIS • 2x портретник", "6000 мАч • SuperVOOC 80 Вт", "Плоский экран • Батарея 6000 мАч", "Свежий субфлагман 2025 года с плоским дисплеем и батареей на 6000 мАч."]
+                ["OnePlus 13R 12/256 ГБ", "oneplus", 2025, 32500, "29 000 – 36 000 ₽", "6.78\" LTPO 4.1 AMOLED 120 Гц", "Snapdragon 8 Gen 3", "50+50+8 МП OIS • 2x портретник", "6000 мАч • SuperVOOC 80 Вт", "Плоский экран • Батарея 6000 мАч", "Сбалансированный субфлагман 2025 года с плоским дисплеем и батареей на 6000 мАч."]
             ],
             dns: [
                 ["Samsung Galaxy A06 4/128 ГБ (DNS)", "samsung", 2024, 11499, "11 499 ₽ в DNS", "6.7\" PLS LCD 60 Гц HD+", "MediaTek Helio G85", "50+2 МП • FullHD видео", "5000 мАч • 25 Вт", "Официальная гарантия DNS • Knox", "Надёжный базовый смартфон в DNS для звонков, мессенджеров и банков."],
@@ -1411,10 +1486,10 @@
                 ["Google Pixel 9 12/128 ГБ (OZON)", "google", 2024, 54990, "54 990 ₽ на OZON", "6.3\" Actua OLED 120 Гц 2700 нит", "Google Tensor G4", "50 МП OIS + 48 МП автофокус-ширик", "4700 мАч • 27 Вт + Qi", "Ультразвуковой сканер • IP68 • 12 ГБ", "Актуальный компактный Pixel 9 с ультразвуковым сканером и 12 ГБ ОЗУ."],
                 ["Nothing Phone (3a) Pro 12/256 ГБ (OZON)", "nothing", 2025, 36990, "36 990 ₽ на OZON", "6.77\" Flexible AMOLED 120 Гц", "Snapdragon 7s Gen 3", "50+50+8 МП • Перископ 3x OIS", "5000 мАч • 50 Вт зарядка", "Перископ 3x • Кнопка Essential Key", "Свежий Nothing 2025 года с перископическим зумом и фирменной подсветкой."],
                 ["Apple iPhone 15 128 ГБ (OZON)", "apple", 2023, 57990, "57 990 ₽ на OZON", "6.1\" Super Retina XDR OLED", "Apple A16 Bionic", "48+12 МП • 2x оптик-кроп", "3349 мАч • USB-C + MagSafe", "Dynamic Island • Матовое стекло", "Новый iPhone 15 на OZON с разъёмом USB-C и основной камерой 48 МП."],
-                ["OnePlus 13 16/512 ГБ (OZON, Global)", "oneplus", 2025, 72990, "72 990 ₽ на OZON", "6.82\" 2K LTPO 4.1 AMOLED 120 Гц", "Snapdragon 8 Elite", "50+50+50 МП Hasselblad • 3x", "6000 мАч Si-C • 100 Вт + 50 Вт Qi", "Защита IP68/IP69 • Ультразвук", "Топовый глобальный OnePlus 13 на OZON с батареей 6000 мАч и IP69."],
-                ["Google Pixel 9 Pro 16/256 ГБ (OZON)", "google", 2024, 79990, "79 990 ₽ на OZON", "6.3\" Super Actua LTPO 120 Гц", "Google Tensor G4 (16 ГБ)", "50+48+48 МП • Перископ 5x", "4700 мАч • 27 Вт + Qi", "Компактный Pro 6.3\" • 16 ГБ ОЗУ", "Флагманские камеры и 5-кратный перископ в удобном 6.3-дюймовом корпусе."],
-                ["Sony Xperia 1 VI 12/256 ГБ (OZON)", "nothing", 2024, 86990, "86 990 ₽ на OZON", "6.5\" LTPO OLED 120 Гц (без вырезов)", "Snapdragon 8 Gen 3", "48+12+12 МП Zeiss • Зум 85–170 мм", "5000 мАч • 30 Вт + Qi", "Mini-jack 3.5 мм • microSD • 2 дня АКБ", "Нишевый флагман для аудиофилов и фотографов с разъёмом 3.5 мм и картой памяти."],
-                ["ASUS ROG Phone 9 16/512 ГБ (OZON)", "nothing", 2025, 89990, "89 990 ₽ на OZON", "6.78\" LTPO AMOLED 185 Гц", "Snapdragon 8 Elite", "50 МП Sony Lytia 700 (6-axis Gimbal)", "5800 мАч • 65 Вт + 15 Вт Qi", "Сенсорные курки AirTrigger • 2x USB-C", "Бескомпромиссный игровой флагман с экраном 185 Гц и курками AirTrigger."]
+                ["ASUS ROG Phone 9 16/512 ГБ (OZON)", "nothing", 2025, 89990, "89 990 ₽ на OZON", "6.78\" LTPO AMOLED 185 Гц", "Snapdragon 8 Elite", "50 МП Sony Lytia 700 (6-axis Gimbal)", "5800 мАч • 65 Вт + 15 Вт Qi", "Сенсорные курки AirTrigger • 2x USB-C", "Бескомпромиссный игровой флагман с экраном 185 Гц и курками AirTrigger."],
+                ["RedMagic 10 Pro 16/512 ГБ (OZON)", "nothing", 2025, 74990, "74 990 ₽ на OZON", "6.85\" BOE Q9+ 144 Гц (без вырезов)", "Snapdragon 8 Elite", "50+50 МП OIS • Подэкранная фронталка", "7050 мАч Si-C • Зарядка 100 Вт", "Активный кулер • Курки 520 Гц • 7050 мАч", "Главный игровой монстр на Snapdragon 8 Elite с кулером и батареей 7050 мАч."],
+                ["Google Pixel 9 Pro XL 16/256 ГБ (OZON)", "google", 2024, 88990, "88 990 ₽ на OZON", "6.8\" Super Actua LTPO 120 Гц", "Google Tensor G4 (16 ГБ)", "50+48+48 МП OIS • Перископ 5x", "5060 мАч • 37 Вт + Qi", "Эталонная фотообработка • 7 лет ОС", "Крупный флагманский камерофон Google с 5-кратным перископом и ИИ-обработкой."],
+                ["Xiaomi 15 Ultra 16/512 ГБ (OZON)", "xiaomi", 2025, 109990, "109 990 ₽ на OZON", "6.73\" 2K LTPO AMOLED 120 Гц", "Snapdragon 8 Elite", "50 (1\" LYT-900) + 200 МП перископ Leica", "6000 мАч Si-C • 90 Вт + 80 Вт Qi", "Перископ 200 МП 4.3x • Оптика Leica", "Абсолютный фотофлагман 2025 года с дюймовой матрицей и 200 МП перископом."]
             ],
             taobao: [
                 ["Redmi Note 13R Pro 12/256 ГБ (Taobao)", "xiaomi", 2024, 13800, "~13 800 ₽ (920 ¥) на Taobao", "6.67\" OLED 120 Гц (ШИМ 1920 Гц)", "Dimensity 6080", "108 МП + 2 МП", "5000 мАч • 33 Вт", "Тонкие рамки • OLED 120 Гц", "Доступный китайский эксклюзив с тонким OLED-дисплеем и 12 ГБ ОЗУ."],
@@ -1484,13 +1559,58 @@
         const smartphonesDatabase = [];
         let autoDeviceId = 1000;
 
+        // Вспомогательная функция очистки названия от пометки магазина
+        function getCleanModelName(rawName) {
+            return rawName.replace(/\s*\((DNS|М\.Видео|OZON|OZON,\s*Global|Taobao|Goofish)\)/gi, "").trim();
+        }
+
+        // 1. Загружаем все базовые позиции по площадкам
+        function classifySmartphoneRoles(dev) {
+            const roles = new Set();
+            const text = `${dev.name} ${dev.cpu} ${dev.camera} ${dev.battery} ${dev.extra} ${dev.verdict}`.toLowerCase();
+            const batMatch = dev.battery.match(/(\d{4})\s*мач/i);
+            const batMah = batMatch ? Number(batMatch[1]) : 0;
+            const isApple = dev.brand === "apple";
+
+            // 1) Автономка: исключаем слабые модели и старые iPhone (от 5s до 13 базового/mini/Pro)
+            if (isApple) {
+                if (/13 pro max|14 plus|14 pro max|15 plus|15 pro max|16 plus|16 pro max|17 pro max|18 pro max/.test(text)) {
+                    roles.add("battery");
+                }
+            } else if (batMah >= 5400 || (batMah >= 5000 && /6000|6100|6150|6200|6415|6500|6550|6600|7000|7050|автономност|долгоживущ|долгоиграющ|si-c|bluevolt/.test(text))) {
+                roles.add("battery");
+            }
+
+            // 2) Игрофон: флагманские чипы, игровые серии и экраны 120–185 Гц
+            if (/rog phone|redmagic|iqoo|poco f|poco x|ace 3v|ace 5|turbo 4|neo7|neo10|gt 6|gt 7|snapdragon 8|dimensity 9|dimensity 83|dimensity 84|dimensity 85|144 гц|165 гц|185 гц|a17 pro|a18 pro|a19 pro|a20/.test(text)) {
+                roles.add("gaming");
+            }
+
+            // 3) Камера: реальные камерофоны, перископы, оптика Leica/ZEISS/Hasselblad, 1" сенсоры, Pixel, Ultra, Pro Max
+            if (/перископ|тетрапризма|leica|zeiss|hasselblad|1"|lyt-900|lyt-818|imx989|переменная диафрагма|камерофон|фотофлагман|телемакро|pixel|pura|find x|x70|x90|x100|x200|ultra|pro max|14 pro|15 pro|16 pro|17 pro|18 pro|xperia 1|magic7 pro/.test(text)) {
+                roles.add("camera");
+            }
+
+            // 4) Баланс: универсальные модели с лучшим соотношением цены, экрана, камер и батареи
+            if (/сбалансирован|народн|хит|универсальн|бестселлер|a35|a36|a56|a57|s20 fe|s23|s24|s25|11 |12 |12r|13 |13r|14t|17t|note 13|note 14|note 15|note 17|pixel 7a|pixel 8a|pixel 9|iphone 11|iphone 12|iphone 13(?! mini)|iphone 14(?! pro)|iphone 15(?! pro)|iphone 16(?! pro)|iphone 17(?! pro)|iphone 18(?! pro)|reno|honor 200|nothing phone/.test(text)) {
+                roles.add("balance");
+            }
+
+            // Если ни одна роль не назначилась явно — ставим подходящую по характеристикам
+            if (roles.size === 0) {
+                if (batMah >= 5000) roles.add("battery");
+                else roles.add("balance");
+            }
+
+            return Array.from(roles);
+        }
+
         Object.entries(smartphonesCatalogSeed).forEach(([marketKey, items]) => {
             items.forEach(item => {
                 const [name, brand, year, price, priceRange, display, cpu, camera, battery, extra, verdict] = item;
                 const isUsed = marketKey === "avito" || marketKey === "goofish";
                 const specs = `${display} • ${cpu} • ${camera} • ${battery} • ${extra}`;
-
-                smartphonesDatabase.push({
+                const devObj = {
                     id: autoDeviceId++,
                     name,
                     brand,
@@ -1520,7 +1640,70 @@
                     checkTip: isUsed
                         ? `На ${marketBadgesMap[marketKey]} сверяйте IMEI, тестируйте камеру (${camera}) и проверяйте работу всех датчиков.`
                         : `В ${marketBadgesMap[marketKey]} проверьте пломбы коробки, комплектацию и региональную версию прошивки.`
-                });
+                };
+                devObj.roles = classifySmartphoneRoles(devObj);
+                smartphonesDatabase.push(devObj);
+            });
+        });
+
+        // 2. Автоматически добавляем все смартфоны из остальных площадок в «Авито б/у» с ценами вторичного рынка
+        const existingAvitoCleanNames = new Set(
+            smartphonesCatalogSeed.avito.map(item => getCleanModelName(item[0]).toLowerCase())
+        );
+
+        ["dns", "mvideo", "ozon", "taobao", "goofish"].forEach(sourceMarket => {
+            (smartphonesCatalogSeed[sourceMarket] || []).forEach(item => {
+                const [rawName, brand, year, origPrice, , display, cpu, camera, battery, extra, verdict] = item;
+                const cleanName = getCleanModelName(rawName);
+                const normalizedKey = cleanName.toLowerCase();
+
+                // Не дублируем модели, которые уже добавлены в Авито б/у
+                if (existingAvitoCleanNames.has(normalizedKey)) return;
+                existingAvitoCleanNames.add(normalizedKey);
+
+                // Расчёт ориентировочной цены на вторичном рынке в зависимости от года и исходной площадки
+                let discountFactor = 0.72;
+                if (sourceMarket === "goofish") discountFactor = 0.92;
+                else if (sourceMarket === "taobao") discountFactor = 0.80;
+                else if (year <= 2023) discountFactor = 0.62;
+                else if (year === 2024) discountFactor = 0.68;
+                else if (year >= 2025) discountFactor = 0.75;
+
+                const usedPrice = Math.max(5500, Math.round((origPrice * discountFactor) / 500) * 500);
+                const minRange = Math.max(4500, Math.round((usedPrice * 0.88) / 500) * 500);
+                const maxRange = Math.round((usedPrice * 1.12) / 500) * 500;
+                const usedPriceRange = `${minRange.toLocaleString("ru-RU")} – ${maxRange.toLocaleString("ru-RU")} ₽ (б/у)`;
+                const specs = `${display} • ${cpu} • ${camera} • ${battery} • ${extra}`;
+
+                const usedDevObj = {
+                    id: autoDeviceId++,
+                    name: `${cleanName} (б/у)`,
+                    brand,
+                    year,
+                    condition: "used",
+                    market: "avito",
+                    marketLabel: `${brand.toUpperCase()} • Авито б/у`,
+                    price: usedPrice,
+                    priceRange: usedPriceRange,
+                    badge: `${year} • АВИТО Б/У`,
+                    display,
+                    cpu,
+                    camera,
+                    battery,
+                    extra,
+                    specs,
+                    verdict: `${verdict} На вторичном рынке можно взять заметно дешевле нового в магазине.`,
+                    pros: [
+                        `Выгодная цена б/у: ориентир ${usedPriceRange}`,
+                        `Характеристики: ${display}, ${cpu}, ${battery}`
+                    ],
+                    cons: [
+                        "Перед покупкой на Авито проверьте остаток ёмкости батареи, отсутствие выгораний OLED, работу камер и отвязку всех аккаунтов"
+                    ],
+                    checkTip: `При осмотре на Авито сверьте IMEI с коробкой/настройками, протестируйте камеру (${camera}) и проверьте разъём зарядки.`
+                };
+                usedDevObj.roles = classifySmartphoneRoles(usedDevObj);
+                smartphonesDatabase.push(usedDevObj);
             });
         });
 
@@ -1603,8 +1786,10 @@
            ========================================================================== */
         let currentMarketFilter = "all";
         let currentConditionFilter = "all";
-        let currentYearFilter = "2018";
-        let currentDeviceBudget = 120000;
+        let currentYearFilter = "all";
+        let currentRoleFilter = "all";
+        let currentDeviceMinBudget = 0;
+        let currentDeviceBudget = 150000;
         let currentDeviceSearch = "";
         let currentVideoRegion = "all";
         let currentVideoPlatform = "all";
@@ -2019,6 +2204,8 @@
             });
             const heroStat = document.getElementById("hero-devices-stat");
             if (heroStat) heroStat.textContent = counts.all;
+            const introTotal = document.getElementById("devices-intro-total");
+            if (introTotal) introTotal.textContent = `${counts.all} моделей`;
         }
 
         function renderSmartphonesGrid() {
@@ -2029,11 +2216,15 @@
             const q = currentDeviceSearch.trim().toLowerCase();
 
             const filtered = smartphonesDatabase.filter(dev => {
-                if (dev.price > currentDeviceBudget) return false;
-                if (currentYearFilter === "2018-2021" && (dev.year < 2018 || dev.year > 2021)) return false;
+                if (dev.price < currentDeviceMinBudget || dev.price > currentDeviceBudget) return false;
+                if (currentYearFilter === "2013-2021" && (dev.year < 2013 || dev.year > 2021)) return false;
                 if (currentYearFilter === "2022-2024" && (dev.year < 2022 || dev.year > 2024)) return false;
                 if (currentYearFilter === "2025-2026" && dev.year < 2025) return false;
                 if (currentConditionFilter !== "all" && dev.market !== currentConditionFilter) return false;
+
+                if (currentRoleFilter !== "all") {
+                    if (!Array.isArray(dev.roles) || !dev.roles.includes(currentRoleFilter)) return false;
+                }
 
                 if (q) {
                     const hay = `${dev.name} ${dev.brand} ${dev.marketLabel} ${dev.specs} ${dev.verdict}`.toLowerCase();
@@ -2373,16 +2564,20 @@
         function resetAllDevicesFilters() {
             currentMarketFilter = "all";
             currentConditionFilter = "all";
-            currentYearFilter = "2018";
-            currentDeviceBudget = 120000;
+            currentYearFilter = "all";
+            currentRoleFilter = "all";
+            currentDeviceMinBudget = 0;
+            currentDeviceBudget = 150000;
             currentDeviceSearch = "";
 
             const searchInput = document.getElementById("device-search-input");
             if (searchInput) searchInput.value = "";
+            const minPriceInput = document.getElementById("device-min-price-input");
+            if (minPriceInput) minPriceInput.value = 0;
+            const maxPriceInput = document.getElementById("device-max-price-input");
+            if (maxPriceInput) maxPriceInput.value = 150000;
             const budgetSlider = document.getElementById("device-budget-slider");
-            if (budgetSlider) budgetSlider.value = 120000;
-            const budgetLabel = document.getElementById("device-budget-label");
-            if (budgetLabel) budgetLabel.textContent = "До 120 000 ₽";
+            if (budgetSlider) budgetSlider.value = 150000;
 
             document.querySelectorAll(".market-tab-btn").forEach((b, i) => {
                 b.classList.toggle("bg-neonGold", i === 0);
@@ -2407,6 +2602,19 @@
                 b.classList.toggle("font-bold", i === 0);
                 b.classList.toggle("bg-void", i !== 0);
                 b.classList.toggle("border", i !== 0);
+            });
+
+            document.querySelectorAll(".role-tab-btn").forEach((b, i) => {
+                b.classList.remove("bg-neonCyan", "bg-neonMagenta", "bg-neonGold", "bg-neonLime", "text-void", "text-white", "font-bold");
+                b.classList.add("bg-void", "border");
+                if (b.dataset.role === "balance") b.classList.add("border-neonCyan/35", "text-neonCyan");
+                else if (b.dataset.role === "gaming") b.classList.add("border-neonMagenta/35", "text-neonMagenta");
+                else if (b.dataset.role === "camera") b.classList.add("border-neonGold/35", "text-neonGold");
+                else if (b.dataset.role === "battery") b.classList.add("border-neonLime/35", "text-neonLime");
+                if (i === 0) {
+                    b.classList.remove("bg-void", "border");
+                    b.classList.add("bg-neonCyan", "text-void", "font-bold");
+                }
             });
 
             renderSmartphonesGrid();
@@ -2539,37 +2747,84 @@
                 });
             });
 
+            document.querySelectorAll(".role-tab-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".role-tab-btn").forEach(b => {
+                        b.classList.remove("bg-neonCyan", "bg-neonMagenta", "bg-neonGold", "bg-neonLime", "text-void", "text-white", "font-bold");
+                        b.classList.add("bg-void", "border");
+                        if (b.dataset.role === "balance") b.classList.add("border-neonCyan/35", "text-neonCyan");
+                        else if (b.dataset.role === "gaming") b.classList.add("border-neonMagenta/35", "text-neonMagenta");
+                        else if (b.dataset.role === "camera") b.classList.add("border-neonGold/35", "text-neonGold");
+                        else if (b.dataset.role === "battery") b.classList.add("border-neonLime/35", "text-neonLime");
+                        else b.classList.add("border-white/15", "text-slate-200");
+                    });
+                    currentRoleFilter = btn.dataset.role;
+                    btn.classList.remove("bg-void", "border", "border-neonCyan/35", "border-neonMagenta/35", "border-neonGold/35", "border-neonLime/35", "border-white/15", "text-neonCyan", "text-neonMagenta", "text-neonGold", "text-neonLime", "text-slate-200");
+                    if (currentRoleFilter === "gaming") btn.classList.add("bg-neonMagenta", "text-white", "font-bold");
+                    else if (currentRoleFilter === "camera") btn.classList.add("bg-neonGold", "text-void", "font-bold");
+                    else if (currentRoleFilter === "battery") btn.classList.add("bg-neonLime", "text-void", "font-bold");
+                    else btn.classList.add("bg-neonCyan", "text-void", "font-bold");
+                    renderSmartphonesGrid();
+                });
+            });
+
             const hunterText = document.getElementById("hunter-recommendation-text");
+            const minPriceInputEl = document.getElementById("device-min-price-input");
+            const maxPriceInputEl = document.getElementById("device-max-price-input");
             const budgetSliderEl = document.getElementById("device-budget-slider");
-            const budgetLabelEl = document.getElementById("device-budget-label");
+
+            function syncBudgetControls(minVal, maxVal) {
+                currentDeviceMinBudget = Math.max(0, Number(minVal) || 0);
+                currentDeviceBudget = Math.max(currentDeviceMinBudget, Number(maxVal) || 150000);
+                if (minPriceInputEl && document.activeElement !== minPriceInputEl) minPriceInputEl.value = currentDeviceMinBudget;
+                if (maxPriceInputEl && document.activeElement !== maxPriceInputEl) maxPriceInputEl.value = currentDeviceBudget;
+                if (budgetSliderEl) budgetSliderEl.value = Math.min(150000, Math.max(3000, currentDeviceBudget));
+            }
 
             document.querySelectorAll(".hunter-preset-btn").forEach(btn => {
                 btn.addEventListener("click", () => {
                     const preset = btn.dataset.preset;
                     if (preset === "camera-pro") {
-                        currentMarketFilter = "all"; currentConditionFilter = "goofish"; currentYearFilter = "2018"; currentDeviceBudget = 75000;
+                        currentMarketFilter = "all"; currentConditionFilter = "goofish"; currentYearFilter = "all"; syncBudgetControls(0, 75000);
                         if (hunterText) hunterText.textContent = "Режим «Топ-камера (Goofish)»: открыты все 25 камерофонов и флагманов с китайской барахолки Xianyu.";
                     } else if (preset === "china-hunt") {
-                        currentMarketFilter = "all"; currentConditionFilter = "taobao"; currentYearFilter = "2018"; currentDeviceBudget = 80000;
+                        currentMarketFilter = "all"; currentConditionFilter = "taobao"; currentYearFilter = "all"; syncBudgetControls(0, 80000);
                         if (hunterText) hunterText.textContent = "Режим «Охота в Китае (Taobao)»: показаны 25 выгодных моделей с китайской площадки.";
                     } else if (preset === "dns-retail") {
-                        currentMarketFilter = "all"; currentConditionFilter = "dns"; currentYearFilter = "2018"; currentDeviceBudget = 95000;
+                        currentMarketFilter = "all"; currentConditionFilter = "dns"; currentYearFilter = "all"; syncBudgetControls(0, 95000);
                         if (hunterText) hunterText.textContent = "Режим «Гарантия DNS»: показаны 25 актуальных моделей из каталога DNS.";
                     } else if (preset === "avito-top") {
-                        currentMarketFilter = "all"; currentConditionFilter = "avito"; currentYearFilter = "2018"; currentDeviceBudget = 55000;
-                        if (hunterText) hunterText.textContent = "Режим «Топ с Авито б/у»: показаны 30 проверенных смартфонов с 2018 по 2025 год.";
+                        currentMarketFilter = "all"; currentConditionFilter = "avito"; currentYearFilter = "all"; syncBudgetControls(0, 150000);
+                        if (hunterText) hunterText.textContent = `Режим «Топ с Авито б/у»: открыты все ${smartphonesDatabase.filter(d => d.market === "avito").length} смартфонов вторичного рынка (включая iPhone от 5s до 18 Pro Max).`;
                     }
-                    if (budgetSliderEl) budgetSliderEl.value = currentDeviceBudget;
-                    if (budgetLabelEl) budgetLabelEl.textContent = `До ${currentDeviceBudget.toLocaleString("ru-RU")} ₽`;
                     renderSmartphonesGrid();
                     showToast("Подбор обновлён!");
                 });
             });
 
-            if (budgetSliderEl && budgetLabelEl) {
+            if (budgetSliderEl) {
                 budgetSliderEl.addEventListener("input", (e) => {
-                    currentDeviceBudget = Number(e.target.value);
-                    budgetLabelEl.textContent = `До ${currentDeviceBudget.toLocaleString("ru-RU")} ₽`;
+                    const nextMax = Number(e.target.value);
+                    syncBudgetControls(currentDeviceMinBudget, nextMax);
+                    if (maxPriceInputEl) maxPriceInputEl.value = currentDeviceBudget;
+                    renderSmartphonesGrid();
+                });
+            }
+
+            if (minPriceInputEl) {
+                minPriceInputEl.addEventListener("input", (e) => {
+                    const nextMin = Math.max(0, Number(e.target.value) || 0);
+                    currentDeviceMinBudget = nextMin;
+                    renderSmartphonesGrid();
+                });
+            }
+
+            if (maxPriceInputEl) {
+                maxPriceInputEl.addEventListener("input", (e) => {
+                    const rawVal = e.target.value.trim();
+                    const nextMax = rawVal === "" ? 500000 : Math.max(0, Number(rawVal) || 0);
+                    currentDeviceBudget = nextMax;
+                    if (budgetSliderEl) budgetSliderEl.value = Math.min(150000, Math.max(3000, nextMax));
                     renderSmartphonesGrid();
                 });
             }
