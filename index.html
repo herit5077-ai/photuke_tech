@@ -146,13 +146,32 @@
             transform: scale(1.08);
         }
 
+        /* Горизонтальный скролл вкладок на мобильных без полосы прокрутки */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
         @media (max-width: 1023px) {
             body {
-                padding-bottom: 84px;
+                padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
             }
             .cyber-panel,
             .cyber-clip-card {
                 border-radius: 18px;
+            }
+            input[type="text"],
+            input[type="number"],
+            select,
+            textarea {
+                font-size: 16px !important;
+            }
+            input[type="range"].radar-slider::-webkit-slider-thumb {
+                width: 24px;
+                height: 24px;
             }
         }
     </style>
@@ -166,20 +185,20 @@
     <div class="fixed bottom-0 left-1/3 w-[440px] h-[440px] rounded-full bg-neonViolet/10 blur-[165px] pointer-events-none z-0"></div>
 
     <!-- Всплывающие уведомления -->
-    <div id="toast-container" class="fixed bottom-24 lg:bottom-6 right-5 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+    <div id="toast-container" class="fixed bottom-24 lg:bottom-6 left-4 right-4 sm:left-auto sm:right-5 z-50 flex flex-col items-center sm:items-end gap-2.5 pointer-events-none"></div>
 
     <!-- Плавающая панель VS-сравнения смартфонов -->
-    <div id="compare-floating-bar" class="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-40 hidden w-[94%] max-w-2xl">
-        <div class="bg-cyberPanel/95 backdrop-blur-xl border border-neonCyan/50 rounded-2xl px-4 py-3 shadow-2xl flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="font-mono text-xs text-neonCyan font-bold">⚖️ VS-СРАВНЕНИЕ (<span id="compare-bar-count">0</span>/3):</span>
-                <div id="compare-bar-chips" class="flex flex-wrap gap-1.5"></div>
+    <div id="compare-floating-bar" class="fixed bottom-[84px] lg:bottom-6 left-1/2 -translate-x-1/2 z-40 hidden w-[95%] max-w-2xl">
+        <div class="bg-cyberPanel/95 backdrop-blur-xl border border-neonCyan/50 rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 shadow-2xl flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar min-w-0 flex-1">
+                <span class="font-mono text-[11px] sm:text-xs text-neonCyan font-bold shrink-0">⚖️ VS (<span id="compare-bar-count">0</span>/3):</span>
+                <div id="compare-bar-chips" class="flex items-center gap-1.5 shrink-0"></div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-                <button type="button" id="clear-compare-btn" class="px-3 py-1.5 rounded-lg bg-void border border-white/15 hover:border-neonMagenta text-cyberMuted hover:text-neonMagenta font-mono text-xs transition-colors">
-                    Очистить
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button type="button" id="clear-compare-btn" class="px-2.5 py-2 rounded-lg bg-void border border-white/15 hover:border-neonMagenta text-cyberMuted hover:text-neonMagenta font-mono text-[11px] sm:text-xs transition-colors" title="Очистить сравнение">
+                    ✕
                 </button>
-                <button type="button" id="open-compare-modal-btn" class="px-4 py-1.5 rounded-lg bg-neonCyan hover:bg-neonLime text-void font-display font-bold text-xs transition-all">
+                <button type="button" id="open-compare-modal-btn" class="px-3.5 py-2 rounded-lg bg-neonCyan hover:bg-neonLime text-void font-display font-bold text-xs transition-all">
                     Сравнить →
                 </button>
             </div>
@@ -189,12 +208,12 @@
     <!-- ======================================================================
          1. HEADER (НАВИГАЦИЯ PHOTUKE.TECH)
          ====================================================================== -->
-    <header class="fixed top-0 left-0 right-0 z-40 px-4 sm:px-8 pt-4">
-        <div class="max-w-7xl mx-auto glass-cyber-header cyber-clip-sm px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+    <header class="fixed top-0 left-0 right-0 z-40 px-3 sm:px-8 pt-3 sm:pt-4">
+        <div class="max-w-7xl mx-auto glass-cyber-header cyber-clip-sm px-3.5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
             <!-- Логотип -->
-            <a href="#top" class="flex items-center gap-2.5 group shrink-0">
-                <span class="text-neonCyan neon-text-cyan text-lg sm:text-xl font-mono transition-transform duration-300 group-hover:rotate-90">◈</span>
-                <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white">
+            <a href="#top" class="flex items-center gap-2 sm:gap-2.5 group shrink-0">
+                <span class="text-neonCyan neon-text-cyan text-base sm:text-xl font-mono transition-transform duration-300 group-hover:rotate-90">◈</span>
+                <span class="font-display font-bold text-sm sm:text-lg tracking-tight text-white">
                     PHOTUKE<span class="text-neonCyan neon-text-cyan">.TECH</span>
                 </span>
                 <span class="hidden xl:inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-neonMagenta/15 border border-neonMagenta/40 text-neonMagenta">
@@ -213,23 +232,23 @@
             </nav>
 
             <!-- Кнопки действий -->
-            <div class="flex items-center gap-2 sm:gap-3">
-                <button type="button" id="open-bookmarks-btn" class="px-3 py-2 rounded-lg bg-cyberPanel border border-neonCyan/30 hover:border-neonCyan text-xs font-mono text-slate-100 flex items-center gap-1.5 transition-all" title="Сохранённые статьи">
+            <div class="flex items-center gap-1.5 sm:gap-3">
+                <button type="button" id="open-bookmarks-btn" class="px-2.5 sm:px-3 py-2 min-h-[40px] rounded-lg bg-cyberPanel border border-neonCyan/30 hover:border-neonCyan text-xs font-mono text-slate-100 flex items-center gap-1.5 transition-all" title="Сохранённые статьи">
                     <span class="text-neonMagenta">★</span>
                     <span class="hidden sm:inline">Закладки</span>
                     <span id="bookmarks-count" class="px-1.5 py-0.5 rounded bg-neonCyan/15 text-neonCyan font-bold">0</span>
                 </button>
 
-                <button type="button" id="open-suggest-btn" class="hidden sm:inline-flex px-3.5 py-2 rounded-lg bg-cyberPanel border border-white/15 hover:border-neonMagenta/60 hover:text-neonMagenta text-xs font-mono text-slate-200 transition-all">
+                <button type="button" id="open-suggest-btn" class="hidden sm:inline-flex px-3.5 py-2 min-h-[40px] rounded-lg bg-cyberPanel border border-white/15 hover:border-neonMagenta/60 hover:text-neonMagenta text-xs font-mono text-slate-200 transition-all">
                     + Предложить пост
                 </button>
 
-                <a href="#radar" class="px-4 py-2 rounded-lg bg-neonCyan hover:bg-neonLime text-void font-display font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 shrink-0">
-                    <span>◈ Подобрать</span>
-                    <span>→</span>
+                <a href="#devices" class="px-3 sm:px-4 py-2 min-h-[40px] rounded-lg bg-neonCyan hover:bg-neonLime text-void font-display font-bold text-[11px] sm:text-sm transition-all flex items-center gap-1 shrink-0">
+                    <span>📱 Подбор</span>
+                    <span class="hidden sm:inline">→</span>
                 </a>
 
-                <button type="button" id="mobile-menu-toggle" class="lg:hidden p-2 rounded-lg bg-cyberPanel border border-neonCyan/30 text-neonCyan" aria-label="Меню">
+                <button type="button" id="mobile-menu-toggle" class="lg:hidden p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg bg-cyberPanel border border-neonCyan/30 text-neonCyan" aria-label="Меню">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
@@ -238,70 +257,70 @@
         </div>
 
         <!-- Выпадающее мобильное меню -->
-        <div id="mobile-menu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 bg-cyberDark/95 backdrop-blur-xl border border-neonCyan/30 rounded-xl p-4 flex-col gap-2 text-sm font-mono">
-            <a href="#radar" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-neonCyan/10 text-slate-200">// Техно-радар</a>
-            <a href="#feed" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-neonCyan/10 text-slate-200">// Лента статей</a>
-            <a href="#devices" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-neonGold/10 text-neonGold">// Подбор гаджетов</a>
-            <a href="#videos" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-neonCyan/10 text-neonCyan">// Видеоролики</a>
-            <a href="#editorial" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-neonMagenta/10 text-slate-200">// Выбор редакции</a>
-            <a href="#how-it-works" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-neonLime/10 text-slate-200">// Принципы</a>
-            <button type="button" id="mobile-suggest-btn" class="mt-1 px-3 py-2.5 rounded-lg bg-neonMagenta/15 border border-neonMagenta/40 text-left text-neonMagenta font-mono text-xs">+ Предложить пост в дайджест</button>
+        <div id="mobile-menu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 bg-cyberDark/98 backdrop-blur-xl border border-neonCyan/35 rounded-2xl p-3.5 flex-col gap-1.5 text-sm font-mono shadow-2xl">
+            <a href="#radar" class="mobile-nav-link px-3.5 py-3 rounded-xl hover:bg-neonCyan/10 active:bg-neonCyan/15 text-slate-200 flex items-center justify-between"><span>// Техно-радар</span><span class="text-neonCyan">◈</span></a>
+            <a href="#feed" class="mobile-nav-link px-3.5 py-3 rounded-xl hover:bg-neonCyan/10 active:bg-neonCyan/15 text-slate-200 flex items-center justify-between"><span>// Лента статей</span><span class="text-neonMagenta">⚡</span></a>
+            <a href="#devices" class="mobile-nav-link px-3.5 py-3 rounded-xl hover:bg-neonGold/10 active:bg-neonGold/15 text-neonGold flex items-center justify-between"><span>// Подбор гаджетов</span><span>📱</span></a>
+            <a href="#videos" class="mobile-nav-link px-3.5 py-3 rounded-xl hover:bg-neonCyan/10 active:bg-neonCyan/15 text-neonCyan flex items-center justify-between"><span>// Видеоролики</span><span>▶</span></a>
+            <a href="#editorial" class="mobile-nav-link px-3.5 py-3 rounded-xl hover:bg-neonMagenta/10 active:bg-neonMagenta/15 text-slate-200 flex items-center justify-between"><span>// Выбор редакции</span><span>★</span></a>
+            <a href="#how-it-works" class="mobile-nav-link px-3.5 py-3 rounded-xl hover:bg-neonLime/10 active:bg-neonLime/15 text-slate-200 flex items-center justify-between"><span>// Принципы</span><span>↗</span></a>
+            <button type="button" id="mobile-suggest-btn" class="mt-1 px-3.5 py-3 rounded-xl bg-neonMagenta/15 border border-neonMagenta/40 text-left text-neonMagenta font-mono text-xs">+ Предложить пост в дайджест</button>
         </div>
     </header>
 
     <!-- ======================================================================
          2. HERO-БЛОК (PHOTUKE.TECH)
          ====================================================================== -->
-    <section id="top" class="relative z-10 pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-8">
+    <section id="top" class="relative z-10 pt-24 pb-12 sm:pt-36 sm:pb-24 px-4 sm:px-8">
         <div class="max-w-7xl mx-auto">
             <!-- Компактная строка статуса -->
-            <div class="mb-8 rounded-xl bg-cyberPanel/90 border border-white/10 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-cyberMuted">
-                <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-                    <span class="text-neonCyan">◈ PHOTUKE.TECH // ЛЕНТА ГОТОВА</span>
-                    <span>•</span>
-                    <span class="text-neonMagenta">@exploitex • @rozetked • @habr_com • @prohitec</span>
+            <div class="mb-6 sm:mb-8 rounded-xl bg-cyberPanel/90 border border-white/10 px-3.5 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] text-cyberMuted">
+                <div class="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1">
+                    <span class="text-neonCyan">◈ PHOTUKE.TECH // LIVE</span>
+                    <span class="hidden sm:inline">•</span>
+                    <span class="text-neonMagenta hidden sm:inline">@exploitex • @rozetked • @habr_com • @prohitec</span>
                 </div>
-                <span class="text-neonLime">COMFORT READING MODE</span>
+                <span class="text-neonLime">MOBILE &amp; DESKTOP READY</span>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <!-- Левая часть -->
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-cyberPanel border border-neonMagenta/40 text-[11px] sm:text-xs font-mono text-neonMagenta tracking-wide">
-                        <span class="w-2 h-2 rounded-full bg-neonLime"></span>
-                        <span>PHOTUKE.TECH // ДАЙДЖЕСТ ТЕХНО-TELEGRAM И ВИДЕО</span>
+                <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-cyberPanel border border-neonMagenta/40 text-[10px] sm:text-xs font-mono text-neonMagenta tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-neonLime shrink-0"></span>
+                        <span>PHOTUKE.TECH // ТЕХНО-TELEGRAM И ГАДЖЕТЫ</span>
                     </div>
 
-                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl xl:text-6xl tracking-tight leading-[1.08] text-white">
+                    <h1 class="font-display font-extrabold text-[28px] sm:text-5xl xl:text-6xl tracking-tight leading-[1.12] text-white">
                         Что почитать и посмотреть в <span class="text-neonCyan neon-text-cyan">PHOTUKE</span><span class="text-neonMagenta neon-text-magenta">.TECH</span>
                     </h1>
 
-                    <p class="text-cyberMuted text-base sm:text-lg max-w-2xl leading-relaxed">
-                        Готовая платформа с разборами из Telegram-каналов, большой базой смартфонов с 2018 года (OZON, М.Видео, DNS, Taobao, Goofish и Авито б/у) с полными характеристиками и VS-сравнением, а также роликами с YouTube, Shorts и TikTok.
+                    <p class="text-cyberMuted text-sm sm:text-lg max-w-2xl leading-relaxed">
+                        Разборы из техно-Telegram, большая база смартфонов с полными характеристиками (OZON, М.Видео, DNS, Taobao, Goofish и Авито б/у), VS-сравнение и техно-видео с YouTube, Shorts и TikTok.
                     </p>
 
-                    <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 pt-2">
-                        <a href="#radar" class="px-6 py-3.5 rounded-xl bg-neonCyan hover:bg-neonLime text-void font-display font-bold text-xs sm:text-sm transition-all inline-flex items-center justify-center gap-2">
-                            <span>◈ Запустить техно-радар</span>
+                    <div class="grid grid-cols-1 sm:flex sm:flex-row sm:items-center gap-3 pt-1">
+                        <a href="#devices" class="px-5 py-3.5 min-h-[48px] rounded-xl bg-neonCyan hover:bg-neonLime text-void font-display font-bold text-xs sm:text-sm transition-all inline-flex items-center justify-center gap-2">
+                            <span>📱 Каталог смартфонов (260+)</span>
                             <span>→</span>
                         </a>
-                        <a href="#devices" class="px-6 py-3.5 rounded-xl bg-cyberPanel border border-neonGold/40 hover:border-neonGold text-neonGold font-mono text-xs sm:text-sm transition-all inline-flex items-center justify-center gap-2">
-                            <span>📱 Каталог смартфонов (155+)</span>
+                        <a href="#radar" class="px-5 py-3.5 min-h-[48px] rounded-xl bg-cyberPanel border border-neonMagenta/40 hover:border-neonMagenta text-slate-100 font-mono text-xs sm:text-sm transition-all inline-flex items-center justify-center gap-2">
+                            <span>◈ Запустить техно-радар</span>
                         </a>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-4 pt-4 max-w-lg">
-                        <div class="bg-cyberPanel/85 border border-neonCyan/25 rounded-xl p-3.5 sm:p-4">
-                            <div class="font-display font-bold text-xl sm:text-2xl text-neonCyan neon-text-cyan">12</div>
-                            <div class="font-mono text-[11px] text-cyberMuted mt-1">статей в ленте</div>
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-4 pt-2 max-w-lg">
+                        <div class="bg-cyberPanel/85 border border-neonCyan/25 rounded-xl p-3 sm:p-4 text-center sm:text-left">
+                            <div class="font-display font-bold text-lg sm:text-2xl text-neonCyan neon-text-cyan">12</div>
+                            <div class="font-mono text-[10px] sm:text-[11px] text-cyberMuted mt-0.5">статей</div>
                         </div>
-                        <div class="bg-cyberPanel/85 border border-neonMagenta/25 rounded-xl p-3.5 sm:p-4">
-                            <div id="hero-devices-stat" class="font-display font-bold text-xl sm:text-2xl text-neonMagenta neon-text-magenta">155</div>
-                            <div class="font-mono text-[11px] text-cyberMuted mt-1">смартфонов в базе</div>
+                        <div class="bg-cyberPanel/85 border border-neonMagenta/25 rounded-xl p-3 sm:p-4 text-center sm:text-left">
+                            <div id="hero-devices-stat" class="font-display font-bold text-lg sm:text-2xl text-neonMagenta neon-text-magenta">260+</div>
+                            <div class="font-mono text-[10px] sm:text-[11px] text-cyberMuted mt-0.5">смартфонов</div>
                         </div>
-                        <div class="bg-cyberPanel/85 border border-neonLime/25 rounded-xl p-3.5 sm:p-4">
-                            <div class="font-display font-bold text-xl sm:text-2xl text-neonLime neon-text-lime">56</div>
-                            <div class="font-mono text-[11px] text-cyberMuted mt-1">видеороликов</div>
+                        <div class="bg-cyberPanel/85 border border-neonLime/25 rounded-xl p-3 sm:p-4 text-center sm:text-left">
+                            <div class="font-display font-bold text-lg sm:text-2xl text-neonLime neon-text-lime">56</div>
+                            <div class="font-mono text-[10px] sm:text-[11px] text-cyberMuted mt-0.5">видеороликов</div>
                         </div>
                     </div>
                 </div>
@@ -563,334 +582,334 @@
                         Подбор смартфонов: <span class="text-neonCyan neon-text-cyan">б/у</span> и <span class="text-neonMagenta neon-text-magenta">магазины</span>
                     </h2>
                     <p class="text-cyberMuted text-sm sm:text-base mt-3 max-w-4xl leading-relaxed">
-                        Актуальный каталог из <strong id="devices-intro-total">260+ моделей</strong>: каждая модель из <span class="text-neonCyan font-mono">OZON</span>, <span class="text-neonMagenta font-mono">М.Видео</span>, <span class="text-neonOrange font-mono">DNS</span>, <span class="text-neonGold font-mono">Taobao</span> и <span class="text-purple-300 font-mono">Goofish</span> теперь также представлена в разделе <span class="text-neonLime font-mono">Авито б/у</span> с ориентиром цен вторичного рынка и полными характеристиками.
+                        Актуальный каталог из <strong id="devices-intro-total">260+ моделей</strong>: каждая модель из <span class="text-neonCyan font-mono">OZON</span>, <span class="text-neonMagenta font-mono">М.Видео</span>, <span class="text-neonOrange font-mono">DNS</span>, <span class="text-neonGold font-mono">Taobao</span> и <span class="text-purple-300 font-mono">Goofish</span> также представлена в разделе <span class="text-neonLime font-mono">Авито б/у</span> с ориентиром цен вторичного рынка, фото-рендером и характеристиками.
                     </p>
                 </div>
 
-                <!-- Фильтр по брендам -->
-                <div class="flex flex-wrap gap-2" id="market-filter-group">
-                    <button type="button" data-market="all" class="market-tab-btn active px-3.5 py-2 rounded-lg bg-neonGold text-void font-mono font-bold text-xs transition-all">
+                <!-- Фильтр по брендам (горизонтальный скролл на мобильных, перенос на десктопе) -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible" id="market-filter-group">
+                    <button type="button" data-market="all" class="market-tab-btn active shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-neonGold text-void font-mono font-bold text-xs transition-all">
                         Все бренды
                     </button>
-                    <button type="button" data-market="samsung" class="market-tab-btn px-3.5 py-2 rounded-lg bg-cyberPanel border border-neonCyan/30 text-neonCyan hover:border-neonCyan font-mono text-xs transition-all">
+                    <button type="button" data-market="samsung" class="market-tab-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-cyberPanel border border-neonCyan/30 text-neonCyan hover:border-neonCyan font-mono text-xs transition-all">
                         Samsung
                     </button>
-                    <button type="button" data-market="apple" class="market-tab-btn px-3.5 py-2 rounded-lg bg-cyberPanel border border-white/25 text-slate-200 hover:border-white font-mono text-xs transition-all">
+                    <button type="button" data-market="apple" class="market-tab-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-cyberPanel border border-white/25 text-slate-200 hover:border-white font-mono text-xs transition-all">
                         Apple iPhone
                     </button>
-                    <button type="button" data-market="xiaomi" class="market-tab-btn px-3.5 py-2 rounded-lg bg-cyberPanel border border-neonLime/30 text-neonLime hover:border-neonLime font-mono text-xs transition-all">
+                    <button type="button" data-market="xiaomi" class="market-tab-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-cyberPanel border border-neonLime/30 text-neonLime hover:border-neonLime font-mono text-xs transition-all">
                         Xiaomi / Redmi / POCO
                     </button>
-                    <button type="button" data-market="oneplus" class="market-tab-btn px-3.5 py-2 rounded-lg bg-cyberPanel border border-neonCyan/30 text-neonCyan hover:border-neonCyan font-mono text-xs transition-all">
+                    <button type="button" data-market="oneplus" class="market-tab-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-cyberPanel border border-neonCyan/30 text-neonCyan hover:border-neonCyan font-mono text-xs transition-all">
                         OnePlus
                     </button>
-                    <button type="button" data-market="huawei" class="market-tab-btn px-3.5 py-2 rounded-lg bg-cyberPanel border border-neonMagenta/30 text-neonMagenta hover:border-neonMagenta font-mono text-xs transition-all">
+                    <button type="button" data-market="huawei" class="market-tab-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-cyberPanel border border-neonMagenta/30 text-neonMagenta hover:border-neonMagenta font-mono text-xs transition-all">
                         Huawei
                     </button>
-                    <button type="button" data-market="honor" class="market-tab-btn px-3.5 py-2 rounded-lg bg-cyberPanel border border-neonCyan/30 text-neonCyan hover:border-neonCyan font-mono text-xs transition-all">
+                    <button type="button" data-market="honor" class="market-tab-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-cyberPanel border border-neonCyan/30 text-neonCyan hover:border-neonCyan font-mono text-xs transition-all">
                         HONOR
                     </button>
-                    <button type="button" data-market="google" class="market-tab-btn px-3.5 py-2 rounded-lg bg-cyberPanel border border-neonLime/30 text-neonLime hover:border-neonLime font-mono text-xs transition-all">
+                    <button type="button" data-market="google" class="market-tab-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-cyberPanel border border-neonLime/30 text-neonLime hover:border-neonLime font-mono text-xs transition-all">
                         Google Pixel
                     </button>
-                    <button type="button" data-market="vivo" class="market-tab-btn px-3.5 py-2 rounded-lg bg-cyberPanel border border-neonCyan/30 text-neonCyan hover:border-neonCyan font-mono text-xs transition-all">
+                    <button type="button" data-market="vivo" class="market-tab-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-cyberPanel border border-neonCyan/30 text-neonCyan hover:border-neonCyan font-mono text-xs transition-all">
                         vivo / iQOO
                     </button>
-                    <button type="button" data-market="oppo" class="market-tab-btn px-3.5 py-2 rounded-lg bg-cyberPanel border border-neonLime/30 text-neonLime hover:border-neonLime font-mono text-xs transition-all">
+                    <button type="button" data-market="oppo" class="market-tab-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-cyberPanel border border-neonLime/30 text-neonLime hover:border-neonLime font-mono text-xs transition-all">
                         OPPO
                     </button>
-                    <button type="button" data-market="realme" class="market-tab-btn px-3.5 py-2 rounded-lg bg-cyberPanel border border-neonGold/30 text-neonGold hover:border-neonGold font-mono text-xs transition-all">
+                    <button type="button" data-market="realme" class="market-tab-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-cyberPanel border border-neonGold/30 text-neonGold hover:border-neonGold font-mono text-xs transition-all">
                         realme
                     </button>
-                    <button type="button" data-market="meizu" class="market-tab-btn px-3.5 py-2 rounded-lg bg-cyberPanel border border-neonViolet/30 text-purple-300 hover:border-neonViolet font-mono text-xs transition-all">
+                    <button type="button" data-market="meizu" class="market-tab-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-cyberPanel border border-neonViolet/30 text-purple-300 hover:border-neonViolet font-mono text-xs transition-all">
                         Meizu
                     </button>
-                    <button type="button" data-market="nothing" class="market-tab-btn px-3.5 py-2 rounded-lg bg-cyberPanel border border-white/20 text-slate-300 hover:border-white font-mono text-xs transition-all">
+                    <button type="button" data-market="nothing" class="market-tab-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-cyberPanel border border-white/20 text-slate-300 hover:border-white font-mono text-xs transition-all">
                         Nothing / Sony / ASUS
                     </button>
                 </div>
             </div>
 
             <!-- Быстрый подбор по сценариям -->
-            <div class="cyber-panel rounded-2xl p-5 sm:p-6 mb-6 border border-neonCyan/30">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="cyber-panel rounded-2xl p-4 sm:p-6 mb-5 sm:mb-6 border border-neonCyan/30">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
                     <div class="space-y-1">
-                        <div class="font-mono text-xs text-neonCyan uppercase tracking-wider">
-                            ◈ INSTANT DROP HUNTER // БЫСТРЫЙ ПОИСК СМАРТФОНА (2018–2026)
+                        <div class="font-mono text-[11px] sm:text-xs text-neonCyan uppercase tracking-wider">
+                            ◈ INSTANT DROP HUNTER // БЫСТРЫЙ ПОИСК
                         </div>
                         <div id="hunter-recommendation-text" class="text-xs sm:text-sm text-slate-200">
-                            Выберите сценарий или площадку (DNS, OZON, М.Видео, Taobao, Goofish, Авито б/у) — система подберёт подходящие модели с подробными характеристиками.
+                            Выберите сценарий или площадку — система сразу подберёт модели с фото и характеристиками.
                         </div>
                     </div>
-                    <div class="flex flex-wrap gap-2 shrink-0" id="hunter-preset-group">
-                        <button type="button" data-preset="camera-pro" class="hunter-preset-btn px-3.5 py-2 rounded-lg bg-void border border-neonMagenta/40 hover:border-neonMagenta text-neonMagenta font-mono text-xs transition-all">
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible shrink-0" id="hunter-preset-group">
+                        <button type="button" data-preset="camera-pro" class="hunter-preset-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-void border border-neonMagenta/40 hover:border-neonMagenta text-neonMagenta font-mono text-xs transition-all">
                             📷 Топ-камера (Goofish)
                         </button>
-                        <button type="button" data-preset="china-hunt" class="hunter-preset-btn px-3.5 py-2 rounded-lg bg-void border border-neonGold/40 hover:border-neonGold text-neonGold font-mono text-xs transition-all">
-                            🐉 Охота в Китае (Taobao)
+                        <button type="button" data-preset="china-hunt" class="hunter-preset-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-void border border-neonGold/40 hover:border-neonGold text-neonGold font-mono text-xs transition-all">
+                            🐉 Китай (Taobao)
                         </button>
-                        <button type="button" data-preset="dns-retail" class="hunter-preset-btn px-3.5 py-2 rounded-lg bg-void border border-neonOrange/40 hover:border-neonOrange text-neonOrange font-mono text-xs transition-all">
-                            🧡 Гарантия DNS / М.Видео
+                        <button type="button" data-preset="dns-retail" class="hunter-preset-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-void border border-neonOrange/40 hover:border-neonOrange text-neonOrange font-mono text-xs transition-all">
+                            🧡 DNS / М.Видео
                         </button>
-                        <button type="button" data-preset="avito-top" class="hunter-preset-btn px-3.5 py-2 rounded-lg bg-void border border-neonLime/40 hover:border-neonLime text-neonLime font-mono text-xs transition-all">
-                            ♻️ Топ с Авито б/у
+                        <button type="button" data-preset="avito-top" class="hunter-preset-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-void border border-neonLime/40 hover:border-neonLime text-neonLime font-mono text-xs transition-all">
+                            ♻️ Авито б/у
                         </button>
                     </div>
                 </div>
             </div>
 
             <!-- Калькулятор заказа с Taobao / Goofish (¥ → ₽) -->
-            <div class="cyber-panel rounded-2xl p-5 sm:p-6 mb-6 border border-neonGold/35">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+            <div class="cyber-panel rounded-2xl p-4 sm:p-6 mb-5 sm:mb-6 border border-neonGold/35">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 mb-4">
                     <div>
-                        <div class="font-mono text-xs text-neonGold uppercase tracking-wider">
-                            🐉 TAOBAO &amp; GOOFISH CALCULATOR // КОНВЕРТЕР ЮАНЕЙ В РУБЛИ
+                        <div class="font-mono text-[11px] sm:text-xs text-neonGold uppercase tracking-wider">
+                            🐉 TAOBAO &amp; GOOFISH // КОНВЕРТЕР ¥ → ₽
                         </div>
                         <p class="text-xs text-cyberMuted mt-1">
-                            Прикиньте итоговую стоимость смартфона с китайской площадки с учётом курса ¥, комиссии выкупа и доставки в РФ.
+                            Расчёт итоговой стоимости смартфона из Китая с учётом курса ¥, комиссии и доставки.
                         </p>
                     </div>
-                    <div class="px-4 py-2.5 rounded-xl bg-void border border-neonGold/40 flex items-center gap-3 shrink-0">
+                    <div class="px-4 py-2.5 rounded-xl bg-void border border-neonGold/40 flex items-center justify-between sm:justify-start gap-3 shrink-0">
                         <span class="font-mono text-xs text-cyberMuted">Итого под ключ:</span>
                         <span id="cny-total-rub" class="font-display font-bold text-lg sm:text-xl text-neonGold">35 900 ₽</span>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
                     <div>
-                        <label for="cny-price-input" class="block font-mono text-[11px] text-slate-300 mb-1">ЦЕНА ЛОТА В ЮАНЯХ (¥)</label>
-                        <input id="cny-price-input" type="number" min="100" max="50000" step="50" value="2300" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-neonGold/30 focus:border-neonGold focus:outline-none font-mono text-sm text-white">
+                        <label for="cny-price-input" class="block font-mono text-[10px] sm:text-[11px] text-slate-300 mb-1">ЦЕНА В ЮАНЯХ (¥)</label>
+                        <input id="cny-price-input" type="number" inputmode="decimal" min="100" max="50000" step="50" value="2300" class="w-full px-3 py-2.5 rounded-xl bg-void border border-neonGold/30 focus:border-neonGold focus:outline-none font-mono text-sm text-white">
                     </div>
                     <div>
-                        <label for="cny-rate-input" class="block font-mono text-[11px] text-slate-300 mb-1">КУРС ВЫКУПА (₽ ЗА 1 ¥)</label>
-                        <input id="cny-rate-input" type="number" min="8" max="25" step="0.1" value="13.8" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-white/15 focus:border-neonCyan focus:outline-none font-mono text-sm text-white">
+                        <label for="cny-rate-input" class="block font-mono text-[10px] sm:text-[11px] text-slate-300 mb-1">КУРС (₽ ЗА 1 ¥)</label>
+                        <input id="cny-rate-input" type="number" inputmode="decimal" min="8" max="25" step="0.1" value="13.8" class="w-full px-3 py-2.5 rounded-xl bg-void border border-white/15 focus:border-neonCyan focus:outline-none font-mono text-sm text-white">
                     </div>
                     <div>
-                        <label for="cny-fee-select" class="block font-mono text-[11px] text-slate-300 mb-1">КОМИССИЯ ПОСРЕДНИКА</label>
-                        <select id="cny-fee-select" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-white/15 focus:border-neonCyan focus:outline-none font-mono text-sm text-white">
-                            <option value="0">0% (сам / Alipay)</option>
-                            <option value="5" selected>5% (стандартный выкуп)</option>
-                            <option value="10">10% (с проверкой видео)</option>
+                        <label for="cny-fee-select" class="block font-mono text-[10px] sm:text-[11px] text-slate-300 mb-1">КОМИССИЯ</label>
+                        <select id="cny-fee-select" class="w-full px-3 py-2.5 rounded-xl bg-void border border-white/15 focus:border-neonCyan focus:outline-none font-mono text-sm text-white">
+                            <option value="0">0% (Alipay)</option>
+                            <option value="5" selected>5% (выкуп)</option>
+                            <option value="10">10% (проверка)</option>
                         </select>
                     </div>
                     <div>
-                        <label for="cny-delivery-select" class="block font-mono text-[11px] text-slate-300 mb-1">ДОСТАВКА В РФ (СМАРТФОН)</label>
-                        <select id="cny-delivery-select" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-white/15 focus:border-neonCyan focus:outline-none font-mono text-sm text-white">
-                            <option value="1800">Карго авто (~1 800 ₽)</option>
-                            <option value="2600" selected>Авиа / СДЭК (~2 600 ₽)</option>
-                            <option value="3500">Усиленная страховка (~3 500 ₽)</option>
+                        <label for="cny-delivery-select" class="block font-mono text-[10px] sm:text-[11px] text-slate-300 mb-1">ДОСТАВКА В РФ</label>
+                        <select id="cny-delivery-select" class="w-full px-3 py-2.5 rounded-xl bg-void border border-white/15 focus:border-neonCyan focus:outline-none font-mono text-sm text-white">
+                            <option value="1800">Карго (~1 800 ₽)</option>
+                            <option value="2600" selected>СДЭК (~2 600 ₽)</option>
+                            <option value="3500">Страховка (~3 500 ₽)</option>
                         </select>
                     </div>
                 </div>
             </div>
 
             <!-- Фильтры по площадке, поиску, году и бюджету -->
-            <div class="cyber-panel rounded-2xl p-5 sm:p-6 mb-8 space-y-4">
+            <div class="cyber-panel rounded-2xl p-4 sm:p-6 mb-8 space-y-4">
                 <!-- Поиск по моделям и характеристикам -->
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
                     <div class="md:col-span-8 relative">
                         <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-neonGold font-mono text-sm">📱</span>
-                        <input id="device-search-input" type="text" placeholder="Поиск по модели, процессору, камере или магазину (например: Snapdragon 8 Gen 3, 120 Гц, IP68, Pixel, DNS)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-void border border-neonGold/25 focus:border-neonGold focus:outline-none text-sm text-white placeholder-cyberMuted transition-colors">
+                        <input id="device-search-input" type="text" placeholder="Поиск: модель, чип, камера, IP68..." class="w-full pl-10 pr-4 py-2.5 min-h-[44px] rounded-xl bg-void border border-neonGold/25 focus:border-neonGold focus:outline-none text-sm text-white placeholder-cyberMuted transition-colors">
                     </div>
                     <div class="md:col-span-4 flex items-center justify-between md:justify-end gap-3">
-                        <span id="devices-counter" class="font-mono text-xs text-neonCyan font-bold">Показано: 155 из 155</span>
-                        <button type="button" id="reset-devices-btn" class="px-3 py-2 rounded-lg bg-void border border-white/15 hover:border-neonMagenta text-cyberMuted hover:text-neonMagenta font-mono text-xs transition-colors">
+                        <span id="devices-counter" class="font-mono text-xs text-neonCyan font-bold">Показано: 260 из 260</span>
+                        <button type="button" id="reset-devices-btn" class="px-3.5 py-2 min-h-[38px] rounded-lg bg-void border border-white/15 hover:border-neonMagenta text-cyberMuted hover:text-neonMagenta font-mono text-xs transition-colors">
                             Сбросить ↺
                         </button>
                     </div>
                 </div>
 
                 <!-- Вкладки площадок с живыми счётчиками -->
-                <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-white/10" id="condition-filter-group">
-                    <span class="font-mono text-xs text-cyberMuted mr-1">Площадка:</span>
-                    <button type="button" data-condition="all" class="condition-tab-btn active px-3.5 py-2 rounded-lg bg-neonCyan text-void font-mono font-bold text-xs transition-all">
-                        Все площадки (<span id="cnt-all">265</span>)
-                    </button>
-                    <button type="button" data-condition="avito" class="condition-tab-btn px-3.5 py-2 rounded-lg bg-void border border-neonLime/30 text-neonLime hover:border-neonLime font-mono text-xs transition-all">
-                        Авито б/у (<span id="cnt-avito">140</span>)
-                    </button>
-                    <button type="button" data-condition="dns" class="condition-tab-btn px-3.5 py-2 rounded-lg bg-void border border-neonOrange/30 text-neonOrange hover:border-neonOrange font-mono text-xs transition-all">
-                        DNS (<span id="cnt-dns">25</span>)
-                    </button>
-                    <button type="button" data-condition="mvideo" class="condition-tab-btn px-3.5 py-2 rounded-lg bg-void border border-neonMagenta/30 text-neonMagenta hover:border-neonMagenta font-mono text-xs transition-all">
-                        М.Видео (<span id="cnt-mvideo">25</span>)
-                    </button>
-                    <button type="button" data-condition="ozon" class="condition-tab-btn px-3.5 py-2 rounded-lg bg-void border border-neonCyan/30 text-neonCyan hover:border-neonCyan font-mono text-xs transition-all">
-                        OZON (<span id="cnt-ozon">25</span>)
-                    </button>
-                    <button type="button" data-condition="taobao" class="condition-tab-btn px-3.5 py-2 rounded-lg bg-void border border-neonGold/30 text-neonGold hover:border-neonGold font-mono text-xs transition-all">
-                        Taobao (<span id="cnt-taobao">25</span>)
-                    </button>
-                    <button type="button" data-condition="goofish" class="condition-tab-btn px-3.5 py-2 rounded-lg bg-void border border-neonViolet/30 text-purple-300 hover:border-neonViolet font-mono text-xs transition-all">
-                        Goofish / Xianyu (<span id="cnt-goofish">25</span>)
-                    </button>
+                <div class="pt-3 border-t border-white/10 space-y-1.5">
+                    <span class="font-mono text-[11px] text-cyberMuted block">Площадка (листайте вбок на телефоне):</span>
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible" id="condition-filter-group">
+                        <button type="button" data-condition="all" class="condition-tab-btn active shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-neonCyan text-void font-mono font-bold text-xs transition-all">
+                            Все (<span id="cnt-all">265</span>)
+                        </button>
+                        <button type="button" data-condition="avito" class="condition-tab-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-void border border-neonLime/30 text-neonLime hover:border-neonLime font-mono text-xs transition-all">
+                            Авито б/у (<span id="cnt-avito">140</span>)
+                        </button>
+                        <button type="button" data-condition="dns" class="condition-tab-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-void border border-neonOrange/30 text-neonOrange hover:border-neonOrange font-mono text-xs transition-all">
+                            DNS (<span id="cnt-dns">25</span>)
+                        </button>
+                        <button type="button" data-condition="mvideo" class="condition-tab-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-void border border-neonMagenta/30 text-neonMagenta hover:border-neonMagenta font-mono text-xs transition-all">
+                            М.Видео (<span id="cnt-mvideo">25</span>)
+                        </button>
+                        <button type="button" data-condition="ozon" class="condition-tab-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-void border border-neonCyan/30 text-neonCyan hover:border-neonCyan font-mono text-xs transition-all">
+                            OZON (<span id="cnt-ozon">25</span>)
+                        </button>
+                        <button type="button" data-condition="taobao" class="condition-tab-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-void border border-neonGold/30 text-neonGold hover:border-neonGold font-mono text-xs transition-all">
+                            Taobao (<span id="cnt-taobao">25</span>)
+                        </button>
+                        <button type="button" data-condition="goofish" class="condition-tab-btn shrink-0 px-3.5 py-2.5 min-h-[40px] rounded-lg bg-void border border-neonViolet/30 text-purple-300 hover:border-neonViolet font-mono text-xs transition-all">
+                            Goofish (<span id="cnt-goofish">25</span>)
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Год выпуска -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
-                    <div class="flex flex-wrap items-center gap-2" id="year-filter-group">
-                        <span class="font-mono text-xs text-cyberMuted mr-1">Год выпуска:</span>
-                        <button type="button" data-year="all" class="year-tab-btn active px-3 py-1.5 rounded-lg bg-neonLime text-void font-mono font-bold text-xs transition-all">
-                            Все годы (2013–2026)
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-3 border-t border-white/10">
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible" id="year-filter-group">
+                        <span class="font-mono text-xs text-cyberMuted shrink-0">Год:</span>
+                        <button type="button" data-year="all" class="year-tab-btn active shrink-0 px-3 py-2 min-h-[38px] rounded-lg bg-neonLime text-void font-mono font-bold text-xs transition-all">
+                            Все (2013–2026)
                         </button>
-                        <button type="button" data-year="2013-2021" class="year-tab-btn px-3 py-1.5 rounded-lg bg-void border border-white/15 hover:border-neonLime text-slate-200 font-mono text-xs transition-all">
+                        <button type="button" data-year="2013-2021" class="year-tab-btn shrink-0 px-3 py-2 min-h-[38px] rounded-lg bg-void border border-white/15 hover:border-neonLime text-slate-200 font-mono text-xs transition-all">
                             2013–2021
                         </button>
-                        <button type="button" data-year="2022-2024" class="year-tab-btn px-3 py-1.5 rounded-lg bg-void border border-white/15 hover:border-neonLime text-slate-200 font-mono text-xs transition-all">
+                        <button type="button" data-year="2022-2024" class="year-tab-btn shrink-0 px-3 py-2 min-h-[38px] rounded-lg bg-void border border-white/15 hover:border-neonLime text-slate-200 font-mono text-xs transition-all">
                             2022–2024
                         </button>
-                        <button type="button" data-year="2025-2026" class="year-tab-btn px-3 py-1.5 rounded-lg bg-void border border-white/15 hover:border-neonLime text-slate-200 font-mono text-xs transition-all">
+                        <button type="button" data-year="2025-2026" class="year-tab-btn shrink-0 px-3 py-2 min-h-[38px] rounded-lg bg-void border border-white/15 hover:border-neonLime text-slate-200 font-mono text-xs transition-all">
                             2025–2026
                         </button>
                     </div>
-                    <span class="font-mono text-[11px] text-neonLime">НАЖМИТЕ «⚖️ VS» НА КАРТОЧКАХ ДЛЯ СРАВНЕНИЯ</span>
+                    <span class="font-mono text-[10px] sm:text-[11px] text-neonLime hidden md:inline">НАЖМИТЕ «⚖️ VS» ДЛЯ СРАВНЕНИЯ</span>
                 </div>
 
                 <!-- Выбор по приоритету / сценарию: Баланс, Игрофон, Камера, Автономка -->
-                <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-white/10" id="role-filter-group">
-                    <span class="font-mono text-xs text-cyberMuted mr-1">Приоритет выбора:</span>
-                    <button type="button" data-role="all" class="role-tab-btn active px-3.5 py-1.5 rounded-lg bg-neonCyan text-void font-mono font-bold text-xs transition-all">
-                        Все задачи
-                    </button>
-                    <button type="button" data-role="balance" class="role-tab-btn px-3.5 py-1.5 rounded-lg bg-void border border-neonCyan/35 text-neonCyan hover:border-neonCyan font-mono text-xs transition-all">
-                        ⚖️ Баланс
-                    </button>
-                    <button type="button" data-role="gaming" class="role-tab-btn px-3.5 py-1.5 rounded-lg bg-void border border-neonMagenta/35 text-neonMagenta hover:border-neonMagenta font-mono text-xs transition-all">
-                        🎮 Игрофон
-                    </button>
-                    <button type="button" data-role="camera" class="role-tab-btn px-3.5 py-1.5 rounded-lg bg-void border border-neonGold/35 text-neonGold hover:border-neonGold font-mono text-xs transition-all">
-                        📷 Камера
-                    </button>
-                    <button type="button" data-role="battery" class="role-tab-btn px-3.5 py-1.5 rounded-lg bg-void border border-neonLime/35 text-neonLime hover:border-neonLime font-mono text-xs transition-all">
-                        🔋 Автономка
-                    </button>
+                <div class="pt-3 border-t border-white/10 space-y-1.5">
+                    <span class="font-mono text-[11px] text-cyberMuted block">Приоритет выбора:</span>
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible" id="role-filter-group">
+                        <button type="button" data-role="all" class="role-tab-btn active shrink-0 px-3.5 py-2 min-h-[40px] rounded-lg bg-neonCyan text-void font-mono font-bold text-xs transition-all">
+                            Все задачи
+                        </button>
+                        <button type="button" data-role="balance" class="role-tab-btn shrink-0 px-3.5 py-2 min-h-[40px] rounded-lg bg-void border border-neonCyan/35 text-neonCyan hover:border-neonCyan font-mono text-xs transition-all">
+                            ⚖️ Баланс
+                        </button>
+                        <button type="button" data-role="gaming" class="role-tab-btn shrink-0 px-3.5 py-2 min-h-[40px] rounded-lg bg-void border border-neonMagenta/35 text-neonMagenta hover:border-neonMagenta font-mono text-xs transition-all">
+                            🎮 Игрофон
+                        </button>
+                        <button type="button" data-role="camera" class="role-tab-btn shrink-0 px-3.5 py-2 min-h-[40px] rounded-lg bg-void border border-neonGold/35 text-neonGold hover:border-neonGold font-mono text-xs transition-all">
+                            📷 Камера
+                        </button>
+                        <button type="button" data-role="battery" class="role-tab-btn shrink-0 px-3.5 py-2 min-h-[40px] rounded-lg bg-void border border-neonLime/35 text-neonLime hover:border-neonLime font-mono text-xs transition-all">
+                            🔋 Автономка
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Лимит бюджета -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-white/10">
-                    <label for="device-budget-slider" class="font-mono text-xs uppercase tracking-wider text-slate-200">
-                        ◈ ДИАПАЗОН ЦЕНЫ ДЛЯ ПОДБОРА (ВРУЧНУЮ ИЛИ ПОЛЗУНКОМ)
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-3 border-t border-white/10">
+                    <label for="device-budget-slider" class="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-slate-200">
+                        ◈ ДИАПАЗОН ЦЕНЫ (ВРУЧНУЮ ИЛИ ПОЛЗУНКОМ)
                     </label>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <div class="flex items-center gap-1.5 bg-void border border-white/15 focus-within:border-neonGold rounded-lg px-2.5 py-1.5">
-                            <span class="font-mono text-[11px] text-cyberMuted">От</span>
-                            <input id="device-min-price-input" type="number" min="0" max="500000" step="500" value="0" placeholder="0" class="w-20 bg-transparent font-mono text-xs text-white focus:outline-none">
-                            <span class="font-mono text-[11px] text-cyberMuted">₽</span>
+                    <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+                        <div class="flex items-center justify-between gap-1.5 bg-void border border-white/15 focus-within:border-neonGold rounded-xl px-3 py-2 min-h-[42px]">
+                            <span class="font-mono text-xs text-cyberMuted">От</span>
+                            <input id="device-min-price-input" type="number" inputmode="numeric" min="0" max="500000" step="500" value="0" placeholder="0" class="w-full sm:w-20 bg-transparent font-mono text-xs text-white text-right focus:outline-none">
+                            <span class="font-mono text-xs text-cyberMuted">₽</span>
                         </div>
-                        <span class="font-mono text-xs text-cyberMuted">—</span>
-                        <div class="flex items-center gap-1.5 bg-void border border-neonGold/40 focus-within:border-neonGold rounded-lg px-2.5 py-1.5">
-                            <span class="font-mono text-[11px] text-cyberMuted">До</span>
-                            <input id="device-max-price-input" type="number" min="1000" max="500000" step="500" value="150000" placeholder="150000" class="w-24 bg-transparent font-mono text-xs text-neonGold font-bold focus:outline-none">
-                            <span class="font-mono text-[11px] text-neonGold">₽</span>
+                        <div class="flex items-center justify-between gap-1.5 bg-void border border-neonGold/40 focus-within:border-neonGold rounded-xl px-3 py-2 min-h-[42px]">
+                            <span class="font-mono text-xs text-cyberMuted">До</span>
+                            <input id="device-max-price-input" type="number" inputmode="numeric" min="1000" max="500000" step="500" value="150000" placeholder="150000" class="w-full sm:w-24 bg-transparent font-mono text-xs text-neonGold font-bold text-right focus:outline-none">
+                            <span class="font-mono text-xs text-neonGold">₽</span>
                         </div>
                     </div>
                 </div>
                 <input id="device-budget-slider" type="range" min="3000" max="150000" step="1000" value="150000" class="radar-slider">
-                <div class="flex justify-between font-mono text-[11px] text-cyberMuted mt-1">
+                <div class="flex justify-between font-mono text-[10px] sm:text-[11px] text-cyberMuted mt-1">
                     <span>3 000 ₽</span>
                     <span>40 000 ₽</span>
                     <span>90 000 ₽</span>
-                    <span>150 000 ₽ (или выше вручную)</span>
+                    <span>150 000 ₽+</span>
                 </div>
             </div>
 
-            <div id="devices-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div id="devices-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
         </div>
     </section>
 
     <!-- ======================================================================
          6. ВИДЕОРОЛИКИ: ВСЕ ВИДЕО, СНГ БЛОГЕРЫ И АМЕРИКАНСКИЕ БЛОГЕРЫ
          ====================================================================== -->
-    <section id="videos" class="relative z-10 py-16 sm:py-24 px-4 sm:px-8 border-t border-neonCyan/20">
+    <section id="videos" class="relative z-10 py-14 sm:py-24 px-4 sm:px-8 border-t border-neonCyan/20">
         <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10">
                 <div>
                     <div class="font-mono text-xs text-neonCyan uppercase tracking-widest mb-2">
                         ◈ VIDEO STREAM // YOUTUBE, SHORTS &amp; TIKTOK
                     </div>
-                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-white leading-tight">
+                    <h2 class="font-display font-bold text-2xl sm:text-5xl text-white leading-tight">
                         Видеоролики: <span class="text-neonCyan neon-text-cyan">Все видео</span>, <span class="text-neonLime neon-text-lime">СНГ</span> и <span class="text-neonMagenta neon-text-magenta">Американские блогеры</span>
                     </h2>
                     <p class="text-cyberMuted text-sm sm:text-base mt-3 max-w-3xl leading-relaxed">
-                        Вкладка <strong>«Все видео»</strong> объединяет горизонтальные видео и короткие ролики Shorts / TikTok от авторов из СНГ и американских техноблогеров. Если встроенный плеер выдаёт «Ошибка 153», нажмите кнопку быстрой ссылки или откройте видео напрямую.
+                        Вкладка <strong>«Все видео»</strong> объединяет горизонтальные видео и короткие ролики Shorts / TikTok от авторов из СНГ и американских техноблогеров.
                     </p>
                 </div>
 
-                <div class="flex flex-wrap gap-2.5" id="video-region-tabs">
-                    <button type="button" data-region="all" class="video-region-btn active px-5 py-2.5 rounded-lg bg-neonCyan text-void font-mono font-bold text-xs transition-all">
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible" id="video-region-tabs">
+                    <button type="button" data-region="all" class="video-region-btn active shrink-0 px-4 sm:px-5 py-2.5 min-h-[42px] rounded-lg bg-neonCyan text-void font-mono font-bold text-xs transition-all">
                         🌐 Все видео
                     </button>
-                    <button type="button" data-region="cis" class="video-region-btn px-5 py-2.5 rounded-lg bg-cyberPanel border border-neonLime/40 text-neonLime hover:border-neonLime font-mono text-xs transition-all">
+                    <button type="button" data-region="cis" class="video-region-btn shrink-0 px-4 sm:px-5 py-2.5 min-h-[42px] rounded-lg bg-cyberPanel border border-neonLime/40 text-neonLime hover:border-neonLime font-mono text-xs transition-all">
                         🇷🇺 СНГ блогеры
                     </button>
-                    <button type="button" data-region="us" class="video-region-btn px-5 py-2.5 rounded-lg bg-cyberPanel border border-neonMagenta/40 text-neonMagenta hover:border-neonMagenta font-mono text-xs transition-all">
+                    <button type="button" data-region="us" class="video-region-btn shrink-0 px-4 sm:px-5 py-2.5 min-h-[42px] rounded-lg bg-cyberPanel border border-neonMagenta/40 text-neonMagenta hover:border-neonMagenta font-mono text-xs transition-all">
                         🇺🇸 Американские блогеры
                     </button>
                 </div>
             </div>
 
-            <div class="cyber-panel rounded-2xl p-4 sm:p-5 mb-8 flex flex-wrap items-center justify-between gap-4">
-                <div class="flex flex-wrap items-center gap-2" id="video-platform-group">
-                    <span class="font-mono text-xs text-cyberMuted mr-1">Формат / Платформа:</span>
-                    <button type="button" data-platform="all" class="video-platform-btn active px-3.5 py-2 rounded-lg bg-neonCyan text-void font-mono font-bold text-xs transition-all">
+            <div class="cyber-panel rounded-2xl p-4 sm:p-5 mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible" id="video-platform-group">
+                    <span class="font-mono text-xs text-cyberMuted shrink-0">Формат:</span>
+                    <button type="button" data-platform="all" class="video-platform-btn active shrink-0 px-3.5 py-2 min-h-[38px] rounded-lg bg-neonCyan text-void font-mono font-bold text-xs transition-all">
                         Все ролики
                     </button>
-                    <button type="button" data-platform="youtube" class="video-platform-btn px-3.5 py-2 rounded-lg bg-void border border-white/15 hover:border-neonCyan text-slate-200 font-mono text-xs transition-all">
-                        Горизонтальные (YouTube)
+                    <button type="button" data-platform="youtube" class="video-platform-btn shrink-0 px-3.5 py-2 min-h-[38px] rounded-lg bg-void border border-white/15 hover:border-neonCyan text-slate-200 font-mono text-xs transition-all">
+                        YouTube
                     </button>
-                    <button type="button" data-platform="tiktok" class="video-platform-btn px-3.5 py-2 rounded-lg bg-void border border-white/15 hover:border-neonMagenta text-slate-200 font-mono text-xs transition-all">
+                    <button type="button" data-platform="tiktok" class="video-platform-btn shrink-0 px-3.5 py-2 min-h-[38px] rounded-lg bg-void border border-white/15 hover:border-neonMagenta text-slate-200 font-mono text-xs transition-all">
                         Shorts / TikTok
                     </button>
                 </div>
 
                 <div class="font-mono text-xs text-cyberMuted">
-                    Активная вкладка: <span id="video-active-tab-label" class="text-neonCyan font-bold">Все видео</span> • <span id="videos-counter" class="text-neonCyan font-bold">0</span>
+                    Вкладка: <span id="video-active-tab-label" class="text-neonCyan font-bold">Все видео</span> • <span id="videos-counter" class="text-neonCyan font-bold">0</span>
                 </div>
             </div>
 
-            <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
         </div>
     </section>
 
     <!-- ======================================================================
          7. ВЫБОР РЕДАКЦИИ
          ====================================================================== -->
-    <section id="editorial" class="relative z-10 py-16 sm:py-24 px-4 sm:px-8 border-t border-neonMagenta/15">
+    <section id="editorial" class="relative z-10 py-14 sm:py-24 px-4 sm:px-8 border-t border-neonMagenta/15">
         <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10">
                 <div>
                     <div class="font-mono text-xs text-neonMagenta uppercase tracking-widest mb-2">
                         ◈ ВЫБОР РЕДАКЦИИ // РЕЙТИНГ НЕДЕЛИ
                     </div>
-                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-white">
                         Главные тексты по версии <span class="text-neonMagenta neon-text-magenta">PHOTUKE.TECH</span>
                     </h2>
                 </div>
 
-                <div class="flex flex-wrap gap-2" id="editorial-tabs">
-                    <button type="button" data-tab="editors" class="ed-tab-btn active px-4 py-2.5 rounded-lg bg-neonCyan text-void font-mono font-bold text-xs transition-all">
-                        Топ-3 по мнению редакции
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible" id="editorial-tabs">
+                    <button type="button" data-tab="editors" class="ed-tab-btn active shrink-0 px-4 py-2.5 min-h-[40px] rounded-lg bg-neonCyan text-void font-mono font-bold text-xs transition-all">
+                        Топ-3 редакции
                     </button>
-                    <button type="button" data-tab="discussed" class="ed-tab-btn px-4 py-2.5 rounded-lg bg-cyberPanel border border-white/15 text-slate-300 hover:border-neonMagenta hover:text-neonMagenta font-mono text-xs transition-all">
-                        Самые обсуждаемые в Telegram
+                    <button type="button" data-tab="discussed" class="ed-tab-btn shrink-0 px-4 py-2.5 min-h-[40px] rounded-lg bg-cyberPanel border border-white/15 text-slate-300 hover:border-neonMagenta hover:text-neonMagenta font-mono text-xs transition-all">
+                        Обсуждаемые в Telegram
                     </button>
-                    <button type="button" data-tab="weekend" class="ed-tab-btn px-4 py-2.5 rounded-lg bg-cyberPanel border border-white/15 text-slate-300 hover:border-neonLime hover:text-neonLime font-mono text-xs transition-all">
-                        Лучшие лонгриды на выходные
+                    <button type="button" data-tab="weekend" class="ed-tab-btn shrink-0 px-4 py-2.5 min-h-[40px] rounded-lg bg-cyberPanel border border-white/15 text-slate-300 hover:border-neonLime hover:text-neonLime font-mono text-xs transition-all">
+                        Лонгриды на выходные
                     </button>
                 </div>
             </div>
 
-            <div id="editorial-ranking-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+            <div id="editorial-ranking-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6"></div>
         </div>
     </section>
 
     <!-- ======================================================================
          8. ПРИНЦИПЫ РАБОТЫ И TELEGRAM @PHOTUKE_TECH
          ====================================================================== -->
-    <section id="how-it-works" class="relative z-10 py-16 sm:py-24 px-4 sm:px-8 border-t border-neonLime/15">
-        <div class="max-w-7xl mx-auto space-y-12">
-            <div class="max-w-3xl">
-                <div class="font-mono text-xs text-neonLime uppercase tracking-widest mb-2">
+    <section id="how-it-works" class="relative z-10 py-14 sm:py-24 px-4 sm:px-8 border-t border-neonLime/15">
                     ◈ PROTOCOL // ПРИНЦИПЫ ОТБОРА
                 </div>
                 <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">
@@ -957,36 +976,36 @@
         </div>
     </section>
 
-    <!-- Мобильная нижняя панель -->
-    <nav id="mobile-bottom-dock" aria-label="Быстрая навигация на смартфоне" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-3 pb-3 pt-2 bg-void/90 backdrop-blur-xl border-t border-neonCyan/25">
-        <div class="max-w-md mx-auto grid grid-cols-5 gap-1.5 bg-cyberPanel/95 border border-neonCyan/25 rounded-2xl p-1.5">
-            <a href="#radar" class="mobile-dock-link flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-mono text-slate-200 hover:bg-neonCyan/15 hover:text-neonCyan transition-all">
+    <!-- Мобильная нижняя панель с поддержкой safe-area -->
+    <nav id="mobile-bottom-dock" aria-label="Быстрая навигация на смартфоне" style="padding-bottom: max(0.65rem, env(safe-area-inset-bottom));" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-3 pt-2 bg-void/92 backdrop-blur-xl border-t border-neonCyan/25">
+        <div class="max-w-md mx-auto grid grid-cols-5 gap-1 bg-cyberPanel/95 border border-neonCyan/25 rounded-2xl p-1">
+            <a href="#radar" class="mobile-dock-link flex flex-col items-center justify-center py-2 min-h-[48px] rounded-xl text-[10px] font-mono text-slate-200 active:bg-neonCyan/20 hover:text-neonCyan transition-all">
                 <span class="text-sm leading-none mb-1 text-neonCyan">◈</span>
                 <span>Радар</span>
             </a>
-            <a href="#feed" class="mobile-dock-link flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-mono text-slate-200 hover:bg-neonCyan/15 hover:text-neonCyan transition-all">
+            <a href="#feed" class="mobile-dock-link flex flex-col items-center justify-center py-2 min-h-[48px] rounded-xl text-[10px] font-mono text-slate-200 active:bg-neonMagenta/20 hover:text-neonCyan transition-all">
                 <span class="text-sm leading-none mb-1 text-neonMagenta">⚡</span>
                 <span>Лента</span>
             </a>
-            <a href="#devices" class="mobile-dock-link flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-mono text-slate-200 hover:bg-neonGold/15 hover:text-neonGold transition-all">
+            <a href="#devices" class="mobile-dock-link flex flex-col items-center justify-center py-2 min-h-[48px] rounded-xl text-[10px] font-mono text-slate-200 active:bg-neonGold/20 hover:text-neonGold transition-all">
                 <span class="text-sm leading-none mb-1 text-neonGold">📱</span>
                 <span>Гаджеты</span>
             </a>
-            <a href="#videos" class="mobile-dock-link flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-mono text-slate-200 hover:bg-neonLime/15 hover:text-neonLime transition-all">
+            <a href="#videos" class="mobile-dock-link flex flex-col items-center justify-center py-2 min-h-[48px] rounded-xl text-[10px] font-mono text-slate-200 active:bg-neonLime/20 hover:text-neonLime transition-all">
                 <span class="text-sm leading-none mb-1 text-neonLime">▶</span>
                 <span>Видео</span>
             </a>
-            <button type="button" id="dock-bookmarks-btn" class="flex flex-col items-center justify-center py-2 rounded-xl text-[10px] font-mono text-slate-200 hover:bg-neonMagenta/15 hover:text-neonMagenta transition-all">
+            <button type="button" id="dock-bookmarks-btn" class="flex flex-col items-center justify-center py-2 min-h-[48px] rounded-xl text-[10px] font-mono text-slate-200 active:bg-neonMagenta/20 hover:text-neonMagenta transition-all">
                 <span class="text-sm leading-none mb-1 text-neonMagenta">★</span>
                 <span>База</span>
             </button>
         </div>
     </nav>
 
-    <!-- Модальное окно чтения статьи -->
-    <div id="reader-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-cyberPanel border border-neonCyan/45 cyber-clip-card max-w-2xl w-full p-6 sm:p-8 relative my-8">
-            <button type="button" id="close-reader-btn" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-void border border-white/15 hover:border-neonMagenta flex items-center justify-center text-slate-300 hover:text-neonMagenta transition-colors font-mono" aria-label="Закрыть статью">
+    <!-- Модальное окно чтения статьи (на мобильных — удобный bottom-sheet) -->
+    <div id="reader-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+        <div class="bg-cyberPanel border-t sm:border border-neonCyan/45 rounded-t-3xl sm:rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-8 relative sm:my-8">
+            <button type="button" id="close-reader-btn" class="sticky top-0 float-right z-10 w-10 h-10 rounded-xl bg-void border border-white/15 hover:border-neonMagenta flex items-center justify-center text-slate-300 hover:text-neonMagenta transition-colors font-mono" aria-label="Закрыть статью">
                 ✕
             </button>
             <div id="reader-modal-content"></div>
@@ -994,9 +1013,9 @@
     </div>
 
     <!-- Модальное окно разбора смартфона -->
-    <div id="device-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-cyberPanel border border-neonGold/45 cyber-clip-card max-w-2xl w-full p-6 sm:p-8 relative my-8">
-            <button type="button" id="close-device-btn" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-void border border-white/15 hover:border-neonMagenta flex items-center justify-center text-slate-300 hover:text-neonMagenta transition-colors font-mono" aria-label="Закрыть карточку устройства">
+    <div id="device-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+        <div class="bg-cyberPanel border-t sm:border border-neonGold/45 rounded-t-3xl sm:rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-8 relative sm:my-8">
+            <button type="button" id="close-device-btn" class="sticky top-0 float-right z-10 w-10 h-10 rounded-xl bg-void border border-white/15 hover:border-neonMagenta flex items-center justify-center text-slate-300 hover:text-neonMagenta transition-colors font-mono" aria-label="Закрыть карточку устройства">
                 ✕
             </button>
             <div id="device-modal-content"></div>
@@ -1004,14 +1023,14 @@
     </div>
 
     <!-- Модальное окно VS-сравнения смартфонов -->
-    <div id="compare-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-cyberPanel border border-neonCyan/50 cyber-clip-card max-w-5xl w-full p-6 sm:p-8 relative my-8">
+    <div id="compare-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+        <div class="bg-cyberPanel border-t sm:border border-neonCyan/50 rounded-t-3xl sm:rounded-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-8 relative sm:my-8">
             <div class="flex items-center justify-between pb-4 border-b border-white/10">
                 <div>
                     <span class="font-mono text-xs text-neonCyan uppercase">◈ HEAD-TO-HEAD MATRIX</span>
-                    <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Сравнение смартфонов лицом к лицу</h3>
+                    <h3 class="font-display font-bold text-lg sm:text-2xl text-white">Сравнение смартфонов</h3>
                 </div>
-                <button type="button" id="close-compare-modal-btn" class="w-9 h-9 rounded-lg bg-void border border-white/15 hover:border-neonMagenta flex items-center justify-center text-slate-300 hover:text-neonMagenta transition-colors font-mono" aria-label="Закрыть сравнение">
+                <button type="button" id="close-compare-modal-btn" class="w-10 h-10 rounded-xl bg-void border border-white/15 hover:border-neonMagenta flex items-center justify-center text-slate-300 hover:text-neonMagenta transition-colors font-mono" aria-label="Закрыть сравнение">
                     ✕
                 </button>
             </div>
@@ -1020,9 +1039,9 @@
     </div>
 
     <!-- Модальное окно просмотра видеоролика -->
-    <div id="video-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-cyberPanel border border-neonCyan/45 cyber-clip-card max-w-2xl w-full p-6 sm:p-8 relative my-8">
-            <button type="button" id="close-video-btn" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-void border border-white/15 hover:border-neonMagenta flex items-center justify-center text-slate-300 hover:text-neonMagenta transition-colors font-mono" aria-label="Закрыть видео">
+    <div id="video-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+        <div class="bg-cyberPanel border-t sm:border border-neonCyan/45 rounded-t-3xl sm:rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-8 relative sm:my-8">
+            <button type="button" id="close-video-btn" class="sticky top-0 float-right z-10 w-10 h-10 rounded-xl bg-void border border-white/15 hover:border-neonMagenta flex items-center justify-center text-slate-300 hover:text-neonMagenta transition-colors font-mono" aria-label="Закрыть видео">
                 ✕
             </button>
             <div id="video-modal-content"></div>
@@ -1030,24 +1049,24 @@
     </div>
 
     <!-- Модальное окно закладок -->
-    <div id="bookmarks-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-        <div class="bg-cyberPanel border border-neonMagenta/40 cyber-clip-card max-w-xl w-full p-6 sm:p-8 relative">
+    <div id="bookmarks-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-cyberPanel border-t sm:border border-neonMagenta/40 rounded-t-3xl sm:rounded-2xl max-w-xl w-full p-5 sm:p-8 relative">
             <div class="flex items-center justify-between pb-4 border-b border-white/10">
                 <div class="font-display font-bold text-lg text-white">
                     <span class="text-neonMagenta">★</span> Сохранённые статьи
                 </div>
-                <button type="button" id="close-bookmarks-btn" class="w-9 h-9 rounded-lg bg-void border border-white/15 hover:border-neonCyan flex items-center justify-center text-slate-300 font-mono">
+                <button type="button" id="close-bookmarks-btn" class="w-10 h-10 rounded-xl bg-void border border-white/15 hover:border-neonCyan flex items-center justify-center text-slate-300 font-mono">
                     ✕
                 </button>
             </div>
-            <div id="bookmarks-list" class="py-5 space-y-3 max-h-[60vh] overflow-y-auto"></div>
+            <div id="bookmarks-list" class="py-5 space-y-3 max-h-[65vh] overflow-y-auto"></div>
         </div>
     </div>
 
     <!-- Модальное окно «Предложить пост» -->
-    <div id="suggest-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-        <div class="bg-cyberPanel border border-neonCyan/40 cyber-clip-card max-w-lg w-full p-6 sm:p-8 relative">
-            <button type="button" id="close-suggest-btn" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-void border border-white/15 hover:border-neonMagenta flex items-center justify-center text-slate-300 font-mono">
+    <div id="suggest-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-cyberPanel border-t sm:border border-neonCyan/40 rounded-t-3xl sm:rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-8 relative">
+            <button type="button" id="close-suggest-btn" class="w-10 h-10 rounded-xl bg-void border border-white/15 hover:border-neonMagenta flex items-center justify-center text-slate-300 font-mono float-right">
                 ✕
             </button>
             <span class="font-mono text-xs text-neonCyan uppercase">◈ CONTRIBUTE // ВНЕСТИ ВКЛАД</span>
@@ -1073,7 +1092,7 @@
                     <label class="block font-mono text-[11px] text-slate-300 mb-1.5">ПОЧЕМУ ЭТО СТОИТ ПРОЧИТАТЬ (КРАТКО)</label>
                     <textarea rows="3" placeholder="Например: отличный разбор тестов автономности без маркетинговой шелухи..." class="w-full px-4 py-3 rounded-xl bg-void border border-white/15 focus:border-neonCyan focus:outline-none text-sm text-white"></textarea>
                 </div>
-                <button type="submit" class="w-full py-3.5 cyber-clip-sm bg-neonCyan hover:bg-neonLime text-void font-display font-bold text-xs sm:text-sm transition-all">
+                <button type="submit" class="w-full py-3.5 min-h-[48px] cyber-clip-sm bg-neonCyan hover:bg-neonLime text-void font-display font-bold text-xs sm:text-sm transition-all">
                     Отправить в редакцию →
                 </button>
             </form>
@@ -1957,6 +1976,9 @@
                                 </div>
                                 <h4 class="font-display font-bold text-base text-white leading-snug">${dev.name}</h4>
                                 <div class="mt-2 font-mono text-base font-bold text-neonCyan">${dev.priceRange}</div>
+                                <div class="mt-3 flex justify-center p-2 rounded-xl bg-cyberPanel/70 border border-white/10">
+                                    ${renderSmartphoneVisual(dev, "compact")}
+                                </div>
                             </div>
 
                             <div class="space-y-2.5 text-xs border-t border-white/10 pt-3 font-mono">
@@ -1986,7 +2008,7 @@
                                 </div>
                             </div>
 
-                            <button type="button" onclick="toggleCompareDevice(${dev.id}, event); if(compareIds.length < 2){ closeCompareModal(); } else { openCompareModal(); }" class="w-full py-2 rounded-lg bg-cyberPanel border border-neonMagenta/30 hover:border-neonMagenta text-neonMagenta font-mono text-xs transition-colors">
+                            <button type="button" onclick="toggleCompareDevice(${dev.id}, event); if(compareIds.length < 2){ closeCompareModal(); } else { openCompareModal(); }" class="w-full py-2.5 min-h-[42px] rounded-lg bg-cyberPanel border border-neonMagenta/30 hover:border-neonMagenta text-neonMagenta font-mono text-xs transition-colors">
                                 Убрать из сравнения
                             </button>
                         </div>
@@ -1995,6 +2017,7 @@
             `;
             modal.classList.remove("hidden");
             modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
         }
 
         function closeCompareModal() {
@@ -2002,6 +2025,112 @@
             if (!modal) return;
             modal.classList.add("hidden");
             modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        function closeCompareModal() {
+            const modal = document.getElementById("compare-modal");
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        /* --- ГЕНЕРАТОР ВИЗУАЛЬНЫХ ПРЕВЬЮ (ФОТО-РЕНДЕРОВ) СМАРТФОНОВ --- */
+        function renderSmartphoneVisual(dev, size = "card") {
+            const brandPalettes = {
+                apple: { body: "#262B34", accent: "#75C6D6", glow: "#A293C7", label: "IPHONE" },
+                samsung: { body: "#1E2530", accent: "#75C6D6", glow: "#D8BA70", label: "GALAXY" },
+                xiaomi: { body: "#24222B", accent: "#E09F67", glow: "#D492AC", label: "XIAOMI" },
+                oneplus: { body: "#1F2626", accent: "#A2C77E", glow: "#75C6D6", label: "ONEPLUS" },
+                huawei: { body: "#292128", accent: "#D492AC", glow: "#D8BA70", label: "HUAWEI" },
+                honor: { body: "#1E2631", accent: "#75C6D6", glow: "#A293C7", label: "HONOR" },
+                google: { body: "#222726", accent: "#A2C77E", glow: "#D8BA70", label: "PIXEL" },
+                vivo: { body: "#1E2430", accent: "#75C6D6", glow: "#D492AC", label: "VIVO" },
+                oppo: { body: "#1E2724", accent: "#A2C77E", glow: "#75C6D6", label: "OPPO" },
+                realme: { body: "#28251E", accent: "#D8BA70", glow: "#E09F67", label: "REALME" },
+                meizu: { body: "#23212D", accent: "#A293C7", glow: "#75C6D6", label: "MEIZU" },
+                nothing: { body: "#23252A", accent: "#E0E5ED", glow: "#D492AC", label: "TECH" }
+            };
+
+            const pal = brandPalettes[dev.brand] || brandPalettes.nothing;
+            const lowerName = dev.name.toLowerCase();
+            const isFold = /flip|fold|magic v/.test(lowerName);
+            const isPixel = dev.brand === "google";
+            const isRoundCam = /ultra|x100|x200|x70|x90|find x6|find x7|find x8|magic7|mate 40|mate 50|mate 60|mate 70|13 pro|13 ultra|14 ultra|15 ultra|mi 10 ultra|mi 11 ultra|12s ultra/.test(lowerName);
+            const isAppleSquare = dev.brand === "apple" && dev.year >= 2019 && !/se|16e|air/.test(lowerName);
+            const uid = `ph-${dev.id}-${size}`;
+
+            let cameraModuleSvg = "";
+            if (isPixel) {
+                cameraModuleSvg = `
+                    <rect x="14" y="22" width="44" height="12" rx="6" fill="#121417" stroke="${pal.accent}" stroke-width="1"/>
+                    <circle cx="24" cy="28" r="3.5" fill="#0B0D10" stroke="${pal.glow}" stroke-width="1"/>
+                    <circle cx="35" cy="28" r="3.5" fill="#0B0D10" stroke="${pal.accent}" stroke-width="1"/>
+                    <circle cx="48" cy="28" r="2.2" fill="${pal.accent}" opacity="0.85"/>
+                `;
+            } else if (isRoundCam) {
+                cameraModuleSvg = `
+                    <circle cx="36" cy="34" r="15" fill="#111318" stroke="${pal.accent}" stroke-width="1.2"/>
+                    <circle cx="36" cy="34" r="11" fill="none" stroke="${pal.glow}" stroke-width="0.6" stroke-dasharray="2 2"/>
+                    <circle cx="31" cy="30" r="3.3" fill="#090B0E" stroke="${pal.accent}" stroke-width="1"/>
+                    <circle cx="41" cy="30" r="3.3" fill="#090B0E" stroke="${pal.glow}" stroke-width="1"/>
+                    <circle cx="31" cy="39" r="3.1" fill="#090B0E" stroke="#9FA7B4" stroke-width="0.9"/>
+                    <rect x="38.5" y="36.5" width="5.5" height="5" rx="1.2" fill="#090B0E" stroke="${pal.accent}" stroke-width="0.9"/>
+                `;
+            } else if (isAppleSquare) {
+                cameraModuleSvg = `
+                    <rect x="17" y="16" width="22" height="22" rx="6" fill="#13161C" stroke="${pal.accent}" stroke-width="1"/>
+                    <circle cx="23.5" cy="22.5" r="3.6" fill="#090B0E" stroke="${pal.accent}" stroke-width="1"/>
+                    <circle cx="23.5" cy="31.5" r="3.6" fill="#090B0E" stroke="${pal.glow}" stroke-width="1"/>
+                    <circle cx="32.5" cy="27" r="3.6" fill="#090B0E" stroke="#9FA7B4" stroke-width="1"/>
+                `;
+            } else {
+                cameraModuleSvg = `
+                    <rect x="18" y="16" width="13" height="28" rx="6.5" fill="#121417" stroke="${pal.accent}" stroke-width="1"/>
+                    <circle cx="24.5" cy="22.5" r="3.2" fill="#090B0E" stroke="${pal.accent}" stroke-width="1"/>
+                    <circle cx="24.5" cy="31" r="3.2" fill="#090B0E" stroke="${pal.glow}" stroke-width="1"/>
+                    <circle cx="24.5" cy="38.5" r="2.2" fill="#090B0E" stroke="#9FA7B4" stroke-width="0.9"/>
+                `;
+            }
+
+            const widthClass = size === "modal" ? "w-44 h-36" : size === "compact" ? "w-32 h-28" : "w-28 h-28";
+
+            return `
+                <div class="${widthClass} shrink-0 rounded-xl bg-gradient-to-br from-[#191D24] to-[#111318] border border-white/10 flex flex-col items-center justify-center p-2 relative overflow-hidden group-hover:border-neonCyan/40 transition-colors">
+                    <svg viewBox="0 0 112 104" class="w-full h-full" role="img" aria-label="${dev.name}">
+                        <defs>
+                            <linearGradient id="scr-${uid}" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="${pal.accent}" stop-opacity="0.34"/>
+                                <stop offset="55%" stop-color="#171A1F" stop-opacity="0.95"/>
+                                <stop offset="100%" stop-color="${pal.glow}" stop-opacity="0.30"/>
+                            </linearGradient>
+                            <linearGradient id="bdy-${uid}" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="${pal.body}"/>
+                                <stop offset="100%" stop-color="#14171D"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Задняя панель смартфона (вид сзади с камерами) -->
+                        <rect x="13" y="10" width="46" height="84" rx="10" fill="url(#bdy-${uid})" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+                        ${cameraModuleSvg}
+                        <text x="36" y="79" text-anchor="middle" fill="rgba(255,255,255,0.42)" font-family="JetBrains Mono, monospace" font-size="5.5" font-weight="700" letter-spacing="0.8">${pal.label}</text>
+
+                        <!-- Передняя панель смартфона (дисплей) -->
+                        <rect x="52" y="7" width="${isFold ? 50 : 47}" height="89" rx="10" fill="#0F1115" stroke="${pal.accent}" stroke-width="1.3"/>
+                        <rect x="55" y="10" width="${isFold ? 44 : 41}" height="83" rx="7.5" fill="url(#scr-${uid})"/>
+                        ${isFold ? `<line x1="77" y1="10" x2="77" y2="93" stroke="rgba(255,255,255,0.22)" stroke-width="0.9" stroke-dasharray="2 2"/>` : ""}
+                        <!-- Вырез фронтальной камеры / Dynamic Island -->
+                        ${dev.brand === "apple" && dev.year >= 2022 && !/se|16e/.test(lowerName)
+                            ? `<rect x="69" y="13.5" width="13" height="3.2" rx="1.6" fill="#090B0E"/>`
+                            : `<circle cx="75.5" cy="14.5" r="1.6" fill="#090B0E"/>`
+                        }
+                        <!-- Декор интерфейса экрана -->
+                        <rect x="60" y="25" width="24" height="3.5" rx="1.7" fill="rgba(255,255,255,0.75)"/>
+                        <rect x="60" y="31" width="16" height="2.5" rx="1.2" fill="${pal.accent}" opacity="0.85"/>
+                        <rect x="60" y="68" width="31" height="16" rx="4" fill="rgba(18,20,23,0.72)" stroke="rgba(255,255,255,0.14)" stroke-width="0.7"/>
+                        <text x="75.5" y="78" text-anchor="middle" fill="#E0E5ED" font-family="JetBrains Mono, monospace" font-size="6.2" font-weight="700">${dev.year}</text>
+                    </svg>
+                </div>
+            `;
         }
 
         /* --- КАЛЬКУЛЯТОР TAOBAO / GOOFISH --- */
@@ -2180,8 +2309,8 @@
                         <div class="pt-3 flex items-center justify-between">
                             <div class="flex flex-wrap gap-1.5">${article.tags.slice(0, 2).map(t => `<span class="font-mono text-[10px] text-cyberMuted">#${t}</span>`).join("")}</div>
                             <div class="flex items-center gap-2">
-                                <button type="button" onclick="toggleBookmark(${article.id}, event)" class="px-2.5 py-1.5 rounded-lg bg-void border border-white/10 hover:border-neonMagenta text-xs transition-colors ${isSaved ? 'text-neonMagenta border-neonMagenta/50' : 'text-cyberMuted'}">${isSaved ? '★ В закладках' : '☆ Сохранить'}</button>
-                                <span class="px-3 py-1.5 rounded-lg bg-neonCyan/10 border border-neonCyan/30 group-hover:bg-neonCyan group-hover:text-void font-mono text-xs font-semibold text-neonCyan transition-all">Читать →</span>
+                                <button type="button" onclick="toggleBookmark(${article.id}, event)" class="px-3 py-2 min-h-[38px] rounded-lg bg-void border border-white/10 hover:border-neonMagenta text-xs transition-colors ${isSaved ? 'text-neonMagenta border-neonMagenta/50' : 'text-cyberMuted'}">${isSaved ? '★ В закладках' : '☆ Сохранить'}</button>
+                                <span class="px-3.5 py-2 min-h-[38px] inline-flex items-center rounded-lg bg-neonCyan/10 border border-neonCyan/30 group-hover:bg-neonCyan group-hover:text-void font-mono text-xs font-semibold text-neonCyan transition-all">Читать →</span>
                             </div>
                         </div>
                     </div>
@@ -2303,33 +2432,36 @@
                         <h3 class="font-display font-bold text-base sm:text-lg text-white group-hover:text-neonGold transition-colors leading-snug">${dev.name}</h3>
                         <div class="mt-2 font-mono text-sm font-bold text-white">${dev.priceRange}</div>
 
-                        <!-- Структурированные характеристики -->
-                        <div class="mt-3 p-3 rounded-xl bg-void/85 border border-white/10 space-y-1.5 font-mono text-[11px]">
-                            <div class="flex items-start justify-between gap-2">
-                                <span class="text-cyberMuted shrink-0">Экран:</span>
-                                <span class="text-slate-200 text-right">${dev.display}</span>
-                            </div>
-                            <div class="flex items-start justify-between gap-2">
-                                <span class="text-cyberMuted shrink-0">Чип:</span>
-                                <span class="text-neonCyan text-right">${dev.cpu}</span>
-                            </div>
-                            <div class="flex items-start justify-between gap-2">
-                                <span class="text-cyberMuted shrink-0">Камера:</span>
-                                <span class="text-neonMagenta text-right">${dev.camera}</span>
-                            </div>
-                            <div class="flex items-start justify-between gap-2">
-                                <span class="text-cyberMuted shrink-0">АКБ:</span>
-                                <span class="text-neonLime text-right">${dev.battery}</span>
+                        <!-- Фото-рендер смартфона + структурированные характеристики -->
+                        <div class="mt-3 p-3 rounded-xl bg-void/85 border border-white/10 flex flex-col sm:flex-row items-center sm:items-stretch gap-3">
+                            ${renderSmartphoneVisual(dev, "card")}
+                            <div class="flex-1 w-full space-y-1.5 font-mono text-[11px] flex flex-col justify-center">
+                                <div class="flex items-start justify-between gap-2">
+                                    <span class="text-cyberMuted shrink-0">Экран:</span>
+                                    <span class="text-slate-200 text-right">${dev.display}</span>
+                                </div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <span class="text-cyberMuted shrink-0">Чип:</span>
+                                    <span class="text-neonCyan text-right">${dev.cpu}</span>
+                                </div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <span class="text-cyberMuted shrink-0">Камера:</span>
+                                    <span class="text-neonMagenta text-right">${dev.camera}</span>
+                                </div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <span class="text-cyberMuted shrink-0">АКБ:</span>
+                                    <span class="text-neonLime text-right">${dev.battery}</span>
+                                </div>
                             </div>
                         </div>
 
                         <p class="text-xs text-cyberMuted mt-3 leading-relaxed">${dev.verdict}</p>
                     </div>
                     <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-2 font-mono text-xs">
-                        <button type="button" onclick="toggleCompareDevice(${dev.id}, event)" class="px-2.5 py-1.5 rounded-lg border transition-all ${inCompare ? 'bg-neonCyan text-void border-neonCyan font-bold' : 'bg-void border-white/15 hover:border-neonCyan text-slate-200'}">
+                        <button type="button" onclick="toggleCompareDevice(${dev.id}, event)" class="px-3.5 py-2 min-h-[38px] rounded-lg border transition-all ${inCompare ? 'bg-neonCyan text-void border-neonCyan font-bold' : 'bg-void border-white/15 hover:border-neonCyan text-slate-200'}">
                             ${inCompare ? '✓ В сравнении' : '⚖️ VS'}
                         </button>
-                        <span class="text-neonGold group-hover:translate-x-0.5 transition-transform font-semibold">Подробнее →</span>
+                        <span class="text-neonGold group-hover:translate-x-0.5 transition-transform font-semibold py-2">Подробнее →</span>
                     </div>
                 </article>`;
             }).join("");
@@ -2350,26 +2482,105 @@
                 <h2 class="font-display font-bold text-xl sm:text-2xl text-white leading-snug">${dev.name}</h2>
                 <div class="mt-2 font-mono text-lg font-bold text-neonGold">Ориентир цены: ${dev.priceRange}</div>
 
-                <div class="mt-4 p-4 rounded-xl bg-void border border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
-                    <div>
-                        <span class="text-[10px] text-cyberMuted block">ЭКРАН</span>
-                        <span class="text-white">${dev.display}</span>
+                <div class="mt-4 p-4 rounded-xl bg-void border border-white/10 flex flex-col sm:flex-row items-center gap-4">
+                    ${renderSmartphoneVisual(dev, "modal")}
+                    <div class="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+                        <div>
+                            <span class="text-[10px] text-cyberMuted block">ЭКРАН</span>
+                            <span class="text-white">${dev.display}</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-cyberMuted block">ПРОЦЕССОР</span>
+                            <span class="text-neonCyan">${dev.cpu}</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-cyberMuted block">КАМЕРЫ</span>
+                            <span class="text-neonMagenta">${dev.camera}</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-cyberMuted block">БАТАРЕЯ И ЗАРЯДКА</span>
+                            <span class="text-neonLime">${dev.battery}</span>
+                        </div>
+                        <div class="sm:col-span-2 pt-2 border-t border-white/10">
+                            <span class="text-[10px] text-cyberMuted block">ОСОБЕННОСТИ</span>
+                            <span class="text-slate-200">${dev.extra}</span>
+                        </div>
                     </div>
-                    <div>
-                        <span class="text-[10px] text-cyberMuted block">ПРОЦЕССОР</span>
-                        <span class="text-neonCyan">${dev.cpu}</span>
+                </div>
+
+                <p class="mt-4 text-sm text-slate-200 leading-relaxed">${dev.verdict}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                    <div class="p-4 rounded-xl bg-void border border-neonLime/25">
+                        <div class="font-mono text-[11px] text-neonLime uppercase mb-2">// Ключевые плюсы</div>
+                        <ul class="space-y-1.5 text-xs text-slate-300">${dev.pros.map(p => `<li>• ${p}</li>`).join("")}</ul>
                     </div>
-                    <div>
-                        <span class="text-[10px] text-cyberMuted block">КАМЕРЫ</span>
-                        <span class="text-neonMagenta">${dev.camera}</span>
+                    <div class="p-4 rounded-xl bg-void border border-neonMagenta/25">
+                        <div class="font-mono text-[11px] text-neonMagenta uppercase mb-2">// На что обратить внимание</div>
+                        <ul class="space-y-1.5 text-xs text-slate-300">${dev.cons.map(c => `<li>• ${c}</li>`).join("")}</ul>
                     </div>
-                    <div>
-                        <span class="text-[10px] text-cyberMuted block">БАТАРЕЯ И ЗАРЯДКА</span>
-                        <span class="text-neonLime">${dev.battery}</span>
-                    </div>
-                    <div class="sm:col-span-2 pt-2 border-t border-white/10">
-                        <span class="text-[10px] text-cyberMuted block">ОСОБЕННОСТИ</span>
-                        <span class="text-slate-200">${dev.extra}</span>
+                </div>
+                <div class="mt-4 p-4 rounded-xl bg-void/90 border border-neonCyan/25 text-xs text-slate-200 leading-relaxed">
+                    <span class="font-mono text-[11px] text-neonCyan uppercase block mb-1">// Совет перед покупкой:</span>
+                    ${dev.checkTip}
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                    <button type="button" onclick="toggleCompareDevice(${dev.id}, event); openDeviceModal(${dev.id});" class="px-4 py-3 min-h-[44px] rounded-xl bg-void border border-neonCyan/40 hover:border-neonCyan text-neonCyan font-mono text-xs transition-colors">
+                        ${inCompare ? '✓ В списке сравнения' : '⚖️ Добавить в VS-сравнение'}
+                    </button>
+                    <button type="button" onclick="closeDeviceModal()" class="px-5 py-3 min-h-[44px] cyber-clip-sm bg-neonGold text-void font-display font-bold text-xs transition-all">Закрыть</button>
+                </div>
+            `;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeDeviceModal() {
+            const modal = document.getElementById("device-modal");
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        function openDeviceModal(deviceId) {
+            const dev = smartphonesDatabase.find(d => d.id === deviceId);
+            const modal = document.getElementById("device-modal");
+            const content = document.getElementById("device-modal-content");
+            if (!dev || !modal || !content) return;
+
+            const inCompare = compareIds.includes(dev.id);
+            content.innerHTML = `
+                <div class="flex flex-wrap items-center gap-2 text-xs font-mono mb-3 pr-8">
+                    <span class="px-2.5 py-1 rounded bg-neonGold/15 border border-neonGold/40 text-neonGold font-bold">${dev.marketLabel}</span>
+                    <span class="px-2.5 py-1 rounded bg-neonCyan/15 border border-neonCyan/40 text-neonCyan">${dev.badge}</span>
+                </div>
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-white leading-snug">${dev.name}</h2>
+                <div class="mt-2 font-mono text-lg font-bold text-neonGold">Ориентир цены: ${dev.priceRange}</div>
+
+                <div class="mt-4 p-4 rounded-xl bg-void border border-white/10 flex flex-col sm:flex-row items-center gap-4">
+                    ${renderSmartphoneVisual(dev, "modal")}
+                    <div class="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+                        <div>
+                            <span class="text-[10px] text-cyberMuted block">ЭКРАН</span>
+                            <span class="text-white">${dev.display}</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-cyberMuted block">ПРОЦЕССОР</span>
+                            <span class="text-neonCyan">${dev.cpu}</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-cyberMuted block">КАМЕРЫ</span>
+                            <span class="text-neonMagenta">${dev.camera}</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-cyberMuted block">БАТАРЕЯ И ЗАРЯДКА</span>
+                            <span class="text-neonLime">${dev.battery}</span>
+                        </div>
+                        <div class="sm:col-span-2 pt-2 border-t border-white/10">
+                            <span class="text-[10px] text-cyberMuted block">ОСОБЕННОСТИ</span>
+                            <span class="text-slate-200">${dev.extra}</span>
+                        </div>
                     </div>
                 </div>
 
